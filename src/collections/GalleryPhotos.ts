@@ -10,8 +10,8 @@ export const GalleryPhotos: CollectionConfig = {
   },
   defaultSort: "order",
   admin: {
-    useAsTitle: "slug",
-    defaultColumns: ["photo", "slug", "order"],
+    useAsTitle: "caption",
+    defaultColumns: ["photo", "caption", "order"],
   },
   access: {
     read: () => true,
@@ -25,15 +25,6 @@ export const GalleryPhotos: CollectionConfig = {
       type: "upload",
       relationTo: "media",
       required: true,
-    },
-    {
-      name: "slug",
-      type: "text",
-      required: true,
-      unique: true,
-      admin: {
-        description: "Stable identifier, e.g. 'training-1'. Not localized.",
-      },
     },
     {
       name: "caption",

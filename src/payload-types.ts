@@ -304,10 +304,6 @@ export interface GalleryPhoto {
   id: string;
   photo: string | Media;
   /**
-   * Stable identifier, e.g. 'training-1'. Not localized.
-   */
-  slug: string;
-  /**
    * Optional caption shown with the photo.
    */
   caption?: string | null;
@@ -621,7 +617,6 @@ export interface InstructorsSelect<T extends boolean = true> {
  */
 export interface GalleryPhotosSelect<T extends boolean = true> {
   photo?: T;
-  slug?: T;
   caption?: T;
   order?: T;
   updatedAt?: T;
