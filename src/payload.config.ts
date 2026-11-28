@@ -46,6 +46,11 @@ export default buildConfig({
   ],
   globals: [Contacts, WelcomeSection, FaqSection, JoinSection],
   editor: lexicalEditor(),
+  upload: {
+    // Also enforced by R2 itself: with clientUploads the signed PUT URL
+    // carries this limit, so the bucket rejects anything larger.
+    limits: { fileSize: 10 * 1024 * 1024 },
+  },
   graphQL: {
     disable: true,
   },
@@ -97,6 +102,13 @@ export default buildConfig({
           generateFileURL: ({ filename }) =>
             `${process.env.R2_PUBLIC_URL}/${filename}`,
         },
+      },
+      // Vercel caps function request bodies at 4.5MB, so the browser uploads
+      // straight to R2 via a presigned URL. Needs a CORS rule on the bucket
+      // allowing PUT from the site's domains.
+      clientUploads: {
+        access: ({ req }) =>
+          req.user?.role === "admin" || req.user?.role === "moderator",
       },
       bucket: process.env.R2_BUCKET || "",
       config: {
