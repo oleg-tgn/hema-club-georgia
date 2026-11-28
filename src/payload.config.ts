@@ -13,11 +13,11 @@ import { Media } from "./collections/Media";
 import { Weapons } from "./collections/Weapons";
 import { ScheduleGroups } from "./collections/ScheduleGroups";
 import { Instructors } from "./collections/Instructors";
-import { GalleryPhotos } from "./collections/GalleryPhotos";
 import { Tournaments } from "./collections/Tournaments";
 import { Posts } from "./collections/Posts";
 import { WelcomeSection } from "./globals/WelcomeSection";
 import { FaqSection } from "./globals/FaqSection";
+import { GallerySection } from "./globals/GallerySection";
 import { JoinSection } from "./globals/JoinSection";
 import { Contacts } from "./globals/Contacts";
 import { seedUsers } from "./seed";
@@ -40,11 +40,10 @@ export default buildConfig({
     Weapons,
     ScheduleGroups,
     Instructors,
-    GalleryPhotos,
     Tournaments,
     Posts,
   ],
-  globals: [Contacts, WelcomeSection, FaqSection, JoinSection],
+  globals: [Contacts, WelcomeSection, GallerySection, FaqSection, JoinSection],
   editor: lexicalEditor(),
   upload: {
     // Also enforced by R2 itself: with clientUploads the signed PUT URL

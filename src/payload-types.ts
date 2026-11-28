@@ -72,7 +72,6 @@ export interface Config {
     weapons: Weapon;
     'schedule-groups': ScheduleGroup;
     instructors: Instructor;
-    'gallery-photos': GalleryPhoto;
     tournaments: Tournament;
     posts: Post;
     'payload-kv': PayloadKv;
@@ -87,7 +86,6 @@ export interface Config {
     weapons: WeaponsSelect<false> | WeaponsSelect<true>;
     'schedule-groups': ScheduleGroupsSelect<false> | ScheduleGroupsSelect<true>;
     instructors: InstructorsSelect<false> | InstructorsSelect<true>;
-    'gallery-photos': GalleryPhotosSelect<false> | GalleryPhotosSelect<true>;
     tournaments: TournamentsSelect<false> | TournamentsSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -102,12 +100,14 @@ export interface Config {
   globals: {
     contacts: Contact;
     'welcome-section': WelcomeSection;
+    'gallery-section': GallerySection;
     'faq-section': FaqSection;
     join: Join;
   };
   globalsSelect: {
     contacts: ContactsSelect<false> | ContactsSelect<true>;
     'welcome-section': WelcomeSectionSelect<false> | WelcomeSectionSelect<true>;
+    'gallery-section': GallerySectionSelect<false> | GallerySectionSelect<true>;
     'faq-section': FaqSectionSelect<false> | FaqSectionSelect<true>;
     join: JoinSelect<false> | JoinSelect<true>;
   };
@@ -298,24 +298,6 @@ export interface Instructor {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "gallery-photos".
- */
-export interface GalleryPhoto {
-  id: string;
-  photo: string | Media;
-  /**
-   * Optional caption shown with the photo.
-   */
-  caption?: string | null;
-  /**
-   * Controls display order in the gallery.
-   */
-  order?: number | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "tournaments".
  */
 export interface Tournament {
@@ -449,10 +431,6 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'instructors';
         value: string | Instructor;
-      } | null)
-    | ({
-        relationTo: 'gallery-photos';
-        value: string | GalleryPhoto;
       } | null)
     | ({
         relationTo: 'tournaments';
@@ -613,17 +591,6 @@ export interface InstructorsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "gallery-photos_select".
- */
-export interface GalleryPhotosSelect<T extends boolean = true> {
-  photo?: T;
-  caption?: T;
-  order?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "tournaments_select".
  */
 export interface TournamentsSelect<T extends boolean = true> {
@@ -758,6 +725,19 @@ export interface WelcomeSection {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "gallery-section".
+ */
+export interface GallerySection {
+  id: string;
+  /**
+   * Drop several files at once to upload them together; drag to reorder. The photo's Alt text is shown as its caption.
+   */
+  photos?: (string | Media)[] | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "faq-section".
  */
 export interface FaqSection {
@@ -839,6 +819,16 @@ export interface ContactsSelect<T extends boolean = true> {
  */
 export interface WelcomeSectionSelect<T extends boolean = true> {
   description?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "gallery-section_select".
+ */
+export interface GallerySectionSelect<T extends boolean = true> {
+  photos?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
