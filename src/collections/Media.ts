@@ -7,7 +7,7 @@ export const Media: CollectionConfig = {
   slug: "media",
   admin: {
     // Moderators still upload/pick media through the upload fields on
-    // Instructors/GalleryPhotos — they don't need the standalone library
+    // Instructors and the Gallery section — they don't need the standalone library
     // in the sidebar.
     hidden: ({ user }) => user?.role !== "admin",
   },

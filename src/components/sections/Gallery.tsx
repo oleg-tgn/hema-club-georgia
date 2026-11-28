@@ -1,5 +1,5 @@
 import type { Locale } from "@/i18n/routing";
-import type { GalleryPhoto, Media } from "@/payload-types";
+import type { Media } from "@/payload-types";
 import { getLocale, getTranslations } from "next-intl/server";
 import config from "@payload-config";
 import { getPayload } from "payload";
@@ -11,25 +11,23 @@ export default async function Gallery() {
   const t = await getTranslations("Gallery");
   const payload = await getPayload({ config });
 
-  const { docs } = await payload.find({
-    collection: "gallery-photos",
+  const gallery = await payload.findGlobal({
+    slug: "gallery-section",
     depth: 1,
-    limit: 200,
     locale: locale as Locale,
-    sort: "order",
   });
 
-  const photos: GalleryImage[] = docs
+  const photos: GalleryImage[] = (gallery.photos ?? [])
     .filter(
-      (doc): doc is GalleryPhoto & { photo: Media & { url: string } } =>
-        typeof doc.photo === "object" && Boolean(doc.photo.url),
+      (photo): photo is Media & { url: string } =>
+        typeof photo === "object" && Boolean(photo.url),
     )
-    .map(({ id, photo, caption }) => ({
-      id,
+    .map((photo) => ({
+      id: photo.id,
       url: photo.url,
       width: photo.width || 1280,
       height: photo.height || 720,
-      caption: caption || photo.alt || "",
+      caption: photo.alt || "",
     }));
 
   if (photos.length === 0) {
