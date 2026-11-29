@@ -124,7 +124,7 @@ function TournamentCard({
             {t("upcoming")}
           </p>
         )}
-        <p className="text-sm font-medium tracking-wider uppercase">
+        <p className="text-night text-base font-semibold">
           {formatDates(tournament, locale)}
           {tournament.location && (
             <span className="text-asphalt"> · {tournament.location}</span>
