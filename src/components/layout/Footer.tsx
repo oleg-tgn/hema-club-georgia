@@ -7,10 +7,6 @@ import InstagramIcon from "../icons/InstagramIcon";
 import PhoneIcon from "../icons/PhoneIcon";
 import Container from "../ui/Container";
 
-// Kept light: one hairline across the whole screen (the same tone as the
-// FAQ dividers), then three columns inside the page container - contacts on
-// the left, the school's name and address centred like a signature, the site
-// credit on the right. On mobile they stack: name and address first.
 export default async function Footer() {
   const locale = await getLocale();
   const t = await getTranslations("Footer");
@@ -36,7 +32,7 @@ export default async function Footer() {
 
   return (
     <footer className="text-night mt-10 flex w-full flex-col gap-8 pb-8 text-[15px] leading-6 sm:mt-15 md:mt-20">
-      <div aria-hidden className="bg-night/20 h-px" />
+      <div aria-hidden className="bg-night/15 h-px" />
 
       <Container>
         <div className="mx-auto flex max-w-160 flex-col gap-6 lg:grid lg:max-w-none lg:grid-cols-3 lg:items-start">
