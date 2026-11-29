@@ -7,6 +7,10 @@ import InstagramIcon from "../icons/InstagramIcon";
 import PhoneIcon from "../icons/PhoneIcon";
 import Container from "../ui/Container";
 
+// An alias on the club domain (Cloudflare Email Routing forwards it), so the
+// credit offers a way to get in touch without exposing a personal address.
+const AUTHOR_EMAIL = "oleg@hemageorgia.com";
+
 export default async function Footer() {
   const locale = await getLocale();
   const t = await getTranslations("Footer");
@@ -84,7 +88,17 @@ export default async function Footer() {
           {/* Shares the contacts' last baseline (both are aligned by last
             baseline), in the small grey of a note. */}
           <span className="text-asphalt text-xs lg:order-3 lg:self-baseline-last lg:justify-self-end">
-            {t("credit")}
+            {t.rich("credit", {
+              name: (chunks) => (
+                <a
+                  href={`mailto:${AUTHOR_EMAIL}`}
+                  title={AUTHOR_EMAIL}
+                  className="hover:text-gold-200 transition-colors"
+                >
+                  {chunks}
+                </a>
+              ),
+            })}
           </span>
         </div>
       </Container>
