@@ -133,6 +133,9 @@ export default function PhotoGallery({
         open={index >= 0}
         index={index}
         close={() => setIndex(-1)}
+        // Stop at the last photo, like the last page of an album, instead of
+        // wrapping round to the first.
+        carousel={{ finite: true }}
         slides={photos.map(toSlide)}
         plugins={[Captions, Counter, Zoom]}
         zoom={{ maxZoomPixelRatio: 2, scrollToZoom: true }}

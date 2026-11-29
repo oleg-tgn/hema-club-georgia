@@ -730,7 +730,7 @@ export interface WelcomeSection {
 export interface GallerySection {
   id: string;
   /**
-   * Drop several files at once to upload them together; drag to reorder. The photo's Alt text is shown as its caption.
+   * Drop several files at once to upload them together; new photos go first on save. Drag to reorder. The photo's Alt text is shown as its caption.
    */
   photos?: (string | Media)[] | null;
   updatedAt?: string | null;
