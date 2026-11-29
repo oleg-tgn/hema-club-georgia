@@ -57,12 +57,12 @@ export default async function Footer() {
           </div>
 
           {(contacts.phone || links.length > 0) && (
-            <ul className="flex flex-col gap-1.5 whitespace-nowrap lg:order-1 lg:self-baseline-last">
+            <ul className="-my-1.5 flex flex-col whitespace-nowrap lg:order-1 lg:my-0 lg:gap-1.5 lg:self-baseline-last">
               {contacts.phone && (
                 <li>
                   <a
                     href={`tel:${contacts.phone.replace(/[^\d+]/g, "")}`}
-                    className="hover:text-gold-200 flex items-center gap-2 tabular-nums transition-colors"
+                    className="hover:text-gold-200 flex items-center gap-2 py-1.5 tabular-nums transition-colors lg:py-0"
                   >
                     <PhoneIcon className="size-5 shrink-0" />
                     <span>{contacts.phone}</span>
@@ -75,7 +75,7 @@ export default async function Footer() {
                     href={url!}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-gold-200 flex items-center gap-2 transition-colors"
+                    className="hover:text-gold-200 flex items-center gap-2 py-1.5 transition-colors lg:py-0"
                   >
                     <Icon className="size-5 shrink-0" />
                     <span>{label}</span>
