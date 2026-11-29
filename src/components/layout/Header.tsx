@@ -130,7 +130,7 @@ function MobileNav({
             />
           </div>
 
-          <div className="flex justify-center">
+          <div className="flex justify-center sm:hidden">
             <LocaleSwitcher />
           </div>
         </Dialog.Popup>
@@ -154,8 +154,8 @@ export default function Header() {
           </MenuLink>
         </div>
         <Nav pathname={pathname} isHome={isHome} className="hidden xl:flex" />
-        <div className="flex flex-1 items-center justify-end gap-2 sm:gap-4">
-          <div className="hidden xl:flex">
+        <div className="flex flex-1 items-center justify-end gap-2 lg:gap-4">
+          <div className="hidden sm:flex">
             <LocaleSwitcher />
           </div>
 
