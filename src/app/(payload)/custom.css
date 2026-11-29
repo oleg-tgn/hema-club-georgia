@@ -5,10 +5,35 @@
    They lean on Payload's internal class names: if an upgrade renames them,
    the field simply falls back to the stock list. */
 
-/* Upload dropzone above the photos, so adding doesn't mean scrolling past
-   all of them. The wrapper is a flex column, so `order` is enough. */
+/* Reading order: label, dropzone, the hint about how it works, then the
+   photos. Payload puts the dropzone after the photos and the description
+   after everything; `display: contents` on the dropzone/photos wrapper lifts
+   both into the field's own flex column, so `order` can interleave them. */
+.gallery-photos-field {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--base) / 4);
+}
+
+.gallery-photos-field .upload__dropzoneAndUpload {
+  display: contents;
+}
+
+.gallery-photos-field > .field-label {
+  order: -4;
+}
+
+.gallery-photos-field > .upload__wrap {
+  order: -3;
+}
+
 .gallery-photos-field .upload__dropzoneAndUpload > .dropzone {
+  order: -2;
+}
+
+.gallery-photos-field > .field-description {
   order: -1;
+  margin-bottom: calc(var(--base) / 2);
 }
 
 .gallery-photos-field .upload--has-many__draggable-rows {
