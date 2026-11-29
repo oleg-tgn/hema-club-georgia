@@ -1,0 +1,101 @@
+/* Gallery Section photo field. Payload renders a hasMany upload as a list of
+   rows with 26px thumbnails; for a gallery that's too small to see and sort.
+   These rules turn it into a grid of square tiles. Payload's own styles live
+   in @layer payload-default, so these unlayered rules win without !important.
+   They lean on Payload's internal class names: if an upgrade renames them,
+   the field simply falls back to the stock list. */
+
+/* Reading order: label, dropzone, the hint about how it works, then the
+   photos. Payload puts the dropzone after the photos and the description
+   after everything; `display: contents` on the dropzone/photos wrapper lifts
+   both into the field's own flex column, so `order` can interleave them. */
+.gallery-photos-field {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--base) / 4);
+}
+
+.gallery-photos-field .upload__dropzoneAndUpload {
+  display: contents;
+}
+
+.gallery-photos-field > .field-label {
+  order: -4;
+}
+
+.gallery-photos-field > .upload__wrap {
+  order: -3;
+}
+
+.gallery-photos-field .upload__dropzoneAndUpload > .dropzone {
+  order: -2;
+}
+
+.gallery-photos-field > .field-description {
+  order: -1;
+  margin-bottom: calc(var(--base) / 2);
+}
+
+.gallery-photos-field .upload--has-many__draggable-rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: calc(var(--base) / 2);
+}
+
+.gallery-photos-field .upload--has-many__dragItem .upload-field-card {
+  position: relative;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* The drag handle covers the whole tile: grab a photo anywhere to move it.
+   The handle icon stays visible in the corner as a hint. */
+.gallery-photos-field .upload--has-many__drag {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  padding: calc(var(--base) / 4);
+  cursor: grab;
+}
+
+.gallery-photos-field .upload--has-many__drag:active {
+  cursor: grabbing;
+}
+
+.gallery-photos-field .upload--has-many__drag .icon--drag-handle {
+  border-radius: var(--style-radius-s);
+  background: var(--theme-elevation-0);
+  opacity: 0.85;
+}
+
+.gallery-photos-field .upload-relationship-details,
+.gallery-photos-field .upload-relationship-details__imageAndDetails {
+  display: block;
+}
+
+.gallery-photos-field .upload--has-many__dragItem .thumbnail {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 0;
+}
+
+/* Filename under the tile, one line, for telling similar shots apart. */
+.gallery-photos-field .upload-relationship-details__details {
+  margin: 0;
+  padding: calc(var(--base) / 4) calc(var(--base) / 3);
+  font-size: 12px;
+}
+
+/* Edit / remove buttons sit above the drag layer so they stay clickable. */
+.gallery-photos-field .upload-relationship-details__actions {
+  position: absolute;
+  top: calc(var(--base) / 4);
+  right: calc(var(--base) / 4);
+  z-index: 2;
+  border-radius: var(--style-radius-s);
+  background: var(--theme-elevation-0);
+}

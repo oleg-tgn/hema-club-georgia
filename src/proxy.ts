@@ -1,8 +1,39 @@
+import { NextResponse, type NextRequest } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
 
-export default createMiddleware(routing);
+const intl = createMiddleware(routing);
+
+// Production sits behind Cloudflare (bot protection, Access on /admin), but
+// Vercel still answers directly on *.vercel.app and its own IPs — a way
+// around all of that. Cloudflare adds this secret header to every request
+// it forwards (Rules → Transform Rules → Modify Request Header), so a
+// request without it didn't come through Cloudflare and is refused.
+// No-op until ORIGIN_SECRET is set, and never active outside Production.
+const ORIGIN_SECRET = process.env.ORIGIN_SECRET;
+const enforceOrigin =
+  Boolean(ORIGIN_SECRET) && process.env.VERCEL_ENV === "production";
+
+// Payload's admin and REST API, plus files with an extension, skip locale
+// routing — same exclusions the old matcher had.
+const SKIP_INTL = /^\/(api|admin)(\/|$)|\.[^/]+$/;
+
+export default function proxy(request: NextRequest) {
+  if (
+    enforceOrigin &&
+    request.headers.get("x-origin-secret") !== ORIGIN_SECRET
+  ) {
+    return new NextResponse("Forbidden", { status: 403 });
+  }
+
+  if (SKIP_INTL.test(request.nextUrl.pathname)) {
+    return NextResponse.next();
+  }
+
+  return intl(request);
+}
 
 export const config = {
-  matcher: ["/((?!api|admin|_next|.*\\..*).*)"],
+  // Everything except Next's build assets and image optimizer.
+  matcher: ["/((?!_next/static|_next/image).*)"],
 };

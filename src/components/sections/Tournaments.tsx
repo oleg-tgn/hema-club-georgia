@@ -4,6 +4,7 @@ import { getPayload } from "payload";
 import Image from "next/image";
 import type { Locale } from "@/i18n/routing";
 import type { Tournament } from "@/payload-types";
+import { formatDate, formatDateRange } from "@/lib/dates";
 import Heading from "../ui/Heading";
 import ExternalIcon from "../icons/externalIcon";
 
@@ -15,19 +16,11 @@ function bannerOf(tournament: Tournament) {
   return { url: media.url, alt: media.alt || tournament.name };
 }
 
-// "12–14 September 2025" / "12 сентября 2025 г." in the page's language.
-// Dates are picked as whole days in Tbilisi, so they are read there too.
+// "12–14 September 2025" / "12–14 сентября 2025" in the page's language.
 function formatDates(tournament: Tournament, locale: string): string {
-  const format = new Intl.DateTimeFormat(locale, {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "Asia/Tbilisi",
-  });
-  const start = new Date(tournament.startDate);
   return tournament.endDate
-    ? format.formatRange(start, new Date(tournament.endDate))
-    : format.format(start);
+    ? formatDateRange(tournament.startDate, tournament.endDate, locale)
+    : formatDate(tournament.startDate, locale);
 }
 
 // Link labels stay in English on every language, like the names.
@@ -124,7 +117,7 @@ function TournamentCard({
             {t("upcoming")}
           </p>
         )}
-        <p className="text-sm font-medium tracking-wider uppercase">
+        <p className="text-night text-base font-semibold">
           {formatDates(tournament, locale)}
           {tournament.location && (
             <span className="text-asphalt"> · {tournament.location}</span>

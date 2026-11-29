@@ -5,6 +5,12 @@ import { isAdmin, isAdminFieldLevel } from "@/access/isAdmin";
 export const Users: CollectionConfig = {
   slug: "users",
   auth: {
+    // Brute-force guard: after 5 wrong passwords the account is locked for
+    // 15 minutes (an admin can unlock it earlier from the Users list).
+    maxLoginAttempts: 5,
+    lockTime: 15 * 60 * 1000,
+    // Session length in seconds; the admin panel refreshes it while in use.
+    tokenExpiration: 8 * 60 * 60,
     cookies: {
       secure: process.env.NODE_ENV === "production",
     },

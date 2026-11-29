@@ -7,10 +7,6 @@ import InstagramIcon from "../icons/InstagramIcon";
 import PhoneIcon from "../icons/PhoneIcon";
 import Container from "../ui/Container";
 
-// Kept light: one hairline across the whole screen (the same tone as the
-// FAQ dividers), then three columns inside the page container - contacts on
-// the left, the school's name and address centred like a signature, the site
-// credit on the right. On mobile they stack: name and address first.
 export default async function Footer() {
   const locale = await getLocale();
   const t = await getTranslations("Footer");
@@ -36,7 +32,7 @@ export default async function Footer() {
 
   return (
     <footer className="text-night mt-10 flex w-full flex-col gap-8 pb-8 text-[15px] leading-6 sm:mt-15 md:mt-20">
-      <div aria-hidden className="bg-night/20 h-px" />
+      <div aria-hidden className="bg-night/15 h-px" />
 
       <Container>
         <div className="mx-auto flex max-w-160 flex-col gap-6 lg:grid lg:max-w-none lg:grid-cols-3 lg:items-start">
@@ -57,12 +53,12 @@ export default async function Footer() {
           </div>
 
           {(contacts.phone || links.length > 0) && (
-            <ul className="flex flex-col gap-1.5 whitespace-nowrap lg:order-1 lg:self-baseline-last">
+            <ul className="-my-1.5 flex flex-col whitespace-nowrap lg:order-1 lg:my-0 lg:gap-1.5 lg:self-baseline-last">
               {contacts.phone && (
                 <li>
                   <a
                     href={`tel:${contacts.phone.replace(/[^\d+]/g, "")}`}
-                    className="hover:text-gold-200 flex items-center gap-2 tabular-nums transition-colors"
+                    className="hover:text-gold-200 flex items-center gap-2 py-1.5 tabular-nums transition-colors lg:py-0"
                   >
                     <PhoneIcon className="size-5 shrink-0" />
                     <span>{contacts.phone}</span>
@@ -75,7 +71,7 @@ export default async function Footer() {
                     href={url!}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-gold-200 flex items-center gap-2 transition-colors"
+                    className="hover:text-gold-200 flex items-center gap-2 py-1.5 transition-colors lg:py-0"
                   >
                     <Icon className="size-5 shrink-0" />
                     <span>{label}</span>

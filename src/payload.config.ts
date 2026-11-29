@@ -70,7 +70,6 @@ export default buildConfig({
     "https://hemageorgia.com",
     "https://www.hemageorgia.com",
     "https://dev.hemageorgia.com",
-    "https://dev2.hemageorgia.com",
     "https://hema-club-georgia.vercel.app",
     ...[process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL]
       .filter(Boolean)

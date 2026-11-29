@@ -3,6 +3,7 @@ import { getPayload } from "payload";
 import { cache } from "react";
 import type { Locale } from "@/i18n/routing";
 import type { Post } from "@/payload-types";
+import { formatDate } from "./dates";
 
 // A published post by its address, in the page's language. Cached per
 // request, so the post page and its metadata fetch it once.
@@ -38,12 +39,7 @@ export async function getPostSlugs(): Promise<string[]> {
 // "7 October 2026" / "7 октября 2026 г." in the page's language. The date is
 // picked as a whole day in Tbilisi, so it is read there too.
 export function formatPostDate(post: Post, locale: string): string {
-  return new Intl.DateTimeFormat(locale, {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "Asia/Tbilisi",
-  }).format(new Date(post.publishedAt));
+  return formatDate(post.publishedAt, locale);
 }
 
 export function authorOf(post: Post): string | null {
