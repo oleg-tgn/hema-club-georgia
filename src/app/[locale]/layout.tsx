@@ -12,6 +12,7 @@ import { routing } from "@/i18n/routing";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Container from "@/components/ui/Container";
+import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import "../globals.css";
 
 const manrope = Manrope({
@@ -76,6 +77,7 @@ export default async function LocaleLayout({
             <Container>{children}</Container>
           </main>
           <Footer />
+          <GoogleAnalytics />
         </NextIntlClientProvider>
       </body>
     </html>

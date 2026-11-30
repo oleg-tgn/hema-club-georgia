@@ -66,5 +66,11 @@
   },
   "Footer": {
     "credit": "Developed by <name>Oleg Stelmakh</name>"
+  },
+  "Consent": {
+    "label": "Cookie consent",
+    "text": "We use Google Analytics cookies to see how many people visit the site and which pages they read. No ads, no selling of data.",
+    "accept": "Accept",
+    "decline": "Decline"
   }
 }
