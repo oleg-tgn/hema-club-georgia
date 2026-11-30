@@ -19,9 +19,6 @@ export const GallerySection: GlobalConfig = {
       relationTo: "media",
       hasMany: true,
       admin: {
-        components: {
-          Field: "/components/admin/GalleryPhotosField#GalleryPhotosField",
-        },
         // Hook for custom.css, which lifts the upload dropzone above the list.
         className: "gallery-photos-field",
         description:
