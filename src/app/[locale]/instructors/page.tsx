@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { pageMetadata, SITE_NAME } from "@/lib/seo";
 import Instructors from "@/components/sections/Instructors";
 
 export const revalidate = 60;
@@ -10,10 +11,12 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Instructors" });
 
-  return {
-    title: `${t("title")} | Saint George's HEMA School`,
+  return pageMetadata({
+    locale,
+    path: "/instructors",
+    title: `${t("title")} | ${SITE_NAME}`,
     description: t("metaDescription"),
-  };
+  });
 }
 
 export default function InstructorsPage() {

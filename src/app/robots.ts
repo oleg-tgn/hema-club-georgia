@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { headers } from "next/headers";
+import { SITE_URL } from "@/lib/seo";
 
 // Only the production domain is crawlable. Everything else — dev.hemageorgia.com,
 // *.vercel.app deployment URLs, localhost — would show up in search as
@@ -24,5 +25,6 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
       allow: "/",
       disallow: ["/admin", "/api"],
     },
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }
