@@ -25,7 +25,7 @@ export const GallerySection: GlobalConfig = {
         // Hook for custom.css, which lifts the upload dropzone above the list.
         className: "gallery-photos-field",
         description:
-          "Drop several files at once to upload them together; new photos go to the front. Drag to reorder. The photo's Alt text is shown as its caption.",
+          "Drop several files at once to upload them together; new photos are added at the end. Drag to reorder. The photo's Alt text is shown as its caption.",
       },
     },
   ],

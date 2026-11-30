@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPost, getPostSlugs, previewOf } from "@/lib/posts";
 import Post from "@/components/sections/Post";
+import { pageMetadata, SITE_NAME } from "@/lib/seo";
 
 export const revalidate = 60;
 
@@ -20,10 +21,13 @@ export async function generateMetadata({
   const post = await getPost(slug, locale);
   if (!post) return {};
 
-  return {
-    title: `${post.title} | Saint George's HEMA School`,
+  return pageMetadata({
+    locale,
+    path: `/blog/${slug}`,
+    title: `${post.title} | ${SITE_NAME}`,
     description: previewOf(post) ?? undefined,
-  };
+    publishedTime: post.publishedAt,
+  });
 }
 
 export default async function PostPage({

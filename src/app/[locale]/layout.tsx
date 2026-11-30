@@ -13,6 +13,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Container from "@/components/ui/Container";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import "../globals.css";
 
 const manrope = Manrope({
@@ -45,8 +46,11 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Home" });
 
+  // Defaults for every page; each page sets its own title, canonical
+  // address and language versions (lib/seo.ts).
   return {
-    title: "Saint George's HEMA School",
+    metadataBase: new URL(SITE_URL),
+    title: SITE_NAME,
     description: t("metaDescription"),
   };
 }

@@ -16,19 +16,19 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
-    "@payloadcms/db-mongodb": "^3.88.0",
-    "@payloadcms/email-resend": "^3.89.0",
-    "@payloadcms/next": "^3.88.0",
-    "@payloadcms/richtext-lexical": "^3.88.0",
-    "@payloadcms/storage-s3": "^3.88.0",
+    "@payloadcms/db-mongodb": "^3.94.2",
+    "@payloadcms/email-resend": "^3.94.2",
+    "@payloadcms/next": "^3.94.2",
+    "@payloadcms/richtext-lexical": "^3.94.2",
+    "@payloadcms/storage-s3": "^3.94.2",
     "graphql": "^16.14.2",
-    "next": "16.3.4",
+    "next": "16.4.6",
     "next-intl": "^4.14.2",
-    "payload": "^3.88.0",
-    "react": "19.2.8",
-    "react-dom": "19.2.8",
+    "payload": "^3.94.2",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
     "react-photo-album": "^3.6.1",
-    "sharp": "^0.35.4",
+    "sharp": "^0.35.6",
     "yet-another-react-lightbox": "^3.32.2"
   },
   "devDependencies": {
@@ -37,14 +37,15 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.3.4",
+    "eslint-config-next": "16.4.6",
     "prettier": "^3.9.7",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4",
     "typescript": "^5"
   },
   "overrides": {
-    "dompurify": "^3.4.15"
+    "dompurify": "^3.4.15",
+    "happy-dom": "^21.0.4"
   },
   "allowScripts": {
     "@parcel/watcher@2.6.0": true,
