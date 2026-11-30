@@ -1,0 +1,38 @@
+// localStorage key holding "granted" / "denied" once the visitor answers.
+export const CONSENT_KEY = "ga-consent";
+
+// Countries where analytics cookies need consent: EU, EEA, UK, Switzerland.
+export const CONSENT_REGIONS = [
+  "AT",
+  "BE",
+  "BG",
+  "HR",
+  "CY",
+  "CZ",
+  "DK",
+  "EE",
+  "FI",
+  "FR",
+  "DE",
+  "GR",
+  "HU",
+  "IE",
+  "IT",
+  "LV",
+  "LT",
+  "LU",
+  "MT",
+  "NL",
+  "PL",
+  "PT",
+  "RO",
+  "SK",
+  "SI",
+  "ES",
+  "SE",
+  "IS",
+  "LI",
+  "NO",
+  "GB",
+  "CH",
+];
