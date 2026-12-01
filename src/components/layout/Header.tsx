@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Dialog } from "@base-ui/react/dialog";
 import { Link, usePathname } from "@/i18n/navigation";
-import LocaleSwitcher from "../ui/LocaleSwitcher";
+import LocaleSwitcher, { LocaleRow } from "../ui/LocaleSwitcher";
 import Logo from "../icons/Logo";
 import BurgerIcon from "../icons/BurgerIcon";
 import CloseIcon from "../icons/CloseIcon";
@@ -130,8 +130,8 @@ function MobileNav({
             />
           </div>
 
-          <div className="flex justify-center sm:hidden">
-            <LocaleSwitcher />
+          <div className="flex justify-center">
+            <LocaleRow onSelect={() => setOpen(false)} />
           </div>
         </Dialog.Popup>
       </Dialog.Portal>
@@ -155,7 +155,7 @@ export default function Header() {
         </div>
         <Nav pathname={pathname} isHome={isHome} className="hidden xl:flex" />
         <div className="flex flex-1 items-center justify-end gap-2 lg:gap-4">
-          <div className="hidden sm:flex">
+          <div className="hidden xl:flex">
             <LocaleSwitcher />
           </div>
 
