@@ -3,13 +3,48 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Menu } from "@base-ui/react/menu";
 import { routing } from "@/i18n/routing";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 
 const labels: Record<string, string> = {
   ru: "RU",
   ka: "GE",
   en: "EN",
 };
+
+// All languages in one row for the burger menu, so a language is one tap away.
+export function LocaleRow({ onSelect }: { onSelect?: () => void }) {
+  const locale = useLocale();
+  const t = useTranslations("Nav");
+  const pathname = usePathname();
+
+  return (
+    <nav aria-label={t("changeLanguage")} className="flex items-center gap-2">
+      {routing.locales.map((loc) => {
+        const isActive = loc === locale;
+
+        return (
+          <Link
+            key={loc}
+            href={pathname}
+            locale={loc}
+            scroll={false}
+            lang={loc}
+            hrefLang={loc}
+            aria-current={isActive ? "true" : undefined}
+            onClick={onSelect}
+            className={`rounded-sm border px-3 py-1.5 text-base font-semibold ${
+              isActive
+                ? "border-night/15 text-black"
+                : "border-transparent text-black/40 hover:text-black"
+            }`}
+          >
+            {labels[loc]}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
 
 export default function LocaleSwitcher() {
   const locale = useLocale();
