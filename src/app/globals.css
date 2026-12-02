@@ -434,8 +434,10 @@ nav a[data-section="join"] > span {
   height: 3rem;
   padding: 0;
   margin-inline: 1.25rem;
-  /* the ring takes the arrow's colour, so it dims with it when disabled */
-  border: 1px solid currentColor;
+  /* the ring is the arrow's colour, a little see-through so it stays
+     quieter than the arrow; derived from it, so it dims with it when
+     disabled */
+  border: 1px solid color-mix(in srgb, currentColor 60%, transparent);
   border-radius: 9999px;
   color: #fff;
   filter: none;
