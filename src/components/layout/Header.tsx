@@ -159,9 +159,15 @@ export default function Header() {
         {/* Equal flex-1 sides keep the nav centred on the page even though
             the logo is wider than the locale switcher. */}
         <div className="flex flex-1">
-          <MenuLink href="/" section="" isHome={isHome} className="group">
-            <Logo className="block h-4 w-auto sm:h-5" />
-          </MenuLink>
+          {isHome ? (
+            <a href="#">
+              <Logo className="block h-4 w-auto sm:h-5" />
+            </a>
+          ) : (
+            <Link href="/">
+              <Logo className="block h-4 w-auto sm:h-5" />
+            </Link>
+          )}
         </div>
         <Nav pathname={pathname} isHome={isHome} className="hidden xl:flex" />
         <div className="flex flex-1 items-center justify-end gap-2 lg:gap-4">

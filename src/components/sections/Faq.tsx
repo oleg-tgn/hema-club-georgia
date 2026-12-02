@@ -16,12 +16,6 @@ export default async function Faq() {
     locale: locale as Locale,
   });
 
-  const items = (faq.items ?? []).map((item, i) => ({
-    id: item.id ?? String(i),
-    question: item.question,
-    answer: item.answer,
-  }));
-
   return (
     <div className="mx-auto flex w-full flex-col items-center gap-6">
       <Heading as="h1" className="mb-2 text-center md:mb-4">
@@ -32,8 +26,8 @@ export default async function Faq() {
           tailpiece's hairline, as a book parts sections; the tailpiece itself
           comes once, closing the page (rule: .faq-list in globals.css). */}
       <dl className="faq-list font-text text-body w-full max-w-160">
-        {items.map((item) => (
-          <div key={item.id}>
+        {(faq.items ?? []).map((item, i) => (
+          <div key={item.id ?? i}>
             <dt className="text-night font-medium">{item.question}</dt>
             <dd className="mt-2">
               <RichText

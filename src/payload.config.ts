@@ -33,9 +33,6 @@ dns.setServers(["8.8.8.8", "1.1.1.1"]);
 export default buildConfig({
   admin: {
     user: Users.slug,
-    // Component paths like "/components/admin/..." resolve from src/,
-    // not the repo root.
-    importMap: { baseDir: path.resolve(dirname) },
   },
   collections: [
     Users,
