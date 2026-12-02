@@ -14,9 +14,13 @@ import "yet-another-react-lightbox/styles.css";
 import "yet-another-react-lightbox/plugins/captions.css";
 import "yet-another-react-lightbox/plugins/counter.css";
 
-import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react";
-import CloseIcon from "../icons/CloseIcon";
-import ZoomIcon from "../icons/ZoomIcon";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  MagnifyingGlassMinusIcon,
+  MagnifyingGlassPlusIcon,
+  XIcon,
+} from "@phosphor-icons/react";
 
 export type GalleryImage = {
   id: string;
@@ -142,17 +146,13 @@ export default function PhotoGallery({
         captions={{ descriptionTextAlign: "center" }}
         controller={{ closeOnBackdropClick: true }}
         // Circled arrows in the site's style; the circle itself is drawn in
-        // globals.css (.gallery-lightbox). Toolbar icons share the arrows'
-        // line weight but stay unframed - they're secondary.
         className="gallery-lightbox"
         render={{
           iconPrev: () => <ArrowLeftIcon size={24} />,
           iconNext: () => <ArrowRightIcon size={24} />,
-          iconClose: () => (
-            <CloseIcon className="size-4.5" strokeWidth={1.78} />
-          ),
-          iconZoomIn: () => <ZoomIcon direction="in" className="h-8 w-8" />,
-          iconZoomOut: () => <ZoomIcon direction="out" className="h-8 w-8" />,
+          iconClose: () => <XIcon size={24} />,
+          iconZoomIn: () => <MagnifyingGlassPlusIcon size={24} />,
+          iconZoomOut: () => <MagnifyingGlassMinusIcon size={24} />,
         }}
         labels={{
           Lightbox: title,
