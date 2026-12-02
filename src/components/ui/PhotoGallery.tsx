@@ -62,10 +62,10 @@ function toSlide({ url, width, height, caption }: GalleryImage): SlideImage {
 const BREAKPOINTS = [600, 960] as const;
 
 // Album width per viewport, mirroring Container (max-w-384 and its
-// px-3 / sm:px-5 / md:px-10). The album turns this into each photo's
+// px-4 / sm:px-5 / md:px-10). The album turns this into each photo's
 // `sizes`, taking columns and gaps into account.
 const ALBUM_SIZES = {
-  size: "calc(100vw - 24px)",
+  size: "calc(100vw - 32px)",
   sizes: [
     { viewport: "(min-width: 1536px)", size: "1456px" },
     { viewport: "(min-width: 768px)", size: "calc(100vw - 80px)" },

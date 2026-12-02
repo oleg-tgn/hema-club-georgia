@@ -23,7 +23,7 @@
      h3 changes little, so it has no lg step) and running
      text. The same on every locale: Noto Serif Georgian runs about the size
      of Literata. */
-  --text-h1: 1.75rem;
+  --text-h1: 1.625rem;
   --text-h1-sm: 2.125rem;
   --text-h1-lg: 2.625rem;
   --text-h1-xl: 3.25rem;
