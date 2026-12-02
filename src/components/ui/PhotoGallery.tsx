@@ -14,7 +14,7 @@ import "yet-another-react-lightbox/styles.css";
 import "yet-another-react-lightbox/plugins/captions.css";
 import "yet-another-react-lightbox/plugins/counter.css";
 
-import ArrowIcon from "../icons/ArrowIcon";
+import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react";
 import CloseIcon from "../icons/CloseIcon";
 import ZoomIcon from "../icons/ZoomIcon";
 
@@ -146,8 +146,8 @@ export default function PhotoGallery({
         // line weight but stay unframed - they're secondary.
         className="gallery-lightbox"
         render={{
-          iconPrev: () => <ArrowIcon direction="left" className="h-8 w-8" />,
-          iconNext: () => <ArrowIcon direction="right" className="h-8 w-8" />,
+          iconPrev: () => <ArrowLeftIcon size={24} />,
+          iconNext: () => <ArrowRightIcon size={24} />,
           iconClose: () => (
             <CloseIcon className="size-4.5" strokeWidth={1.78} />
           ),

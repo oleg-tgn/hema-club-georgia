@@ -5,7 +5,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import type { Post } from "@/payload-types";
 import { previewOf } from "@/lib/posts";
-import ArrowIcon from "../icons/ArrowIcon";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import Heading from "../ui/Heading";
 import PostDateline from "../ui/PostDateline";
 
@@ -38,12 +38,16 @@ function PostEntry({
         href={href}
         tabIndex={-1}
         aria-hidden
-        className="text-gold-200 hover:text-gold-100 -mt-1 flex items-center self-start text-base font-medium transition-colors"
+        className="text-gold-200 hover:text-gold-100 -mt-1 flex items-center gap-1 self-start text-base font-medium transition-colors"
       >
         {/* An icon, not "→": Manrope's Google Fonts subsets lack the arrow,
             so a system font would draw it. */}
         {readMore}
-        <ArrowIcon className="size-6" />
+        <ArrowRightIcon
+          size={16}
+          weight="bold"
+          className="translate-y-[1.5px]"
+        />
       </Link>
     </article>
   );
