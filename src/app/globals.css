@@ -434,15 +434,22 @@ nav a[data-section="join"] > span {
   height: 3rem;
   padding: 0;
   margin-inline: 1.25rem;
-  border: 1px solid rgb(255 255 255 / 0.4);
+  /* the ring takes the arrow's colour, so it dims with it when disabled */
+  border: 1px solid currentColor;
   border-radius: 9999px;
   color: #fff;
   filter: none;
   transition: background-color 150ms;
 }
-.gallery-lightbox .yarl__navigation_prev:hover,
-.gallery-lightbox .yarl__navigation_next:hover {
+.gallery-lightbox .yarl__navigation_prev:hover:not(:disabled),
+.gallery-lightbox .yarl__navigation_next:hover:not(:disabled) {
   background-color: rgb(255 255 255 / 0.15);
+}
+/* first / last photo (the carousel is finite): same dim as the toolbar's
+   disabled buttons */
+.gallery-lightbox .yarl__navigation_prev:disabled,
+.gallery-lightbox .yarl__navigation_next:disabled {
+  color: rgb(255 255 255 / 0.35);
 }
 /* close / zoom: same white and weight as the arrows, no outline at rest -
    only the arrows' hover circle, so they read as one set */
