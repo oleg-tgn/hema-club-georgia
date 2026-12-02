@@ -21,8 +21,7 @@ const manrope = Manrope({
   subsets: ["latin", "cyrillic"],
 });
 
-// Variable, with the optical size axis: the browser fits the letters to the
-// size, so one family serves headings (weight 350) and text (400).
+// opsz axis: one family for headings and text.
 const literata = Literata({
   variable: "--font-literata",
   axes: ["opsz"],
@@ -46,8 +45,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Home" });
 
-  // Defaults for every page; each page sets its own title, canonical
-  // address and language versions (lib/seo.ts).
+  // Defaults; pages override via pageMetadata (lib/seo.ts).
   return {
     metadataBase: new URL(SITE_URL),
     title: SITE_NAME,

@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { Menu } from "@base-ui/react/menu";
+import { CaretDownIcon } from "@phosphor-icons/react";
 import { routing } from "@/i18n/routing";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 
@@ -59,12 +60,7 @@ export default function LocaleSwitcher() {
         aria-label={t("changeLanguage")}
       >
         {labels[locale]}
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-          <path
-            d="M11.3535 7.35352L8 10.707L4.64648 7.35352L5.35352 6.64648L8 9.29297L10.6465 6.64648L11.3535 7.35352Z"
-            fill="#A19D97"
-          />
-        </svg>
+        <CaretDownIcon size={12} aria-hidden />
       </Menu.Trigger>
 
       <Menu.Portal>

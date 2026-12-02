@@ -4,10 +4,9 @@ import { slugField, type CollectionConfig, type Field } from "payload";
 import { isAdmin } from "@/access/isAdmin";
 import { isAdminOrModerator } from "@/access/isAdminOrModerator";
 
-// Settings of an image inserted in a post's text (click the image, then the
-// pencil): how wide, where in the column, and a caption. They are stored
-// with the post, not on the Media file, so one photo can be set differently
-// in different posts. Rendered by components/ui/PostImage.tsx.
+// Per-insertion image settings, stored with the post rather than on Media,
+// so one photo can be placed differently in different posts. Rendered by
+// components/ui/PostImage.tsx.
 const imageFields: Field[] = [
   {
     name: "size",
@@ -39,9 +38,7 @@ const imageFields: Field[] = [
   },
 ];
 
-// Blog posts. Every post is written in English first; a language it isn't
-// translated into shows the English text (Payload's locale fallback), so a
-// post never disappears from one language of the site.
+// Untranslated fields fall back to English (Payload's locale fallback).
 export const Posts: CollectionConfig = {
   slug: "posts",
   defaultSort: "-publishedAt",
@@ -53,7 +50,6 @@ export const Posts: CollectionConfig = {
     drafts: true,
   },
   access: {
-    // Visitors only see published posts; drafts are for the editors.
     read: ({ req }) => (req.user ? true : { _status: { equals: "published" } }),
     create: isAdminOrModerator,
     update: isAdminOrModerator,

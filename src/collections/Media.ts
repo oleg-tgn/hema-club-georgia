@@ -6,9 +6,7 @@ import { isAdminOrModerator } from "@/access/isAdminOrModerator";
 export const Media: CollectionConfig = {
   slug: "media",
   admin: {
-    // Moderators still upload/pick media through the upload fields on
-    // Instructors and the Gallery section — they don't need the standalone library
-    // in the sidebar.
+    // Moderators upload through the fields that use media.
     hidden: ({ user }) => user?.role !== "admin",
   },
   access: {

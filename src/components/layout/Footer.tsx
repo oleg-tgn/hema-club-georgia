@@ -2,9 +2,11 @@ import config from "@payload-config";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getPayload } from "payload";
 import type { Locale } from "@/i18n/routing";
-import FacebookIcon from "../icons/FacebookIcon";
-import InstagramIcon from "../icons/InstagramIcon";
-import PhoneIcon from "../icons/PhoneIcon";
+import {
+  FacebookLogoIcon,
+  InstagramLogoIcon,
+  PhoneIcon,
+} from "@phosphor-icons/react/dist/ssr";
 import Container from "../ui/Container";
 
 // An alias on the club domain (Cloudflare Email Routing forwards it), so the
@@ -25,12 +27,12 @@ export default async function Footer() {
     {
       url: contacts.instagram,
       label: contacts.instagramLabel || "Instagram",
-      Icon: InstagramIcon,
+      Icon: InstagramLogoIcon,
     },
     {
       url: contacts.facebook,
       label: contacts.facebookLabel || "Facebook",
-      Icon: FacebookIcon,
+      Icon: FacebookLogoIcon,
     },
   ].filter((link) => link.url);
 
@@ -64,7 +66,7 @@ export default async function Footer() {
                     href={`tel:${contacts.phone.replace(/[^\d+]/g, "")}`}
                     className="hover:text-gold-200 flex items-center gap-2 py-1.5 tabular-nums transition-colors lg:py-0"
                   >
-                    <PhoneIcon className="size-5 shrink-0" />
+                    <PhoneIcon size={20} className="text-night shrink-0" />
                     <span>{contacts.phone}</span>
                   </a>
                 </li>
@@ -77,7 +79,7 @@ export default async function Footer() {
                     rel="noopener noreferrer"
                     className="hover:text-gold-200 flex items-center gap-2 py-1.5 transition-colors lg:py-0"
                   >
-                    <Icon className="size-5 shrink-0" />
+                    <Icon size={20} className="text-night shrink-0" />
                     <span>{label}</span>
                   </a>
                 </li>
@@ -85,8 +87,6 @@ export default async function Footer() {
             </ul>
           )}
 
-          {/* Shares the contacts' last baseline (both are aligned by last
-            baseline), in the small grey of a note. */}
           <span className="text-asphalt text-xs lg:order-3 lg:self-baseline-last lg:justify-self-end">
             {t.rich("credit", {
               name: (chunks) => (

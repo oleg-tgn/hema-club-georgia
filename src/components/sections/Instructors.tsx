@@ -14,7 +14,7 @@ function ProfileLink({ href, children }: { href: string; children: string }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="text-night hover:text-gold-200 flex items-center gap-2"
+      className="text-night hover:text-gold-200 flex items-center gap-2 transition-colors"
     >
       {children}
       <ExternalIcon className="h-4 w-4" />

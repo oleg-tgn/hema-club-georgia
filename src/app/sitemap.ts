@@ -4,15 +4,10 @@ import { getPayload } from "payload";
 import { routing } from "@/i18n/routing";
 import { languageUrls, SITE_URL } from "@/lib/seo";
 
-// Rebuilt at most once an hour, so a newly published post shows up here
-// without a deploy.
 export const revalidate = 3600;
 
-// The site's pages (the part after the language).
 const PAGES = ["", "/instructors", "/tournaments", "/gallery", "/blog", "/faq"];
 
-// Every page in every language, each listing its other language versions,
-// plus every published post. Search engines find it through robots.txt.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const payload = await getPayload({ config });
   const { docs: posts } = await payload.find({

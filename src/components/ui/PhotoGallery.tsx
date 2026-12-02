@@ -14,9 +14,13 @@ import "yet-another-react-lightbox/styles.css";
 import "yet-another-react-lightbox/plugins/captions.css";
 import "yet-another-react-lightbox/plugins/counter.css";
 
-import ArrowIcon from "../icons/ArrowIcon";
-import CloseIcon from "../icons/CloseIcon";
-import ZoomIcon from "../icons/ZoomIcon";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  MagnifyingGlassMinusIcon,
+  MagnifyingGlassPlusIcon,
+  XIcon,
+} from "@phosphor-icons/react";
 
 export type GalleryImage = {
   id: string;
@@ -26,9 +30,8 @@ export type GalleryImage = {
   caption: string;
 };
 
-// Screen-sized variants come from Next's optimizer (same URLs next/image
-// would use); the untouched original goes last so zooming in can reach
-// full detail instead of upscaling a screen-sized copy.
+// Screen-sized variants from Next's optimizer, plus the original last so
+// zoom reaches full detail.
 function toSlide({ url, width, height, caption }: GalleryImage): SlideImage {
   const { props } = getImageProps({
     src: url,
@@ -57,13 +60,10 @@ function toSlide({ url, width, height, caption }: GalleryImage): SlideImage {
   };
 }
 
-// Album breakpoints are container widths, not viewport widths; these
-// roughly track Tailwind's sm / lg with the page padding taken off.
+// Container widths, not viewport: roughly sm / lg minus page padding.
 const BREAKPOINTS = [600, 960] as const;
 
-// Album width per viewport, mirroring Container (max-w-384 and its
-// px-4 / sm:px-5 / md:px-10). The album turns this into each photo's
-// `sizes`, taking columns and gaps into account.
+// Album width per viewport. Keep in sync with Container's max-w/padding.
 const ALBUM_SIZES = {
   size: "calc(100vw - 32px)",
   sizes: [
@@ -85,10 +85,8 @@ export default function PhotoGallery({
 
   return (
     <>
-      {/* Masonry fills the shortest column next, so the order reads across
-          rows (CSS columns would read down each column). SSR renders every
-          breakpoint and lets container queries pick one - no layout jump
-          on hydration. */}
+      {/* Masonry, not CSS columns: order reads across rows. SSR renders every
+          breakpoint and container queries pick one, so no hydration jump. */}
       <SSR breakpoints={BREAKPOINTS}>
         <MasonryPhotoAlbum
           photos={photos.map((photo, i) => ({
@@ -133,26 +131,20 @@ export default function PhotoGallery({
         open={index >= 0}
         index={index}
         close={() => setIndex(-1)}
-        // Stop at the last photo, like the last page of an album, instead of
-        // wrapping round to the first.
         carousel={{ finite: true }}
         slides={photos.map(toSlide)}
         plugins={[Captions, Counter, Zoom]}
         zoom={{ maxZoomPixelRatio: 2, scrollToZoom: true }}
         captions={{ descriptionTextAlign: "center" }}
         controller={{ closeOnBackdropClick: true }}
-        // Circled arrows in the site's style; the circle itself is drawn in
-        // globals.css (.gallery-lightbox). Toolbar icons share the arrows'
-        // line weight but stay unframed - they're secondary.
+        // Button styles: .gallery-lightbox in globals.css
         className="gallery-lightbox"
         render={{
-          iconPrev: () => <ArrowIcon direction="left" className="h-8 w-8" />,
-          iconNext: () => <ArrowIcon direction="right" className="h-8 w-8" />,
-          iconClose: () => (
-            <CloseIcon className="size-4.5" strokeWidth={1.78} />
-          ),
-          iconZoomIn: () => <ZoomIcon direction="in" className="h-8 w-8" />,
-          iconZoomOut: () => <ZoomIcon direction="out" className="h-8 w-8" />,
+          iconPrev: () => <ArrowLeftIcon size={24} />,
+          iconNext: () => <ArrowRightIcon size={24} />,
+          iconClose: () => <XIcon size={24} />,
+          iconZoomIn: () => <MagnifyingGlassPlusIcon size={24} />,
+          iconZoomOut: () => <MagnifyingGlassMinusIcon size={24} />,
         }}
         labels={{
           Lightbox: title,

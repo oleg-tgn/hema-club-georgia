@@ -55,16 +55,11 @@ export default buildConfig({
   },
   onInit: seedUsers,
   secret: process.env.PAYLOAD_SECRET || "",
-  // Required so emailed links (invite/reset-password) point at the right host.
-  // Without it, Payload can't safely trust the request's Host header and
-  // falls back to an empty origin. Set SERVER_URL per Vercel environment
-  // (dev.hemageorgia.com for Preview, hemageorgia.com for Production).
+  // Origin for links in emails (invite, password reset). Set per Vercel
+  // environment.
   serverURL: process.env.SERVER_URL || "http://localhost:3000",
-  // Payload only accepts the auth cookie on write requests (POST/PATCH/DELETE)
-  // whose Origin header is in this list — anything else is treated as
-  // logged-out and fails with "You are not allowed to perform this action".
-  // The site is reachable from several domains, so allow all of them.
-  // VERCEL_URL / VERCEL_BRANCH_URL are set by Vercel per deployment (no scheme).
+  // Origins whose auth cookie Payload accepts on writes; others get
+  // "You are not allowed to perform this action".
   csrf: [
     process.env.SERVER_URL || "http://localhost:3000",
     "https://hemageorgia.com",
@@ -101,9 +96,8 @@ export default buildConfig({
             `${process.env.R2_PUBLIC_URL}/${filename}`,
         },
       },
-      // Vercel caps function request bodies at 4.5MB, so the browser uploads
-      // straight to R2 via a presigned URL. Needs a CORS rule on the bucket
-      // allowing PUT from the site's domains.
+      // Vercel caps request bodies at 4.5MB, so the browser uploads to R2
+      // directly (needs a bucket CORS rule allowing PUT from our domains).
       clientUploads: {
         access: ({ req }) =>
           req.user?.role === "admin" || req.user?.role === "moderator",

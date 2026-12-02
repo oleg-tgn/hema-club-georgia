@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { routing } from "@/i18n/routing";
 
-// The one address search engines should know the site by. www and every
-// other host (dev, *.vercel.app) point here through canonical links, so
-// Google never counts them as separate copies of the site.
+// Canonical origin for every host (www, dev, *.vercel.app).
 export const SITE_URL = "https://hemageorgia.com";
 
 export const SITE_NAME = "Saint George's HEMA School";
@@ -15,9 +13,7 @@ const OG_LOCALES: Record<string, string> = {
   ru: "ru_RU",
 };
 
-// Every language version of one page: /en/faq, /ka/faq, /ru/faq. `path` is
-// the part after the language ("" for the home page, "/faq", "/blog/x").
-// x-default is the version for a visitor whose language the site lacks.
+// hreflang map for a path after the locale ("" for home, "/faq", ...).
 export function languageUrls(path: string): Record<string, string> {
   return {
     ...Object.fromEntries(
@@ -27,9 +23,7 @@ export function languageUrls(path: string): Record<string, string> {
   };
 }
 
-// The metadata every page shares, so Google reads /en/faq, /ka/faq and
-// /ru/faq as one page in three languages rather than three duplicates,
-// and a shared link shows the page's title and description.
+// Canonical, hreflang alternates and Open Graph for a page.
 export function pageMetadata({
   locale,
   path,
@@ -41,7 +35,7 @@ export function pageMetadata({
   path: string;
   title: string;
   description?: string;
-  // Set for a blog post: it is then marked as an article.
+  // Blog posts only: makes og:type "article".
   publishedTime?: string;
 }): Metadata {
   const url = `${SITE_URL}/${locale}${path}`;

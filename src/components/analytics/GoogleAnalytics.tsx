@@ -6,12 +6,10 @@ import { CONSENT_KEY, CONSENT_REGIONS } from "./consent";
 // deployments don't count as visits.
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
-// Google tag (gtag.js) with Consent Mode, same setup as the Wolf's Head
-// landing: visitors from EU/EEA/UK/CH are counted without cookies until they
-// accept the banner; everyone else is counted normally. Ads storage is
-// always denied — the site shows no ads.
-// Page views on client-side navigation are sent by GA itself (enhanced
-// measurement, "page changes based on browser history events").
+// gtag.js with Consent Mode: in CONSENT_REGIONS analytics runs cookieless
+// until the banner is accepted, elsewhere it is granted by default. Ads
+// storage is always denied. Client-side navigations are tracked by GA's
+// enhanced measurement (history events), not by us.
 export default function GoogleAnalytics() {
   if (!GA_ID) return null;
 

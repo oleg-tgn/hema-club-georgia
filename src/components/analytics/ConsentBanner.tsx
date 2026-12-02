@@ -25,10 +25,9 @@ async function needsConsent(): Promise<boolean> {
   }
 }
 
-// Shown only to visitors from CONSENT_REGIONS who haven't answered yet.
-// The country comes from Cloudflare's /cdn-cgi/trace (the site sits behind
-// Cloudflare; locally the request fails and the banner stays hidden).
-// Add ?show-consent to the URL to preview it.
+// Shown to unanswered visitors from CONSENT_REGIONS. Country comes from
+// Cloudflare's /cdn-cgi/trace (fails locally, so the banner stays hidden).
+// Preview with ?show-consent.
 export default function ConsentBanner() {
   const t = useTranslations("Consent");
   const [open, setOpen] = useState(false);

@@ -5,30 +5,23 @@ import type { Media } from "@/payload-types";
 type Size = "full" | "medium" | "small";
 type Position = "center" | "left" | "right";
 
-// The settings an editor gives an image in a post (see the `content` field
-// in collections/Posts.ts). Images inserted before they existed have none
-// and stay full width.
+// Per-image fields from collections/Posts.ts. Older images have none.
 type ImageSettings = {
   size?: Size | null;
   position?: Position | null;
   caption?: string | null;
 };
 
-// Largest rendered width, as a share of the 640px column (the same limits
-// as .post-figure-* in globals.css), so the browser picks a file of the
-// right size.
+// Max rendered width as a share of the 640px column, for `sizes`.
+// Keep in sync with .post-figure-* in globals.css.
 const COLUMN = 640;
 const SHARE: Record<Size, number> = { full: 1, medium: 0.6, small: 0.4 };
 
-// An image in a blog post, set like an illustration in a book: full column
-// width, or narrower - centred, or to one side with the text running
-// around it - with an optional caption under it.
 export default function PostImage({
   node,
   preload = false,
 }: {
   node: SerializedUploadNode;
-  // Load at once: the image is on the first screen.
   preload?: boolean;
 }) {
   const media = node.value as Media | number | string;

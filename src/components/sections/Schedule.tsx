@@ -30,8 +30,6 @@ function ScheduleCard({ doc, t }: { doc: ScheduleGroup; t: TFunc }) {
         <Heading as="h3" className="shrink-0 whitespace-nowrap">
           {weapon?.name ?? doc.title}
         </Heading>
-        {/* The engraving gives way to the name on narrow cards: its mask
-            is `contain`, so a squeezed box just draws it smaller. */}
         {weapon && (
           <WeaponIcon
             slug={weapon.slug}
@@ -46,8 +44,6 @@ function ScheduleCard({ doc, t }: { doc: ScheduleGroup; t: TFunc }) {
               {section.label || t("levels.all")}
             </p>
             {(section.rows ?? []).map((row, idx) => (
-              // Dot leaders carry the eye from the day to its time, set to
-              // the right edge, like a line in a book's contents.
               <div key={idx} className="flex items-baseline gap-2">
                 <span>{t(`days.${row.day}`)}</span>
                 <span
@@ -86,7 +82,6 @@ export default async function Schedule() {
         className="pointer-events-none absolute inset-0 mx-auto hidden w-full max-w-160 select-none sm:block"
       >
         <span className="frieze absolute -inset-y-4 left-0" />
-        {/* Mirrored, so the two borders face each other. */}
         <span className="frieze absolute -inset-y-4 right-0 -scale-x-100" />
       </div>
       <Heading as="h2" className="relative text-center">

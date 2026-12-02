@@ -6,10 +6,8 @@ import { pageMetadata, SITE_NAME } from "@/lib/seo";
 
 export const revalidate = 60;
 
-// Without this list the route is rendered on every request and never
-// cached. With it, published posts are built ahead (and refreshed every
-// minute); a post published later is built on its first visit and cached
-// from then on.
+// Without it the route is never cached. Posts published later are built
+// on first visit.
 export async function generateStaticParams() {
   return (await getPostSlugs()).map((slug) => ({ slug }));
 }

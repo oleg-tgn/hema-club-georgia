@@ -2,9 +2,8 @@ import type { MetadataRoute } from "next";
 import { headers } from "next/headers";
 import { SITE_URL } from "@/lib/seo";
 
-// Only the production domain is crawlable. Everything else — dev.hemageorgia.com,
-// *.vercel.app deployment URLs, localhost — would show up in search as
-// a duplicate of the real site, so it's closed to robots.
+// Only the production domain is crawlable; dev, *.vercel.app and localhost
+// are closed so they don't show up as duplicates.
 const PRODUCTION_HOSTS = new Set(["hemageorgia.com", "www.hemageorgia.com"]);
 
 export default async function robots(): Promise<MetadataRoute.Robots> {

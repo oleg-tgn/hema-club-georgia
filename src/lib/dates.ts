@@ -1,9 +1,5 @@
-// Dates as the site writes them: "7 October 2026", "7 октября 2026",
-// day first in every language. Dates are picked as whole days in Tbilisi,
-// so they are read there too.
-
-// Plain "en" is American ("October 7, 2026"); our readers are mostly
-// European, so English dates are British.
+// "7 October 2026" / "7 октября 2026", in Tbilisi time (dates are picked
+// as whole days there). English uses en-GB for day-first order.
 function formatter(locale: string) {
   return new Intl.DateTimeFormat(locale === "en" ? "en-GB" : locale, {
     day: "numeric",
@@ -13,7 +9,7 @@ function formatter(locale: string) {
   });
 }
 
-// Russian adds "г." after the year; the year reads as one without it.
+// Drop the "г." Russian adds after the year.
 function tidy(text: string, locale: string): string {
   return locale === "ru" ? text.replace(/\s?г\./g, "") : text;
 }
@@ -22,7 +18,6 @@ export function formatDate(date: string | Date, locale: string): string {
   return tidy(formatter(locale).format(new Date(date)), locale);
 }
 
-// "12–14 September 2025", "30 October – 1 November 2026".
 export function formatDateRange(
   start: string | Date,
   end: string | Date,
