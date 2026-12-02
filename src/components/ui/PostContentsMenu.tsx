@@ -3,6 +3,7 @@
 import { useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { Dialog } from "@base-ui/react/dialog";
+import { CaretDownIcon } from "@phosphor-icons/react";
 import type { OutlineItem } from "@/lib/posts";
 import PostContents from "./PostContents";
 
@@ -37,22 +38,9 @@ export default function PostContentsMenu({
     <Dialog.Root open={open} onOpenChange={setOpen}>
       {slot &&
         createPortal(
-          <Dialog.Trigger className="group flex h-11 items-center gap-1 px-2 text-base font-semibold text-black/40 transition-colors hover:text-black data-popup-open:text-black">
+          <Dialog.Trigger className="flex h-11 items-center gap-1 px-2 text-base font-semibold text-black/40 transition-colors hover:text-black data-popup-open:text-black">
             {label}
-            {/* the same chevron as the language switcher, flipped when open */}
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 16 16"
-              fill="none"
-              aria-hidden
-              className="transition-transform group-data-popup-open:rotate-180"
-            >
-              <path
-                d="M11.3535 7.35352L8 10.707L4.64648 7.35352L5.35352 6.64648L8 9.29297L10.6465 6.64648L11.3535 7.35352Z"
-                fill="#A19D97"
-              />
-            </svg>
+            <CaretDownIcon size={12} aria-hidden className="translate-y-px" />
           </Dialog.Trigger>,
           slot,
         )}
