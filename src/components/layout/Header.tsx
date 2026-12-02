@@ -65,10 +65,7 @@ function Nav({
   return (
     <nav className={`items-center gap-6 xl:gap-8 ${className}`}>
       {menuLinks.map(({ href, labelKey, section }) => {
-        // Section links get their active state from the CSS scroll-timeline
-        // animation below (see globals.css); only plain-route links need a
-        // JS-driven active check against pathname. A route's sub-pages (a
-        // blog post under /blog) keep its link active.
+        // Section links are highlighted by CSS scroll timelines (globals.css).
         const isActive =
           section === null &&
           (pathname === href || pathname.startsWith(`${href}/`));
@@ -156,8 +153,7 @@ export default function Header() {
   return (
     <header className="bg-paper-100 border-night/15 fixed top-0 z-50 w-full border-b">
       <Container className="flex h-(--header-height) items-center justify-between">
-        {/* Equal flex-1 sides keep the nav centred on the page even though
-            the logo is wider than the locale switcher. */}
+        {/* Equal flex-1 sides keep the nav centred. */}
         <div className="flex flex-1">
           {isHome ? (
             <a href="#">

@@ -1,15 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  /* The browser picks a font per character, left to right: Latin and
-     Cyrillic come from our fonts, Georgian letters (which they lack) from
-     the Noto Georgian fonts after them. Noto is only downloaded where a page
-     actually has Georgian text. No generic family before Noto, or a system
-     font could take the Georgian letters first. */
+  /* Noto covers Georgian, which Manrope/Literata lack; it loads only when
+     Georgian text is present. No generic family before Noto, or a system
+     font would take the Georgian glyphs. */
   --font-sans: var(--font-manrope), var(--font-noto-sans-georgian), sans-serif;
-  /* One serif family, Literata, for headings and text alike: its optical
-     size axis fits the letters to the size. Two tokens all the same, so
-     headings and running text say which they are. */
+  /* --font-text is an alias of --font-serif for running text. */
   --font-serif: var(--font-literata), var(--font-noto-serif-georgian), serif;
   --font-text: var(--font-serif);
 
@@ -19,10 +15,7 @@
   --color-gold-100: #c4a043;
   --color-gold-200: #9d7d2b;
 
-  /* Serif type sizes: headings per breakpoint (base / sm / lg / xl;
-     h3 changes little, so it has no lg step) and running
-     text. The same on every locale: Noto Serif Georgian runs about the size
-     of Literata. */
+  /* Heading sizes per breakpoint (base / sm / lg / xl; h3 has no lg). */
   --text-h1: 1.625rem;
   --text-h1-sm: 2.125rem;
   --text-h1-lg: 2.625rem;
@@ -34,13 +27,9 @@
   --text-h3: 1.25rem;
   --text-h3-sm: 1.375rem;
   --text-h3-xl: 1.625rem;
-  /* Running text, and tables such as the schedule too: one size for all
-     text on a page, so a table never looks set a touch off. 16/26 below
-     xl, 18/30 from xl (the override after @theme). */
+  /* Body and lead grow at xl (see the media query below). */
   --text-body: 1rem;
   --text-body--line-height: 1.625rem;
-  /* a step above running text, for minor subheadings in a post; like
-     the text, a step smaller below xl */
   --text-lead: 1.25rem;
   --text-lead--line-height: 1.875rem;
 }
@@ -57,8 +46,7 @@ html {
   --header-height: 52px;
   /* how far past the header a section must scroll before its nav link activates */
   --nav-active-offset: 200px;
-  /* space between the header's rule and whatever comes first below it: the
-     top of every page, and a section heading reached by an anchor link */
+  /* gap below the header, for page tops and anchor targets */
   --page-gap: 1rem;
   scroll-padding-top: calc(var(--header-height) + var(--page-gap));
   scroll-behavior: smooth;
@@ -192,11 +180,8 @@ nav a[data-section="join"] > span {
 }
 
 /*
- * Contents beside a long blog post: the link of the section being read is
- * darkened like the home page nav links above (no gold mark - the list is
- * quieter than the menu) - same keyframe, same line
- * `--nav-active-offset` below the header. The timelines are named per post
- * (inline styles in Post.tsx / PostContents.tsx).
+ * Post contents: same highlighting as the nav, without the dot. Timeline
+ * names are set inline (Post.tsx / PostContents.tsx).
  */
 .post-part {
   view-timeline-inset: calc(var(--header-height) + var(--nav-active-offset)) 0;
@@ -212,12 +197,7 @@ nav a[data-section="join"] > span {
   color: #000 !important;
 }
 
-/*
- * Carved frieze for the margins beside a narrow block: the Bedia church
- * frieze (10th-11th c.), rings threaded by zigzag straps, drawn in pale
- * grey like a printed book ornament. The 48 x 97 tile is set at 90% and repeats
- * down; faint, and fading in and out at the ends of the block.
- */
+/* Bedia church frieze ornament; the 48x97 tile is drawn at 90%. */
 @utility frieze {
   width: 43.2px;
   background-image: url("/images/ornaments/bedia-frieze.svg");
@@ -234,13 +214,9 @@ nav a[data-section="join"] > span {
 }
 
 /*
- * Media (video, map) beside a text column in a desktop row - the mirrored
- * Welcome / Join pair. The row must be an @container. The height is that of a
- * 4:3 box 5/11 of the row wide, at any width. The width never drops below
- * 5/11 (no shrink) and takes whatever the text column leaves: that column
- * keeps the default flex, so it sits at its measure (max-w-160) and only
- * shrinks when the row is too narrow. So no gap opens in the middle when the
- * container meets the screen edges - the frame just widens, towards ~3:2.
+ * Media beside a text column (Welcome / Join, xl). The row must be an
+ * @container. Height = a 4:3 box at 5/11 of the row; width is at least 5/11
+ * and grows into whatever the text column leaves, so no gap opens between.
  */
 @utility side-media {
   aspect-ratio: auto;
@@ -249,12 +225,7 @@ nav a[data-section="join"] > span {
   flex: 1 0 calc(100% * 5 / 11);
 }
 
-/*
- * The old-photograph look of the Welcome video: a toned, slightly darkened image
- * (media-tone) under a dark vignette (media-vignette, a separate layer over
- * the video). The vignette is the page's night darkened with a little gold,
- * so its shadow has the hue of the sepia and the gold accents.
- */
+/* Welcome video toning; the vignette is a separate layer over the video. */
 @utility media-tone {
   filter: grayscale(0.7) sepia(0.5) saturate(1.3) contrast(1.1) brightness(0.75);
 }
@@ -272,11 +243,7 @@ nav a[data-section="join"] > span {
   );
 }
 
-/*
- * FAQ: a short centred hairline between question/answer pairs - the
- * tailpiece's line. A pseudo-element, since a <dl> takes only <dt>/<dd>
- * groups, so the rule can't be an element of its own.
- */
+/* FAQ separator: a pseudo-element, since <dl> allows only <dt>/<dd> groups. */
 .faq-list > div + div {
   padding-top: 1.5rem;
 }
@@ -290,11 +257,8 @@ nav a[data-section="join"] > span {
 }
 
 /*
- * Text of a blog post (Payload rich text): running text in Literata,
- * subheadings in the display face like the page headings, images as book
- * illustrations, links in gold. Normal block flow rather than flex, so a
- * narrow image can float with the text running around it; flow-root keeps
- * a float at the end inside the text.
+ * Blog post rich text. Block flow, not flex, so images can float;
+ * flow-root contains a trailing float.
  */
 .post-body {
   display: flow-root;
@@ -307,10 +271,8 @@ nav a[data-section="join"] > span {
 .post-body > section > * + * {
   margin-top: 1.25rem;
 }
-/* A post with contents is cut into one section per subheading (Post.tsx).
-   They sit back-to-back, with no margin between them, so one of them is
-   always the one being read; flow-root keeps the subheading's top margin
-   inside its section. */
+/* Sections (Post.tsx) are back-to-back for the scroll timelines; flow-root
+   keeps the heading's top margin inside its section. */
 .post-body > section {
   display: flow-root;
   margin-top: 0;
@@ -378,8 +340,7 @@ nav a[data-section="join"] > span {
   font-style: italic;
   text-align: center;
 }
-/* Medium and small images never grow past their size (60% and 40% of the
-   40rem column) on any screen; on a narrower screen they shrink to fit. */
+/* 60% / 40% of the 40rem column; keep in sync with PostImage.tsx. */
 .post-body .post-figure-medium {
   max-width: 24rem;
 }
@@ -391,8 +352,7 @@ nav a[data-section="join"] > span {
   width: 100%;
   margin-inline: auto;
 }
-/* On phones no image floats: beside it the text would be a few words a
-   line. */
+/* No floats on phones. */
 @media (min-width: 40rem) {
   .post-body .post-figure-left,
   .post-body .post-figure-right {
@@ -420,11 +380,8 @@ nav a[data-section="join"] > span {
   border-color: rgb(157 125 43 / 0.6);
 }
 
-/*
- * Photo gallery lightbox (yet-another-react-lightbox): prev/next as outlined
- * circles instead of the library's bare shadowed chevrons. Scoped under the
- * lightbox's className so it outranks the library's own single-class rules.
- */
+/* Lightbox overrides, scoped under .gallery-lightbox to outrank the
+   library's single-class rules. */
 .gallery-lightbox .yarl__navigation_prev,
 .gallery-lightbox .yarl__navigation_next {
   display: flex;
@@ -477,7 +434,7 @@ nav a[data-section="join"] > span {
 .gallery-lightbox .yarl__toolbar .yarl__button:disabled {
   color: rgb(255 255 255 / 0.35);
 }
-/* phones swipe between photos, as the old gallery did */
+/* phones swipe instead */
 @media (width < 40rem) {
   .gallery-lightbox .yarl__navigation_prev,
   .gallery-lightbox .yarl__navigation_next {

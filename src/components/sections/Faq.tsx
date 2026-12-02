@@ -21,10 +21,6 @@ export default async function Faq() {
       <Heading as="h1" className="mb-2 text-center md:mb-4">
         {t("title")}
       </Heading>
-      {/* All answers stay open, like a newspaper's Q&A column: nothing is
-          hidden behind a click. Pairs are parted by a short centred rule, the
-          tailpiece's hairline, as a book parts sections; the tailpiece itself
-          comes once, closing the page (rule: .faq-list in globals.css). */}
       <dl className="faq-list font-text text-body w-full max-w-160">
         {(faq.items ?? []).map((item, i) => (
           <div key={item.id ?? i}>

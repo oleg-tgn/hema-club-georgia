@@ -4,8 +4,7 @@ import { cache } from "react";
 import type { Locale } from "@/i18n/routing";
 import type { Post } from "@/payload-types";
 
-// A published post by its address, in the page's language. Cached per
-// request, so the post page and its metadata fetch it once.
+// Cached per request: the page and generateMetadata share one fetch.
 export const getPost = cache(async (slug: string, locale: string) => {
   const payload = await getPayload({ config });
   const { docs } = await payload.find({
@@ -21,8 +20,7 @@ export const getPost = cache(async (slug: string, locale: string) => {
   return docs[0] ?? null;
 });
 
-// The addresses of all published posts. A post has one address in every
-// language, so this is not per language.
+// Slugs are not localized.
 export async function getPostSlugs(): Promise<string[]> {
   const payload = await getPayload({ config });
   const { docs } = await payload.find({
@@ -47,8 +45,7 @@ function textOf(node: LexicalNode): string {
   return (node.children ?? []).map(textOf).join("");
 }
 
-// What the blog list shows under the title: the post's lead, or else its
-// first paragraph in full - never a sentence cut off with an ellipsis.
+// The lead, or else the first non-empty paragraph in full.
 export function previewOf(post: Post): string | null {
   if (post.lead) return post.lead;
   const nodes = post.content.root.children as LexicalNode[];
@@ -66,9 +63,7 @@ export type OutlineItem = {
   level: 2 | 3;
 };
 
-// An address for a subheading, from its words: "#how-to-hold-the-sword".
-// Letters of any script are kept, so Russian and Georgian headings get
-// readable addresses too.
+// Keeps letters of any script, so ru/ka headings get readable ids.
 function slugify(text: string): string {
   return text
     .toLowerCase()
@@ -76,9 +71,8 @@ function slugify(text: string): string {
     .replace(/^-|-$/g, "");
 }
 
-// The post's subheadings (h2, and h3 under them) in order, with an id for
-// each - the contents list beside a long post. The ids are keyed by the
-// heading node, so the text can be rendered with the same ids.
+// h2/h3 subheadings with unique ids. `ids` is keyed by the heading node,
+// so the renderer can put the same ids on the headings.
 export function outlineOf(post: Post): {
   items: OutlineItem[];
   ids: Map<object, string>;

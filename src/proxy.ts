@@ -15,7 +15,7 @@ const enforceOrigin =
   Boolean(ORIGIN_SECRET) && process.env.VERCEL_ENV === "production";
 
 // Payload's admin and REST API, plus files with an extension, skip locale
-// routing — same exclusions the old matcher had.
+// routing.
 const SKIP_INTL = /^\/(api|admin)(\/|$)|\.[^/]+$/;
 
 export default function proxy(request: NextRequest) {

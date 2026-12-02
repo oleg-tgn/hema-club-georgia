@@ -9,8 +9,6 @@ import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import Heading from "../ui/Heading";
 import PostDateline from "../ui/PostDateline";
 
-// One entry of the list, like a line in a magazine's contents: dateline,
-// title, the opening paragraph. No cards or covers; hairlines between.
 function PostEntry({
   post,
   locale,
@@ -32,16 +30,12 @@ function PostEntry({
         </Link>
       </Heading>
       {preview && <p className="text-night font-text text-body">{preview}</p>}
-      {/* Same target as the title; hidden from the tab order and screen
-          readers so each post is announced as one link. */}
       <Link
         href={href}
         tabIndex={-1}
         aria-hidden
         className="text-gold-200 hover:text-gold-100 -mt-1 flex items-center gap-1 self-start text-base font-medium transition-colors"
       >
-        {/* An icon, not "→": Manrope's Google Fonts subsets lack the arrow,
-            so a system font would draw it. */}
         {readMore}
         <ArrowRightIcon
           size={16}

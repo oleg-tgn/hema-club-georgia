@@ -16,14 +16,12 @@ function bannerOf(tournament: Tournament) {
   return { url: media.url, alt: media.alt || tournament.name };
 }
 
-// "12–14 September 2025" / "12–14 сентября 2025" in the page's language.
 function formatDates(tournament: Tournament, locale: string): string {
   return tournament.endDate
     ? formatDateRange(tournament.startDate, tournament.endDate, locale)
     : formatDate(tournament.startDate, locale);
 }
 
-// Link labels stay in English on every language, like the names.
 function TournamentLinks({ tournament }: { tournament: Tournament }) {
   const { website, hemaRatings, hemagon, photos } = tournament.links ?? {};
   const links = [
@@ -36,8 +34,7 @@ function TournamentLinks({ tournament }: { tournament: Tournament }) {
   if (links.length === 0) return null;
 
   return (
-    // The padding widens the tap target for a finger; the negative margin
-    // takes it back, so the row looks as before.
+    // py-2.5 on links enlarges the tap target; -mt-1 compensates.
     <div className="-mt-1 flex flex-wrap gap-x-6 text-base sm:text-sm">
       {links.map((link) => (
         <a
@@ -55,15 +52,11 @@ function TournamentLinks({ tournament }: { tournament: Tournament }) {
   );
 }
 
-// The tournament's main page, which its name links to: the website, then
-// HEMA Ratings, then Hemagon. Every tournament is meant to have one of them;
-// "#" only keeps the link valid if none was filled in.
 function mainLinkOf(tournament: Tournament) {
   const { website, hemaRatings, hemagon } = tournament.links ?? {};
   return website || hemagon || hemaRatings || "#";
 }
 
-// A tournament is upcoming until its last day is over.
 function isUpcoming(tournament: Tournament) {
   const lastDay = new Date(tournament.endDate ?? tournament.startDate);
   return lastDay.getTime() + 24 * 60 * 60 * 1000 > Date.now();
@@ -89,9 +82,6 @@ function TournamentCard({
     <article
       className={`text-night grid grid-cols-1 gap-4 p-4 sm:grid-cols-[18rem_minmax(0,1fr)] sm:gap-6 sm:p-5 md:grid-cols-[22rem_minmax(0,1fr)] md:gap-8 ${frame}`}
     >
-      {/* The banner is the largest tap target, so it links where the name
-          does. Hidden from the keyboard and screen readers: for them the
-          name's link is enough, the same place twice would be noise. */}
       <a
         href={mainLink}
         target="_blank"

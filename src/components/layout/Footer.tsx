@@ -87,8 +87,6 @@ export default async function Footer() {
             </ul>
           )}
 
-          {/* Shares the contacts' last baseline (both are aligned by last
-            baseline), in the small grey of a note. */}
           <span className="text-asphalt text-xs lg:order-3 lg:self-baseline-last lg:justify-self-end">
             {t.rich("credit", {
               name: (chunks) => (

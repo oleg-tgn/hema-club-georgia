@@ -3,10 +3,7 @@ import { getPayload } from "payload";
 import type { Locale } from "@/i18n/routing";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
-// What the school is, in the vocabulary search engines read (schema.org):
-// a sports school in Tbilisi with an address, a phone and social profiles.
-// Google uses it to tie the site to the club in search and on the map.
-// Contacts come from the same Payload global as the footer.
+// schema.org data for the home page, from the Contacts global.
 export default async function SchoolJsonLd({
   locale,
   description,

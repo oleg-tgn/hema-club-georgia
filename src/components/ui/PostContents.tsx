@@ -1,9 +1,7 @@
 import type { OutlineItem } from "@/lib/posts";
 
-// The contents of a long post: its subheadings as links, h3 indented under
-// their h2. The link of the section being read is highlighted the way the
-// header nav highlights home page sections - by a scroll-driven animation
-// off that section's view-timeline (`.post-toc` in globals.css), no JS.
+// The current section's link is highlighted by a scroll-driven animation
+// (.post-toc in globals.css), no JS.
 export default function PostContents({
   items,
   label,
@@ -35,8 +33,7 @@ export default function PostContents({
   );
 }
 
-// The view-timeline of the post part for the i-th contents link: the
-// opening for the title, then the section of each subheading (Post.tsx).
+// Timeline name of the i-th post part (0 = opening). See Post.tsx.
 export function sectionTimeline(i: number): string {
   return `--post-section-${i}`;
 }

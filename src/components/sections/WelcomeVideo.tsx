@@ -4,11 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { PauseIcon, PlayIcon } from "@phosphor-icons/react";
 
-// The Welcome block's video: looping, muted, toned like an old photograph
-// (media-tone under a media-vignette layer, see globals.css). Pauses/resumes
-// on click anywhere on it. The icon shows on hover and stays while paused,
-// so a stopped video reads as stopped rather than broken. Starts paused for
-// prefers-reduced-motion.
 export default function WelcomeVideo() {
   const t = useTranslations("Video");
   const ref = useRef<HTMLVideoElement>(null);

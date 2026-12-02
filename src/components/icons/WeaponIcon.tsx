@@ -2,8 +2,7 @@ import Image from "next/image";
 
 type WeaponSlug = "longsword" | "rapier" | "saber";
 
-// Pre-rendered engravings with gilded grips, exported at 3x for sharp
-// retina display.
+// Exported at 3x the rendered size.
 const WEAPONS: Record<
   WeaponSlug,
   { src: string; width: number; height: number }
