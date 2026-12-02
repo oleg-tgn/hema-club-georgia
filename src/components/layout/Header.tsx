@@ -6,8 +6,7 @@ import { Dialog } from "@base-ui/react/dialog";
 import { Link, usePathname } from "@/i18n/navigation";
 import LocaleSwitcher, { LocaleRow } from "../ui/LocaleSwitcher";
 import Logo from "../icons/Logo";
-import BurgerIcon from "../icons/BurgerIcon";
-import CloseIcon from "../icons/CloseIcon";
+import { ListIcon, XIcon } from "@phosphor-icons/react";
 import Container from "../ui/Container";
 import { HEADER_SLOT_ID } from "../ui/PostContentsMenu";
 
@@ -111,12 +110,23 @@ function MobileNav({
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
+      {/* 44x44 tap target (Apple HIG / WCAG 2.5.5). -mr-3 lines the icon's
+          drawn lines up with the container edge: 8px button inset + ~3.7px
+          of Phosphor's own side bearing at 28px. */}
       <Dialog.Trigger
-        className="group text-night relative -mr-3 flex h-11 w-12.5 items-center justify-center transition-colors hover:text-black/60 xl:hidden"
+        className="group text-night relative -mr-3 flex size-11 items-center justify-center transition-colors hover:text-black/60 xl:hidden"
         aria-label={open ? t("closeMenu") : t("openMenu")}
       >
-        <BurgerIcon className="h-3 group-data-popup-open:hidden" />
-        <CloseIcon className="hidden h-4 group-data-popup-open:block" />
+        <ListIcon
+          size={28}
+          weight="light"
+          className="group-data-popup-open:hidden"
+        />
+        <XIcon
+          size={28}
+          weight="light"
+          className="hidden group-data-popup-open:block"
+        />
       </Dialog.Trigger>
 
       <Dialog.Portal>
