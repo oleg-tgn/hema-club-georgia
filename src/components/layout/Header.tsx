@@ -6,8 +6,7 @@ import { Dialog } from "@base-ui/react/dialog";
 import { Link, usePathname } from "@/i18n/navigation";
 import LocaleSwitcher, { LocaleRow } from "../ui/LocaleSwitcher";
 import Logo from "../icons/Logo";
-import BurgerIcon from "../icons/BurgerIcon";
-import CloseIcon from "../icons/CloseIcon";
+import { ListIcon, XIcon } from "@phosphor-icons/react";
 import Container from "../ui/Container";
 import { HEADER_SLOT_ID } from "../ui/PostContentsMenu";
 
@@ -111,17 +110,28 @@ function MobileNav({
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
+      {/* 44x44 tap target (Apple HIG / WCAG 2.5.5). -mr-3 lines the icon's
+          drawn lines up with the container edge: 8px button inset + ~3.7px
+          of Phosphor's own side bearing at 28px. */}
       <Dialog.Trigger
-        className="group text-night relative -mr-3 flex h-11 w-12.5 items-center justify-center transition-colors hover:text-black/60 xl:hidden"
+        className="group text-night relative -mr-3 flex size-11 items-center justify-center transition-colors hover:text-black/60 xl:hidden"
         aria-label={open ? t("closeMenu") : t("openMenu")}
       >
-        <BurgerIcon className="h-3 group-data-popup-open:hidden" />
-        <CloseIcon className="hidden h-4 group-data-popup-open:block" />
+        <ListIcon
+          size={28}
+          weight="light"
+          className="group-data-popup-open:hidden"
+        />
+        <XIcon
+          size={28}
+          weight="light"
+          className="hidden group-data-popup-open:block"
+        />
       </Dialog.Trigger>
 
       <Dialog.Portal>
-        <Dialog.Backdrop className="fixed inset-x-0 top-0 bottom-0 z-40 bg-black/40 backdrop-blur-md transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0" />
-        <Dialog.Popup className="bg-paper-100 fixed inset-x-0 top-(--header-height) z-40 flex flex-col gap-12 px-2 py-10 transition-[transform,opacity] duration-200 ease-out data-ending-style:-translate-y-2 data-ending-style:opacity-0 data-starting-style:-translate-y-2 data-starting-style:opacity-0">
+        <Dialog.Backdrop className="fixed inset-x-0 top-0 bottom-0 z-40 bg-black/40 backdrop-blur-md" />
+        <Dialog.Popup className="bg-paper-100 fixed inset-x-0 top-(--header-height) z-40 flex flex-col gap-12 px-2 py-10">
           <div onClick={() => setOpen(false)}>
             <Nav
               pathname={pathname}
@@ -149,9 +159,15 @@ export default function Header() {
         {/* Equal flex-1 sides keep the nav centred on the page even though
             the logo is wider than the locale switcher. */}
         <div className="flex flex-1">
-          <MenuLink href="/" section="" isHome={isHome} className="group">
-            <Logo className="block h-4 w-auto sm:h-5" />
-          </MenuLink>
+          {isHome ? (
+            <a href="#">
+              <Logo className="block h-4 w-auto sm:h-5" />
+            </a>
+          ) : (
+            <Link href="/">
+              <Logo className="block h-4 w-auto sm:h-5" />
+            </Link>
+          )}
         </div>
         <Nav pathname={pathname} isHome={isHome} className="hidden xl:flex" />
         <div className="flex flex-1 items-center justify-end gap-2 lg:gap-4">

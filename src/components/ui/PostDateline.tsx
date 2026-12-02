@@ -1,24 +1,20 @@
 import type { Post } from "@/payload-types";
-import { authorOf, formatPostDate } from "@/lib/posts";
+import { formatDate } from "@/lib/dates";
+import { authorOf } from "@/lib/posts";
 
-// Dateline over a post's title: "7 October 2026 · Author". Used in the blog
-// list and on the post itself.
+// "7 October 2026 · Author" over a post's title, in the list and on the post.
 export default function PostDateline({
   post,
   locale,
-  className = "",
 }: {
   post: Post;
   locale: string;
-  className?: string;
 }) {
   const author = authorOf(post);
 
   return (
-    <p
-      className={`text-night text-base font-semibold ${className}`}
-    >
-      {formatPostDate(post, locale)}
+    <p className="text-night text-base font-semibold">
+      {formatDate(post.publishedAt, locale)}
       {author && <span className="text-asphalt"> · {author}</span>}
     </p>
   );
