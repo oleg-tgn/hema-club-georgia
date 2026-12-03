@@ -197,13 +197,17 @@ nav a[data-section="join"] > span {
   color: #000 !important;
 }
 
-/* Bedia church frieze ornament; the 48x97 tile is drawn at 90%. */
+/*
+ * Bedia church frieze ornament. The 48x97 tile is drawn 87px tall (a whole
+ * pixel, so every repeat lands the same way); its strokes are sized so the
+ * visible lines come out exactly 1px at that scale.
+ */
 @utility frieze {
-  width: 43.2px;
+  width: 43px;
   background-image: url("/images/ornaments/bedia-frieze.svg");
-  background-size: 43.2px 87.3px;
+  background-size: auto 87px;
   background-repeat: repeat-y;
-  opacity: 0.2;
+  opacity: 0.15;
   mask-image: linear-gradient(
     to bottom,
     transparent,
