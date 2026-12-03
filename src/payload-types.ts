@@ -679,7 +679,10 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface Contact {
   id: string;
   addressLine: string;
-  googleMap: string;
+  /**
+   * Google Maps place link (Share → Copy link), e.g. https://maps.app.goo.gl/… The footer address links here. Leave empty to show the address as plain text.
+   */
+  googleMapLink?: string | null;
   /**
    * International format, shown as written, e.g. +995 591 01 59 07. Leave empty to hide.
    */
@@ -798,6 +801,10 @@ export interface Join {
     };
     [k: string]: unknown;
   };
+  /**
+   * Google Maps → Share → Embed a map → Copy HTML, then paste only the src URL from it (https://www.google.com/maps/embed?pb=…), without the <iframe> tag.
+   */
+  googleMapEmbed: string;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -807,7 +814,7 @@ export interface Join {
  */
 export interface ContactsSelect<T extends boolean = true> {
   addressLine?: T;
-  googleMap?: T;
+  googleMapLink?: T;
   phone?: T;
   instagram?: T;
   instagramLabel?: T;
@@ -860,6 +867,7 @@ export interface FaqSectionSelect<T extends boolean = true> {
 export interface JoinSelect<T extends boolean = true> {
   title?: T;
   description?: T;
+  googleMapEmbed?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

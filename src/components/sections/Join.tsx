@@ -1,16 +1,14 @@
 import config from "@payload-config";
 import { getLocale } from "next-intl/server";
 import { getPayload } from "payload";
-import { RichText } from "@payloadcms/richtext-lexical/react";
 import type { Locale } from "@/i18n/routing";
-import Heading from "../ui/Heading";
-import Tailpiece from "../ui/Tailpiece";
+import MediaSection from "../ui/MediaSection";
 
-// "Share → Embed a map" link for the "St.George HEMA School" place, so Google
-// shows its own place card with an "Open in Google Maps" link. The interface
-// language is the `!1s<lang>` part of the two `!3m2`/`!5m2` blocks.
-function mapEmbedSrc(locale: string) {
-  return `https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d186.15390386235114!2d44.8038282!3d41.7105386!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40440d6994838d65%3A0x4cfa18708fa533a7!2sSt.George%20HEMA%20School!5e0!3m2!1s${locale}!2sge!4v1790714162460!5m2!1s${locale}!2sge`;
+// `googleMapEmbed` is the src of Google's "Share → Embed a map" iframe (the URL
+// only, not the tag). The interface language is the `!1s<lang>!2s<region>` part
+// of the `!3m2`/`!5m2` blocks; swap it for the page locale.
+function mapEmbedSrc(src: string, locale: string) {
+  return src.replace(/!1s[a-z]{2}!2s/g, `!1s${locale}!2s`);
 }
 
 export default async function Join() {
@@ -23,26 +21,21 @@ export default async function Join() {
   });
 
   return (
-    <div className="text-night @container flex w-full flex-col items-center gap-4 lg:gap-12 xl:flex-row 2xl:gap-16">
-      <iframe
-        title={join.title}
-        src={mapEmbedSrc(locale)}
-        loading="lazy"
-        referrerPolicy="strict-origin-when-cross-origin"
-        allowFullScreen
-        className="xl:side-media order-last aspect-video w-full max-w-160 rounded-2xl border-0 mix-blend-multiply contrast-90 grayscale sepia-[.1] xl:order-first"
-      />
-
-      <div className="flex w-full max-w-160 flex-col gap-4 xl:gap-6">
-        <Heading as="h2" className="text-center xl:text-left">
-          {join.title}
-        </Heading>
-        <RichText
-          data={join.description}
-          className="[&_a]:text-gold-200 [&_a]:hover:text-gold-100 text-night/85 font-text text-body flex max-w-160 flex-col gap-4 [&_a]:transition-colors"
+    <MediaSection
+      title={join.title}
+      headingAs="h2"
+      description={join.description}
+      media={
+        <iframe
+          title={join.title}
+          src={mapEmbedSrc(join.googleMapEmbed, locale)}
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+          className="block h-full w-full border-0 mix-blend-multiply contrast-90 grayscale sepia-[.1]"
         />
-        <Tailpiece />
-      </div>
-    </div>
+      }
+      mediaSide="left"
+    />
   );
 }

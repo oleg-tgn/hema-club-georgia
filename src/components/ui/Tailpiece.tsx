@@ -1,14 +1,28 @@
 // Book-style tailpiece closing a text: two crossed swords between hairlines.
-export default function Tailpiece() {
-  const sword = (
-    <g stroke="currentColor" strokeLinecap="round" fill="none">
-      <path d="M9 23 L 27 5" strokeWidth="1.6" />
-      <path d="M6.5 20.5 L 11.5 25.5" strokeWidth="1.6" />
-      <path d="M9 23 L 5.5 26.5" strokeWidth="2.2" />
-      <circle cx="4.6" cy="27.4" r="1.3" fill="currentColor" stroke="none" />
+
+const BLADE = "M0 -0.8 L22.4 -0.8 L25 0 L22.4 0.8 L0 0.8Z";
+const GUARD =
+  "M-0.7 0.9 L-0.7 -0.9 L0.6 -4.8 L2.2 -4.3 L0.7 -0.9 L0.7 0.9 L2.2 4.3 L0.6 4.8Z";
+const GRIP = "M-0.7 -0.9 L-5 -0.55 L-5 0.55 L-0.7 0.9Z";
+
+function Sword({ front }: { front?: boolean }) {
+  return (
+    <g transform="translate(9.3 22.7) rotate(-45)" fill="currentColor">
+      <path
+        d={BLADE}
+        stroke={front ? "var(--color-paper-100)" : undefined}
+        strokeWidth={front ? 2 : undefined}
+        vectorEffect={front ? "non-scaling-stroke" : undefined}
+        paintOrder="stroke"
+      />
+      <path d={GUARD} />
+      <path d={GRIP} />
+      <circle cx="-6.1" cy="0" r="1.3" />
     </g>
   );
+}
 
+export default function Tailpiece() {
   return (
     <div
       aria-hidden
@@ -16,8 +30,10 @@ export default function Tailpiece() {
     >
       <span className="bg-gold-200/60 h-px w-10 md:w-16" />
       <svg viewBox="0 0 32 32" className="h-6 w-auto md:h-8">
-        {sword}
-        <g transform="matrix(-1 0 0 1 32 0)">{sword}</g>
+        <Sword />
+        <g transform="matrix(-1 0 0 1 32 0)">
+          <Sword front />
+        </g>
       </svg>
       <span className="bg-gold-200/60 h-px w-10 md:w-16" />
     </div>

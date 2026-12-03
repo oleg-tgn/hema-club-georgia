@@ -9,7 +9,7 @@ const WEAPONS: Record<
 > = {
   longsword: { src: "/images/weapons/longsword.webp", width: 212, height: 42 },
   rapier: { src: "/images/weapons/rapier.webp", width: 202, height: 42 },
-  saber: { src: "/images/weapons/saber.webp", width: 182, height: 38 },
+  saber: { src: "/images/weapons/saber.webp", width: 182, height: 44 },
 };
 
 type WeaponIconProps = {

@@ -22,5 +22,14 @@ export const JoinSection: GlobalConfig = {
       required: true,
       localized: true,
     },
+    {
+      name: "googleMapEmbed",
+      type: "text",
+      required: true,
+      admin: {
+        description:
+          "Google Maps → Share → Embed a map → Copy HTML, then paste only the src URL from it (https://www.google.com/maps/embed?pb=…), without the <iframe> tag.",
+      },
+    },
   ],
 };
