@@ -23,7 +23,7 @@ export default async function Join() {
   });
 
   return (
-    <div className="text-night @container flex w-full flex-col items-center gap-4 lg:gap-12 xl:flex-row 2xl:gap-16">
+    <div className="text-night @container flex w-full flex-col items-center gap-8 lg:gap-12 xl:flex-row 2xl:gap-16">
       <iframe
         title={join.title}
         src={mapEmbedSrc(join.googleMapEmbed, locale)}
