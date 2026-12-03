@@ -44,9 +44,9 @@ export default async function Footer() {
         <div className="mx-auto flex max-w-160 flex-col gap-6 lg:grid lg:max-w-none lg:grid-cols-3 lg:items-start">
           <div className="flex flex-col lg:order-2 lg:items-center lg:text-center">
             <span className="font-semibold">St. George HEMA School</span>
-            {contacts.googleMap ? (
+            {contacts.googleMapLink ? (
               <a
-                href={contacts.googleMap}
+                href={contacts.googleMapLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-gold-200 self-start transition-colors lg:self-center"

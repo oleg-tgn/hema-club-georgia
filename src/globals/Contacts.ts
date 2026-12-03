@@ -15,10 +15,12 @@ export const Contacts: GlobalConfig = {
       defaultValue: "",
     },
     {
-      name: "googleMap",
+      name: "googleMapLink",
       type: "text",
-      required: true,
-      defaultValue: "",
+      admin: {
+        description:
+          "Google Maps place link (Share → Copy link), e.g. https://maps.app.goo.gl/… The footer address links here. Leave empty to show the address as plain text.",
+      },
     },
     {
       name: "phone",
