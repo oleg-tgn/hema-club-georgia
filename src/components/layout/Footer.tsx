@@ -60,7 +60,7 @@ export default async function Footer() {
           {schedule.length > 0 && (
             <section className="flex flex-col">
               <h2 className={labelClass}>{t("labels.schedule")}</h2>
-              <ul className="flex w-fit min-w-56 flex-col gap-1 lg:gap-0">
+              <ul className="flex w-fit min-w-56 flex-col gap-1 lg:min-w-0 lg:gap-0">
                 {schedule.map(({ id, name, days }) => (
                   <li
                     key={id}
