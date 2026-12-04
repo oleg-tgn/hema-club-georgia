@@ -88,7 +88,7 @@ export default async function Schedule() {
         {t("title")}
       </Heading>
       <div className="relative flex w-full justify-center">
-        <div className="text-night/85 font-text text-body relative flex w-full flex-col gap-6 sm:max-w-112.5 xl:leading-7">
+        <div className="text-night/85 font-text text-body relative flex w-full flex-col gap-6 sm:max-w-112.5">
           {groups.map((doc) => (
             <ScheduleCard key={doc.id} doc={doc} t={t} />
           ))}

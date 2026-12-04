@@ -15,31 +15,25 @@
   --color-gold-100: #c4a043;
   --color-gold-200: #9d7d2b;
 
-  /* Heading sizes per breakpoint (base / sm / lg / xl; h3 has no lg). */
+  /* Heading sizes per breakpoint (base / sm / lg / xl; h3 has no lg). A book
+     scale over the 16px body text, at xl 22 / 32 / 40px: not the display
+     sizes of a landing page. */
   --text-h1: 1.625rem;
-  --text-h1-sm: 2.125rem;
-  --text-h1-lg: 2.625rem;
-  --text-h1-xl: 3.25rem;
-  --text-h2: 1.5rem;
-  --text-h2-sm: 1.75rem;
-  --text-h2-lg: 2.125rem;
-  --text-h2-xl: 2.625rem;
-  --text-h3: 1.25rem;
-  --text-h3-sm: 1.375rem;
-  --text-h3-xl: 1.625rem;
-  /* Body and lead grow at xl (see the media query below). */
+  --text-h1-sm: 1.875rem;
+  --text-h1-lg: 2.125rem;
+  --text-h1-xl: 2.5rem;
+  --text-h2: 1.375rem;
+  --text-h2-sm: 1.5rem;
+  --text-h2-lg: 1.75rem;
+  --text-h2-xl: 2rem;
+  --text-h3: 1.1875rem;
+  --text-h3-sm: 1.25rem;
+  --text-h3-xl: 1.375rem;
+  /* One body size at every width: 16/26, the reading standard (Wikipedia). */
   --text-body: 1rem;
   --text-body--line-height: 1.625rem;
   --text-lead: 1.25rem;
   --text-lead--line-height: 1.875rem;
-}
-@media (min-width: 80rem) {
-  :root {
-    --text-body: 1.125rem;
-    --text-body--line-height: 1.875rem;
-    --text-lead: 1.375rem;
-    --text-lead--line-height: 2.125rem;
-  }
 }
 
 html {
