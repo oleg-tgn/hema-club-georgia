@@ -20,18 +20,18 @@ export default function MediaSection({
 }: MediaSectionProps) {
   return (
     <div
-      className={`text-night @container flex w-full flex-col items-center gap-8 lg:gap-12 2xl:gap-16 ${
+      className={`text-night flex w-full flex-col items-center gap-8 lg:gap-12 2xl:gap-16 ${
         mediaSide === "left" ? "xl:flex-row-reverse" : "xl:flex-row"
       }`}
     >
-      <div className="flex w-full max-w-160 flex-col gap-4 xl:gap-6">
+      <div className="flex w-full max-w-160 flex-col gap-4 xl:max-w-none xl:flex-1 xl:basis-0 xl:gap-6">
         <Heading as={headingAs} className="text-center xl:text-left">
           {title}
         </Heading>
         {description && (
           <RichText
             data={description}
-            className="[&_a]:text-gold-200 [&_a]:hover:text-gold-100 text-night/85 font-text text-body flex max-w-160 flex-col gap-4 [&_a]:transition-colors"
+            className="[&_a]:text-gold-200 [&_a]:hover:text-gold-100 text-night/85 font-text text-body flex flex-col gap-4 [&_a]:transition-colors"
           />
         )}
         <Tailpiece />

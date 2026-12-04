@@ -212,15 +212,13 @@ nav a[data-section="join"] > span {
 }
 
 /*
- * Media beside a text column (Welcome / Join, xl). The row must be an
- * @container. Height = a 4:3 box at 5/11 of the row; width is at least 5/11
- * and grows into whatever the text column leaves, so no gap opens between.
+ * Media beside a text column (Welcome / Join, xl): the two columns share the
+ * row equally; the media keeps a 4:3 box at that width.
  */
 @utility side-media {
-  aspect-ratio: auto;
-  height: calc(100cqw * 5 / 11 * 3 / 4);
+  aspect-ratio: 4 / 3;
   max-width: none;
-  flex: 1 0 calc(100% * 5 / 11);
+  flex: 1 1 0;
 }
 
 /* Welcome video toning; the vignette is a separate layer over the video. */
