@@ -65,7 +65,16 @@
     "readMore": "Read more"
   },
   "Footer": {
-    "credit": "Developed by <name>Oleg Stelmakh</name>"
+    "credit": "Developed by <name>Oleg Stelmakh</name>",
+    "days": {
+      "monday": "Mon",
+      "tuesday": "Tue",
+      "wednesday": "Wed",
+      "thursday": "Thu",
+      "friday": "Fri",
+      "saturday": "Sat",
+      "sunday": "Sun"
+    }
   },
   "Consent": {
     "label": "Cookie consent",
