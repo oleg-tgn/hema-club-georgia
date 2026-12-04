@@ -65,7 +65,21 @@
     "readMore": "სრულად წაკითხვა"
   },
   "Footer": {
-    "credit": "საიტის შემქმნელი — <name>ოლეგ სტელმახი</name>"
+    "credit": "საიტის შემქმნელი — <name>ოლეგ სტელმახი</name>",
+    "days": {
+      "monday": "ორშ",
+      "tuesday": "სამ",
+      "wednesday": "ოთხ",
+      "thursday": "ხუთ",
+      "friday": "პარ",
+      "saturday": "შაბ",
+      "sunday": "კვი"
+    },
+    "labels": {
+      "schedule": "ვარჯიშები",
+      "address": "მისამართი",
+      "contacts": "კონტაქტები"
+    }
   },
   "Consent": {
     "label": "Cookie-ზე თანხმობა",

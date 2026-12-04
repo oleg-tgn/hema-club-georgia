@@ -65,7 +65,21 @@
     "readMore": "Читать полностью"
   },
   "Footer": {
-    "credit": "Сайт разработал <name>Олег Стельмах</name>"
+    "credit": "Сайт разработал <name>Олег Стельмах</name>",
+    "days": {
+      "monday": "пн",
+      "tuesday": "вт",
+      "wednesday": "ср",
+      "thursday": "чт",
+      "friday": "пт",
+      "saturday": "сб",
+      "sunday": "вс"
+    },
+    "labels": {
+      "schedule": "Тренировки",
+      "address": "Адрес",
+      "contacts": "Контакты"
+    }
   },
   "Consent": {
     "label": "Согласие на cookie",
