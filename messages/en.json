@@ -74,6 +74,11 @@
       "friday": "Fri",
       "saturday": "Sat",
       "sunday": "Sun"
+    },
+    "labels": {
+      "schedule": "Training",
+      "address": "Address",
+      "contacts": "Contacts"
     }
   },
   "Consent": {

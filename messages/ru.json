@@ -74,6 +74,11 @@
       "friday": "пт",
       "saturday": "сб",
       "sunday": "вс"
+    },
+    "labels": {
+      "schedule": "Тренировки",
+      "address": "Адрес",
+      "contacts": "Контакты"
     }
   },
   "Consent": {

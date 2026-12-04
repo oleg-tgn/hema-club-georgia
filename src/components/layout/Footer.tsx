@@ -47,33 +47,52 @@ export default async function Footer() {
 
   const linkClass = "hover:text-gold-200 transition-colors";
   const rowClass = "flex items-center gap-2 py-0.5 lg:py-0";
+  const labelClass = "text-asphalt mb-2 text-xs tracking-wider uppercase";
 
+  // Three rubrics, like a newspaper: each with a small label and flush left;
+  // the outer two sit at the edges of the page.
   return (
     <footer className="text-night mt-10 flex w-full flex-col gap-8 pb-8 text-[15px] leading-6 sm:mt-15 md:mt-20">
       <div aria-hidden className="bg-night/15 h-px" />
 
       <Container>
-        <div className="mx-auto flex max-w-160 flex-col gap-6 lg:grid lg:max-w-none lg:grid-cols-3 lg:items-start">
-          <div className="flex flex-col lg:order-2 lg:items-center lg:text-center">
-            <span className="font-medium">St. George HEMA School</span>
+        <div className="mx-auto flex max-w-160 flex-col gap-8 lg:max-w-none lg:flex-row lg:items-start lg:justify-between lg:gap-12">
+          {schedule.length > 0 && (
+            <section className="flex flex-col">
+              <h2 className={labelClass}>{t("labels.schedule")}</h2>
+              <ul className="flex w-fit min-w-56 flex-col gap-1 lg:gap-0">
+                {schedule.map(({ id, name, days }) => (
+                  <li
+                    key={id}
+                    className="flex items-baseline justify-between gap-6"
+                  >
+                    <span>{name}</span>
+                    <span className="whitespace-nowrap">{days}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <section className="flex flex-col">
+            <h2 className={labelClass}>{t("labels.address")}</h2>
             {contacts.googleMapLink ? (
               <a
                 href={contacts.googleMapLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${linkClass} self-start lg:self-center`}
+                className={`${linkClass} self-start`}
               >
                 {contacts.addressLine}
               </a>
             ) : (
               <span>{contacts.addressLine}</span>
             )}
-          </div>
+          </section>
 
-          {/* On mobile the contacts and the schedule share one width; on desktop
-              the wrapper dissolves and each list takes its own grid column. */}
-          <div className="flex w-fit flex-col gap-6 lg:contents">
-            <ul className="-my-0.5 flex flex-col whitespace-nowrap lg:order-3 lg:my-0 lg:gap-1.5 lg:justify-self-end">
+          <section className="flex flex-col">
+            <h2 className={labelClass}>{t("labels.contacts")}</h2>
+            <ul className="-my-0.5 flex flex-col whitespace-nowrap lg:my-0 lg:gap-1.5">
               {contacts.phone && (
                 <li>
                   <a
@@ -99,21 +118,7 @@ export default async function Footer() {
                 </li>
               ))}
             </ul>
-
-            {schedule.length > 0 && (
-              <ul className="flex flex-col gap-1 lg:order-1 lg:gap-0 lg:justify-self-start">
-                {schedule.map(({ id, name, days }) => (
-                  <li
-                    key={id}
-                    className="flex items-baseline justify-between gap-6"
-                  >
-                    <span>{name}</span>
-                    <span className="whitespace-nowrap">{days}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
+          </section>
         </div>
 
         <div className="text-asphalt mx-auto mt-8 flex max-w-160 flex-col gap-1 text-xs sm:flex-row sm:justify-between sm:gap-6 lg:max-w-none">

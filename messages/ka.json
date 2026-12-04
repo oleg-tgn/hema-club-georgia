@@ -74,6 +74,11 @@
       "friday": "პარ",
       "saturday": "შაბ",
       "sunday": "კვი"
+    },
+    "labels": {
+      "schedule": "ვარჯიშები",
+      "address": "მისამართი",
+      "contacts": "კონტაქტები"
     }
   },
   "Consent": {
