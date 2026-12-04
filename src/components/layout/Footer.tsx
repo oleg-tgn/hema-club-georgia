@@ -46,7 +46,7 @@ export default async function Footer() {
   ].filter((link) => link.url);
 
   const linkClass = "hover:text-gold-200 transition-colors";
-  const rowClass = "flex items-center gap-2 py-1.5 lg:py-0";
+  const rowClass = "flex items-center gap-2 py-0.5 lg:py-0";
 
   return (
     <footer className="text-night mt-10 flex w-full flex-col gap-8 pb-8 text-[15px] leading-6 sm:mt-15 md:mt-20">
@@ -70,46 +70,50 @@ export default async function Footer() {
             )}
           </div>
 
-          <ul className="-my-1.5 flex flex-col whitespace-nowrap lg:order-3 lg:my-0 lg:gap-1.5 lg:justify-self-end">
-            {contacts.phone && (
-              <li>
-                <a
-                  href={`tel:${contacts.phone.replace(/[^\d+]/g, "")}`}
-                  className={`${linkClass} ${rowClass} tabular-nums`}
-                >
-                  <PhoneIcon size={20} className="text-night shrink-0" />
-                  <span>{contacts.phone}</span>
-                </a>
-              </li>
-            )}
-            {links.map(({ url, label, Icon }) => (
-              <li key={url}>
-                <a
-                  href={url!}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${linkClass} ${rowClass}`}
-                >
-                  <Icon size={20} className="text-night shrink-0" />
-                  <span>{label}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          {schedule.length > 0 && (
-            <ul className="flex flex-col self-start lg:order-1 lg:justify-self-start">
-              {schedule.map(({ id, name, days }) => (
-                <li
-                  key={id}
-                  className="flex items-baseline justify-between gap-6"
-                >
-                  <span>{name}</span>
-                  <span className="whitespace-nowrap">{days}</span>
+          {/* On mobile the contacts and the schedule share one width; on desktop
+              the wrapper dissolves and each list takes its own grid column. */}
+          <div className="flex w-fit flex-col gap-6 lg:contents">
+            <ul className="-my-0.5 flex flex-col whitespace-nowrap lg:order-3 lg:my-0 lg:gap-1.5 lg:justify-self-end">
+              {contacts.phone && (
+                <li>
+                  <a
+                    href={`tel:${contacts.phone.replace(/[^\d+]/g, "")}`}
+                    className={`${linkClass} ${rowClass} tabular-nums`}
+                  >
+                    <PhoneIcon size={20} className="text-night shrink-0" />
+                    <span>{contacts.phone}</span>
+                  </a>
+                </li>
+              )}
+              {links.map(({ url, label, Icon }) => (
+                <li key={url}>
+                  <a
+                    href={url!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${linkClass} ${rowClass}`}
+                  >
+                    <Icon size={20} className="text-night shrink-0" />
+                    <span>{label}</span>
+                  </a>
                 </li>
               ))}
             </ul>
-          )}
+
+            {schedule.length > 0 && (
+              <ul className="flex flex-col gap-1 lg:order-1 lg:gap-0 lg:justify-self-start">
+                {schedule.map(({ id, name, days }) => (
+                  <li
+                    key={id}
+                    className="flex items-baseline justify-between gap-6"
+                  >
+                    <span>{name}</span>
+                    <span className="whitespace-nowrap">{days}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         </div>
 
         <div className="text-asphalt mx-auto mt-8 flex max-w-160 flex-col gap-1 text-xs sm:flex-row sm:justify-between sm:gap-6 lg:max-w-none">
