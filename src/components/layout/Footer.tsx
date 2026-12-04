@@ -2,7 +2,7 @@ import config from "@payload-config";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getPayload } from "payload";
 import type { Locale } from "@/i18n/routing";
-import type { ScheduleGroup } from "@/payload-types";
+import { getScheduleSummary } from "@/lib/scheduleSummary";
 import {
   FacebookLogoIcon,
   InstagramLogoIcon,
@@ -16,69 +16,15 @@ const AUTHOR_EMAIL = "oleg@hemageorgia.com";
 
 const COPYRIGHT_SINCE = 2026;
 
-const WEEK = [
-  "monday",
-  "tuesday",
-  "wednesday",
-  "thursday",
-  "friday",
-  "saturday",
-  "sunday",
-] as const;
-
-type Day = (typeof WEEK)[number];
-
-// Training days of one schedule card, in week order, with runs of three or
-// more consecutive days collapsed into a range: "Tue–Fri, Sun".
-function trainingDays(
-  group: ScheduleGroup,
-  short: (day: Day) => string,
-): string {
-  const used = new Set(
-    (group.sections ?? []).flatMap((s) => (s.rows ?? []).map((r) => r.day)),
-  );
-  const idx = WEEK.flatMap((day, i) => (used.has(day) ? [i] : []));
-
-  const parts: string[] = [];
-  for (let i = 0; i < idx.length;) {
-    let j = i;
-    while (j + 1 < idx.length && idx[j + 1] === idx[j] + 1) j++;
-    if (j - i >= 2) {
-      parts.push(`${short(WEEK[idx[i]])}–${short(WEEK[idx[j]])}`);
-    } else {
-      for (let k = i; k <= j; k++) parts.push(short(WEEK[idx[k]]));
-    }
-    i = j + 1;
-  }
-  return parts.join(", ");
-}
-
 export default async function Footer() {
   const locale = await getLocale();
   const t = await getTranslations("Footer");
   const payload = await getPayload({ config });
 
-  const [contacts, { docs: groups }] = await Promise.all([
+  const [contacts, schedule] = await Promise.all([
     payload.findGlobal({ slug: "contacts", locale: locale as Locale }),
-    payload.find({
-      collection: "schedule-groups",
-      depth: 1,
-      limit: 50,
-      sort: ["order", "createdAt"],
-      locale: locale as Locale,
-    }),
+    getScheduleSummary(locale),
   ]);
-
-  const trainings = groups
-    .map((group) => ({
-      id: group.id,
-      name:
-        group.weapon && typeof group.weapon === "object"
-          ? group.weapon.name
-          : group.title,
-      days: trainingDays(group, (day) => t(`days.${day}`)),
-    }))
-    .filter((training) => training.name && training.days);
 
   const year = new Date().getFullYear();
   const years =
@@ -151,9 +97,9 @@ export default async function Footer() {
             ))}
           </ul>
 
-          {trainings.length > 0 && (
+          {schedule.length > 0 && (
             <ul className="flex flex-col self-start lg:order-1 lg:justify-self-start">
-              {trainings.map(({ id, name, days }) => (
+              {schedule.map(({ id, name, days }) => (
                 <li
                   key={id}
                   className="flex items-baseline justify-between gap-6"
