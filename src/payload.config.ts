@@ -92,8 +92,13 @@ export default buildConfig({
       collections: {
         media: {
           disablePayloadAccessControl: true,
-          generateFileURL: ({ filename }) =>
-            `${process.env.R2_PUBLIC_URL}/${filename}`,
+          // Since storage-s3 3.94 each client upload lands in its own
+          // folder (`_objectKey`), passed here as `prefix`; older files
+          // have none and stay at the bucket root.
+          generateFileURL: ({ filename, prefix }) =>
+            [process.env.R2_PUBLIC_URL, prefix, filename]
+              .filter(Boolean)
+              .join("/"),
         },
       },
       // Vercel caps request bodies at 4.5MB, so the browser uploads to R2
