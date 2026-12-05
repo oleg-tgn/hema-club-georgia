@@ -6,7 +6,7 @@ import type { Locale } from "@/i18n/routing";
 import Heading from "../ui/Heading";
 import WelcomeVideo from "./WelcomeVideo";
 
-// A frontispiece: the video is a plate wider than the page container, the
+// A frontispiece: the video is a plate as wide as the page container, the
 // title and text sit under it in the text column, like a caption.
 export default async function Welcome() {
   const locale = await getLocale();
@@ -19,8 +19,8 @@ export default async function Welcome() {
 
   return (
     <div className="text-night flex w-full flex-col items-center gap-8 lg:gap-12">
-      {/* Footage is shot full length: the 2:1 crop is lifted to keep heads. */}
-      <div className="aspect-[2/1] max-h-[55vh] w-[min(100vw-2rem,80rem)] shrink-0 overflow-hidden rounded-2xl [&_video]:object-[50%_35%]">
+      {/* Footage is shot full length: the 2.4:1 crop is lifted to keep heads. */}
+      <div className="aspect-[12/5] w-full overflow-hidden rounded-2xl [&_video]:object-[50%_30%]">
         <WelcomeVideo />
       </div>
 
