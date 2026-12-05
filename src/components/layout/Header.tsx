@@ -63,7 +63,7 @@ function Nav({
   const t = useTranslations("Nav");
 
   return (
-    <nav className={`items-center gap-6 xl:gap-8 ${className}`}>
+    <nav className={`items-center gap-6 ${className}`}>
       {menuLinks.map(({ href, labelKey, section }) => {
         // Section links are highlighted by CSS scroll timelines (globals.css).
         const isActive =
@@ -76,7 +76,7 @@ function Nav({
             href={href}
             section={section}
             isHome={isHome}
-            className={`group relative w-full text-center text-xl leading-7 font-medium text-black/40 hover:text-black xl:w-auto xl:text-base xl:leading-6 ${
+            className={`group relative w-full text-center text-xl leading-7 font-medium whitespace-nowrap text-black/60 hover:text-black xl:w-auto xl:text-sm xl:leading-6 ${
               isActive ? "text-night" : ""
             }`}
           >

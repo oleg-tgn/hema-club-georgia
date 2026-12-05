@@ -89,7 +89,7 @@ body {
 @keyframes nav-link-active {
   0%,
   100% {
-    color: rgb(0 0 0 / 0.4);
+    color: rgb(0 0 0 / 0.6);
   }
   1%,
   99% {
@@ -116,7 +116,7 @@ body {
 @keyframes nav-link-off {
   from,
   to {
-    color: rgb(0 0 0 / 0.4);
+    color: rgb(0 0 0 / 0.6);
   }
 }
 @keyframes nav-dot-on {
