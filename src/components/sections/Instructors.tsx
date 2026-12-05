@@ -49,12 +49,12 @@ export default async function Instructors() {
   }
 
   return (
-    <>
-      <Heading as="h1" className="mb-5 text-center md:mb-10">
+    <div className="mx-auto flex w-full max-w-6xl flex-col items-center">
+      <Heading as="h1" className="mb-2 text-center md:mb-6">
         {t("title")}
       </Heading>
 
-      <div className="mx-auto grid max-w-md grid-cols-1 gap-x-10 gap-y-15 sm:max-w-2xl sm:grid-cols-2 lg:max-w-5xl lg:grid-cols-3">
+      <div className="mx-auto grid w-full grid-cols-1 gap-x-12 gap-y-15 sm:grid-cols-2 lg:grid-cols-3">
         {instructors.map((instructor) => {
           const photo = instructor.photo;
           const photoUrl = photo.url || photo.sizes?.thumbnail?.url;
@@ -112,6 +112,6 @@ export default async function Instructors() {
           );
         })}
       </div>
-    </>
+    </div>
   );
 }
