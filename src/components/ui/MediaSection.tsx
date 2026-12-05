@@ -8,24 +8,20 @@ type MediaSectionProps = {
   headingAs: "h1" | "h2";
   description?: ComponentProps<typeof RichText>["data"] | null;
   media: ReactNode;
-  mediaSide: "left" | "right";
 };
 
+// One column at every width: text in a narrow column, the illustration below
+// it at the same width, like a plate in a book.
 export default function MediaSection({
   title,
   headingAs,
   description,
   media,
-  mediaSide,
 }: MediaSectionProps) {
   return (
-    <div
-      className={`text-night @container flex w-full flex-col items-center gap-8 lg:gap-12 2xl:gap-16 ${
-        mediaSide === "left" ? "xl:flex-row-reverse" : "xl:flex-row"
-      }`}
-    >
-      <div className="flex w-full max-w-160 flex-col gap-4 xl:gap-6">
-        <Heading as={headingAs} className="text-center xl:text-left">
+    <div className="text-night flex w-full flex-col items-center gap-8 lg:gap-12">
+      <div className="flex w-full max-w-160 flex-col gap-4">
+        <Heading as={headingAs} className="text-center">
           {title}
         </Heading>
         {description && (
@@ -37,7 +33,7 @@ export default function MediaSection({
         <Tailpiece />
       </div>
 
-      <div className="xl:side-media aspect-video w-full max-w-160 overflow-hidden rounded-2xl">
+      <div className="aspect-video w-full max-w-160 overflow-hidden rounded-2xl">
         {media}
       </div>
     </div>

@@ -35,7 +35,6 @@ export default async function Join() {
           className="block h-full w-full border-0 mix-blend-multiply contrast-90 grayscale sepia-[.1]"
         />
       }
-      mediaSide="left"
     />
   );
 }

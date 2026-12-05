@@ -20,7 +20,6 @@ export default async function Welcome() {
       headingAs="h1"
       description={welcome.description}
       media={<WelcomeVideo />}
-      mediaSide="right"
     />
   );
 }
