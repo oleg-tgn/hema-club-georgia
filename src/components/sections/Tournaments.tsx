@@ -76,11 +76,11 @@ function TournamentCard({
   const upcoming = isUpcoming(tournament);
   const frame = upcoming
     ? "mb-4 rounded-2xl border-gold-200 border-2 bg-[#f7f4ed]"
-    : "border-x-2 border-x-transparent not-last:border-b not-last:border-b-night/15";
+    : "";
 
   return (
     <article
-      className={`text-night grid grid-cols-1 gap-4 p-4 sm:grid-cols-[18rem_minmax(0,1fr)] sm:gap-6 sm:p-5 md:grid-cols-[22rem_minmax(0,1fr)] md:gap-8 ${frame}`}
+      className={`text-night grid grid-cols-1 gap-4 sm:grid-cols-[18rem_minmax(0,1fr)] sm:gap-6 md:grid-cols-[22rem_minmax(0,1fr)] md:gap-8 ${frame}`}
     >
       <a
         href={mainLink}
@@ -143,11 +143,11 @@ export default async function Tournaments() {
   });
 
   return (
-    <div className="flex flex-col items-center">
-      <Heading as="h1" className="mb-5 text-center md:mb-10">
+    <div className="mx-auto flex w-full max-w-160 flex-col items-center">
+      <Heading as="h1" className="mb-2 text-center md:mb-6">
         {t("title")}
       </Heading>
-      <div className="flex w-full max-w-200 flex-col">
+      <div className="flex w-full flex-col gap-5 md:gap-6">
         {docs.map((tournament) => (
           <TournamentCard
             key={tournament.id}
