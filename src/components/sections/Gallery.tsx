@@ -36,7 +36,7 @@ export default async function Gallery() {
 
   return (
     <>
-      <Heading as="h1" className="mb-5 text-center md:mb-10">
+      <Heading as="h1" className="mb-2 text-center md:mb-6">
         {t("title")}
       </Heading>
 

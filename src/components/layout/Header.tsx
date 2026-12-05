@@ -76,7 +76,7 @@ function Nav({
             href={href}
             section={section}
             isHome={isHome}
-            className={`group relative w-full text-center text-xl leading-7 font-medium text-black/40 hover:text-black xl:w-auto xl:text-base xl:leading-6 xl:font-semibold ${
+            className={`group relative w-full text-center text-xl leading-7 font-medium text-black/40 hover:text-black xl:w-auto xl:text-base xl:leading-6 ${
               isActive ? "text-night" : ""
             }`}
           >

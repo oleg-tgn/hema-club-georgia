@@ -17,11 +17,11 @@ export default async function Faq() {
   });
 
   return (
-    <div className="mx-auto flex w-full flex-col items-center gap-6">
+    <div className="mx-auto flex w-full max-w-160 flex-col items-center gap-6">
       <Heading as="h1" className="mb-2 text-center md:mb-4">
         {t("title")}
       </Heading>
-      <dl className="faq-list font-text text-body w-full max-w-160">
+      <dl className="faq-list font-text text-body w-full">
         {(faq.items ?? []).map((item, i) => (
           <div key={item.id ?? i}>
             <dt className="text-night font-medium">{item.question}</dt>
