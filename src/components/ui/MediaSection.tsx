@@ -11,7 +11,7 @@ type MediaSectionProps = {
 };
 
 // One column at every width: text in a narrow column, the illustration below
-// it at the same width, like a plate in a book.
+// it as a low plate across the whole page container.
 export default function MediaSection({
   title,
   headingAs,
@@ -33,7 +33,7 @@ export default function MediaSection({
         <Tailpiece />
       </div>
 
-      <div className="aspect-video w-full max-w-160 overflow-hidden rounded-2xl">
+      <div className="aspect-video w-full overflow-hidden rounded-2xl sm:aspect-[3/1]">
         {media}
       </div>
     </div>
