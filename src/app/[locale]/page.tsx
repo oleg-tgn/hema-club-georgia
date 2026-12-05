@@ -8,10 +8,6 @@ import { pageMetadata, SITE_NAME } from "@/lib/seo";
 
 export const revalidate = 60;
 
-// Padding, not a flex gap: the nav highlight (globals.css) needs the
-// sections back-to-back, or it goes blank while scrolling through a gap.
-const sectionGap = "pb-10 sm:pb-15 md:pb-20 xl:pb-25";
-
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]">): Promise<Metadata> {
@@ -31,13 +27,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const t = await getTranslations({ locale, namespace: "Home" });
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col gap-10 sm:gap-15 xl:gap-20">
       <SchoolJsonLd locale={locale} description={t("metaDescription")} />
-      <section className={`pt-2.5 md:pt-5 ${sectionGap}`}>
+      <section id="welcome">
         <Welcome />
       </section>
 
-      <section id="schedule" className={sectionGap}>
+      <section id="schedule">
         <Schedule />
       </section>
 

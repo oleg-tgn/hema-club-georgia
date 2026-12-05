@@ -151,7 +151,7 @@ export default function Header() {
   const isHome = pathname === "/";
 
   return (
-    <header className="bg-paper-100 border-night/15 fixed top-0 z-50 w-full border-b">
+    <header className="bg-paper-100 border-night/15 sticky top-0 z-50 w-full border-b">
       <Container className="flex h-(--header-height) items-center justify-between">
         {/* Equal flex-1 sides keep the nav centred. */}
         <div className="flex flex-1">
