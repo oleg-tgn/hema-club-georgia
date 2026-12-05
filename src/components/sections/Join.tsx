@@ -28,7 +28,7 @@ export default async function Join() {
         description={join.description}
       />
 
-      <div className="aspect-video w-full max-w-160 overflow-hidden rounded-2xl">
+      <div className="media-frame media-frame-low">
         <iframe
           title={join.title}
           src={mapEmbedSrc(join.googleMapEmbed, locale)}

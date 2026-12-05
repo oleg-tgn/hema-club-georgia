@@ -16,7 +16,7 @@ export default async function Welcome() {
 
   return (
     <div className="text-night flex w-full flex-col items-center gap-6">
-      <div className="welcome-video-frame">
+      <div className="media-frame">
         <WelcomeVideo />
       </div>
 
