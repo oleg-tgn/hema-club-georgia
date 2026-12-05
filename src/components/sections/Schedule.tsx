@@ -76,8 +76,6 @@ export default async function Schedule() {
   });
 
   return (
-    // Heading and a narrow table-of-contents column, framed by the frieze on
-    // both sides as wide as the page's text.
     <div className="relative mx-auto flex w-full max-w-160 flex-col items-center gap-4 xl:gap-6">
       <div
         aria-hidden

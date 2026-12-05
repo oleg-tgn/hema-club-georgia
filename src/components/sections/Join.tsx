@@ -2,7 +2,7 @@ import config from "@payload-config";
 import { getLocale } from "next-intl/server";
 import { getPayload } from "payload";
 import type { Locale } from "@/i18n/routing";
-import MediaSection from "../ui/MediaSection";
+import HomeTextSection from "../ui/HomeTextSection";
 
 // `googleMapEmbed` is the src of Google's "Share → Embed a map" iframe (the URL
 // only, not the tag). The interface language is the `!1s<lang>!2s<region>` part
@@ -21,11 +21,14 @@ export default async function Join() {
   });
 
   return (
-    <MediaSection
-      title={join.title}
-      headingAs="h2"
-      description={join.description}
-      media={
+    <div className="flex w-full flex-col items-center gap-8 lg:gap-12">
+      <HomeTextSection
+        title={join.title}
+        headingAs="h2"
+        description={join.description}
+      />
+
+      <div className="aspect-video w-full max-w-160 overflow-hidden rounded-2xl">
         <iframe
           title={join.title}
           src={mapEmbedSrc(join.googleMapEmbed, locale)}
@@ -34,7 +37,7 @@ export default async function Join() {
           allowFullScreen
           className="block h-full w-full border-0 mix-blend-multiply contrast-90 grayscale sepia-[.1]"
         />
-      }
-    />
+      </div>
+    </div>
   );
 }

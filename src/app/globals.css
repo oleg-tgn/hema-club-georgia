@@ -51,7 +51,7 @@ html {
 
 body {
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
   timeline-scope: --schedule-visible, --join-visible;
 }
 
@@ -232,7 +232,7 @@ nav a[data-section="join"] > span {
   width: 100%;
   overflow: hidden;
   border-radius: 1rem;
-  height: clamp(240px, 45dvh, 520px);
+  height: clamp(360px, 45dvh, 520px);
 }
 
 .welcome-video-frame video {

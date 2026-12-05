@@ -9,8 +9,6 @@ type HomeTextSectionProps = {
   description?: ComponentProps<typeof RichText>["data"] | null;
 };
 
-// One column at every width: text in a narrow column, the illustration below
-// it as a low plate across the whole page container.
 export default function HomeTextSection({
   title,
   headingAs,
