@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["@phosphor-icons/react"],
   },
   images: {
+    // Every (image, width, format) miss is a billed Vercel transformation.
+    // Uploads get a unique R2 path, so a replaced photo is a new URL and
+    // caching for 31 days is safe (Next 16 default is 4 hours).
+    minimumCacheTTL: 2678400,
     remotePatterns: process.env.R2_PUBLIC_URL
       ? [new URL(`${process.env.R2_PUBLIC_URL}/**`)]
       : [],
