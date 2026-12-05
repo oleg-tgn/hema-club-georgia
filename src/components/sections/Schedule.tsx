@@ -76,13 +76,20 @@ export default async function Schedule() {
   });
 
   return (
-    // Heading and a narrow table-of-contents column in a frame as wide as the
-    // page's text, rounded like the Welcome video.
-    <div className="border-night/15 mx-auto flex w-full max-w-160 flex-col items-center gap-4 sm:rounded-2xl sm:border sm:px-6 sm:pt-8 sm:pb-12 xl:gap-6">
-      <Heading as="h2" className="text-center">
+    // Heading and a narrow table-of-contents column, framed by the frieze on
+    // both sides as wide as the page's text.
+    <div className="relative mx-auto flex w-full max-w-160 flex-col items-center gap-4 xl:gap-6">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 hidden select-none sm:block"
+      >
+        <span className="frieze absolute -inset-y-4 left-0" />
+        <span className="frieze absolute -inset-y-4 right-0 -scale-x-100" />
+      </div>
+      <Heading as="h2" className="relative text-center">
         {t("title")}
       </Heading>
-      <div className="text-night/85 font-text text-body flex w-full flex-col gap-6 sm:max-w-112.5 xl:leading-7">
+      <div className="text-night/85 font-text text-body relative flex w-full flex-col gap-6 sm:max-w-112.5 xl:leading-7">
         {groups.map((doc) => (
           <ScheduleCard key={doc.id} doc={doc} t={t} />
         ))}
