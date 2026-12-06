@@ -7,12 +7,14 @@ type HomeTextSectionProps = {
   title: ReactNode;
   headingAs: "h1" | "h2";
   description?: ComponentProps<typeof RichText>["data"] | null;
+  tailpiece?: boolean;
 };
 
 export default function HomeTextSection({
   title,
   headingAs,
   description,
+  tailpiece,
 }: HomeTextSectionProps) {
   return (
     <div className="text-night flex w-full flex-col items-center">
@@ -21,7 +23,7 @@ export default function HomeTextSection({
           {title}
         </Heading>
         {description && <RichText data={description} className="rich-text" />}
-        <Tailpiece />
+        {tailpiece && <Tailpiece />}
       </div>
     </div>
   );

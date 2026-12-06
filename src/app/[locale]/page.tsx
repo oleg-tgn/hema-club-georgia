@@ -27,7 +27,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const t = await getTranslations({ locale, namespace: "Home" });
 
   return (
-    <div className="flex flex-col gap-10 sm:gap-15 xl:gap-20">
+    <div className="flex flex-col gap-10 sm:gap-15 xl:gap-22">
       <SchoolJsonLd locale={locale} description={t("metaDescription")} />
       <section id="welcome">
         <Welcome />

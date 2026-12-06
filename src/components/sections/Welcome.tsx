@@ -24,6 +24,7 @@ export default async function Welcome() {
         title="St. George HEMA School"
         headingAs="h1"
         description={welcome.description}
+        tailpiece
       />
     </div>
   );
