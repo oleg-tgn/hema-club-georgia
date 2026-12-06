@@ -26,10 +26,7 @@ export default async function Faq() {
           <div key={item.id ?? i}>
             <dt className="text-night font-medium">{item.question}</dt>
             <dd className="mt-2">
-              <RichText
-                data={item.answer}
-                className="text-links text-night/85 flex flex-col gap-2"
-              />
+              <RichText data={item.answer} className="rich-text" />
             </dd>
           </div>
         ))}
