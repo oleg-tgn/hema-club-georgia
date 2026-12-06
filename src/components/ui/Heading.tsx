@@ -22,7 +22,7 @@ export default function Heading({
 }: HeadingProps) {
   return (
     <Tag
-      className={`text-night font-serif leading-none font-[350] tracking-tight ${tagStyles[Tag]} ${className}`}
+      className={`text-night font-serif leading-[1.15] font-[350] tracking-tight ${tagStyles[Tag]} ${className}`}
     >
       {children}
     </Tag>
