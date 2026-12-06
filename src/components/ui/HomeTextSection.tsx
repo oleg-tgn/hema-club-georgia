@@ -20,12 +20,7 @@ export default function HomeTextSection({
         <Heading as={headingAs} className="text-center">
           {title}
         </Heading>
-        {description && (
-          <RichText
-            data={description}
-            className="text-links text-night/85 font-text text-body flex flex-col gap-4"
-          />
-        )}
+        {description && <RichText data={description} className="rich-text" />}
         <Tailpiece />
       </div>
     </div>

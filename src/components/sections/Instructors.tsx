@@ -88,7 +88,7 @@ export default async function Instructors() {
                 {instructor.description && (
                   <RichText
                     data={instructor.description}
-                    className="text-night/85 font-text text-body text-links mt-4 [&>p+p]:mt-4"
+                    className="rich-text mt-3"
                   />
                 )}
 

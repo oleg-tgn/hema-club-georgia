@@ -76,7 +76,7 @@ export default async function Post({ post }: { post: PostDoc }) {
     : [];
 
   const article = (
-    <article className="mx-auto flex w-full max-w-column flex-col gap-8 xl:col-start-2 xl:row-start-1">
+    <article className="max-w-column mx-auto flex w-full flex-col gap-8 xl:col-start-2 xl:row-start-1">
       {showContents ? (
         <div>
           <div
@@ -88,11 +88,11 @@ export default async function Post({ post }: { post: PostDoc }) {
               <RichText
                 data={opening}
                 converters={converters}
-                className="post-body"
+                className="rich-text post-body"
               />
             )}
           </div>
-          <div className="post-body">
+          <div className="rich-text post-body">
             {sections.map((part, i) => (
               <section
                 key={i}
@@ -114,7 +114,7 @@ export default async function Post({ post }: { post: PostDoc }) {
           <RichText
             data={post.content}
             converters={converters}
-            className="post-body"
+            className="rich-text post-body"
           />
         </>
       )}

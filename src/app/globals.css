@@ -36,6 +36,9 @@
   --text-body--line-height: 1.625rem;
   --text-lead: 1.25rem;
   --text-lead--line-height: 1.875rem;
+
+  /* Between paragraphs of running text. */
+  --spacing-paragraph: 0.75rem;
 }
 
 html {
@@ -258,14 +261,29 @@ nav a[data-section="join"] > span {
   }
 }
 
-/* Links in running text: rich text blocks (text-links) and posts. */
-.text-links a,
-.post-body a {
+/*
+ * Running text from rich text fields (home sections, FAQ answers,
+ * instructors, blog posts): one look everywhere. In the components layer, so a
+ * utility class on the same element can still override it.
+ */
+@layer components {
+  .rich-text {
+    color: color-mix(in oklab, var(--color-night) 85%, transparent);
+    font-family: var(--font-text);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+  .rich-text > * + * {
+    margin-top: var(--spacing-paragraph);
+  }
+}
+
+/* Links in running text. */
+.rich-text a {
   color: var(--color-gold-200);
   transition: color 150ms;
 }
-.text-links a:hover,
-.post-body a:hover {
+.rich-text a:hover {
   color: var(--color-gold-100);
 }
 
@@ -283,19 +301,19 @@ nav a[data-section="join"] > span {
 }
 
 /*
- * Blog post rich text. Block flow, not flex, so images can float;
- * flow-root contains a trailing float.
+ * Blog post: what a post adds on top of .rich-text (used together).
+ * Block flow, not flex, so images can float; flow-root contains a
+ * trailing float.
  */
 .post-body {
   display: flow-root;
-  color: var(--color-night);
-  font-family: var(--font-text);
-  font-size: var(--text-body);
-  line-height: var(--text-body--line-height);
 }
 .post-body > * + *,
 .post-body > section > * + * {
   margin-top: 1.25rem;
+}
+.post-body p + p {
+  margin-top: var(--spacing-paragraph);
 }
 /* Sections (Post.tsx) are back-to-back for the scroll timelines; flow-root
    keeps the heading's top margin inside its section. */
@@ -309,6 +327,8 @@ nav a[data-section="join"] > span {
   /* a new section starts below any image still floating beside the text */
   clear: both;
   margin-top: 2.5rem;
+  /* headings in full night, like everywhere; the text is night/85 */
+  color: var(--color-night);
   font-family: var(--font-serif);
   font-weight: 350;
   line-height: 1.15;
