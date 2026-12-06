@@ -51,7 +51,7 @@ function ScheduleCard({ doc, t }: { doc: ScheduleGroup; t: TFunc }) {
                   className="border-night/30 mb-1.5 min-w-4 flex-1 border-b border-dotted"
                 />
                 <span className="whitespace-nowrap tabular-nums">
-                  {formatTime(row.startTime)} – {formatTime(row.endTime)}
+                  {formatTime(row.startTime)}–{formatTime(row.endTime)}
                 </span>
               </div>
             ))}
@@ -87,7 +87,7 @@ export default async function Schedule() {
       <Heading as="h2" className="relative text-center">
         {t("title")}
       </Heading>
-      <div className="text-night/85 font-text text-body relative flex w-full flex-col gap-6 sm:max-w-100 xl:leading-7">
+      <div className="text-night/85 font-text text-body relative flex w-full flex-col gap-6 sm:max-w-100">
         {groups.map((doc) => (
           <ScheduleCard key={doc.id} doc={doc} t={t} />
         ))}

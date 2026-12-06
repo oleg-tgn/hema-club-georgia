@@ -34,15 +34,15 @@ function TournamentLinks({ tournament }: { tournament: Tournament }) {
   if (links.length === 0) return null;
 
   return (
-    // py-2.5 on links enlarges the tap target; -mt-1 compensates.
-    <div className="-mt-1 flex flex-wrap gap-x-6 text-base sm:text-sm">
+    // py-1 on links: a taller tap target, without spreading wrapped rows.
+    <div className="flex flex-wrap gap-x-6 text-base sm:text-sm">
       {links.map((link) => (
         <a
           key={link.label}
           href={link.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-night hover:text-gold-200 flex items-center gap-2 py-2.5 transition-colors"
+          className="text-night hover:text-gold-200 flex items-center gap-2 py-1 transition-colors"
         >
           {link.label}
           <ExternalIcon className="h-4 w-4" />

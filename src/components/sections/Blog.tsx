@@ -29,7 +29,9 @@ function PostEntry({
           {post.title}
         </Link>
       </Heading>
-      {preview && <p className="text-night font-text text-body">{preview}</p>}
+      {preview && (
+        <p className="text-night/85 font-text text-body">{preview}</p>
+      )}
       <Link
         href={href}
         tabIndex={-1}
@@ -66,7 +68,7 @@ export default async function Blog() {
       <Heading as="h1" className="mb-5 text-center md:mb-10">
         {t("title")}
       </Heading>
-      <div className="flex w-full max-w-column flex-col">
+      <div className="max-w-column flex w-full flex-col">
         {docs.length === 0 && (
           <p className="text-asphalt text-center">{t("empty")}</p>
         )}

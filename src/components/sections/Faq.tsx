@@ -17,7 +17,7 @@ export default async function Faq() {
   });
 
   return (
-    <div className="mx-auto flex w-full max-w-column flex-col items-center gap-6">
+    <div className="max-w-column mx-auto flex w-full flex-col items-center gap-6">
       <Heading as="h1" className="mb-2 text-center md:mb-4">
         {t("title")}
       </Heading>

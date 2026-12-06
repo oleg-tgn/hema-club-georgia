@@ -16,7 +16,7 @@ export default function HomeTextSection({
 }: HomeTextSectionProps) {
   return (
     <div className="text-night flex w-full flex-col items-center">
-      <div className="flex w-full max-w-column flex-col gap-4">
+      <div className="max-w-column flex w-full flex-col gap-4">
         <Heading as={headingAs} className="text-center">
           {title}
         </Heading>
