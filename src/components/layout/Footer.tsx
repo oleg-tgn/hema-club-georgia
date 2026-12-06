@@ -56,9 +56,9 @@ export default async function Footer() {
       <div aria-hidden className="bg-night/15 h-px" />
 
       <Container>
-        <div className="mx-auto flex max-w-160 flex-col gap-8 lg:max-w-none lg:flex-row lg:items-start lg:justify-between lg:gap-12">
+        <div className="mx-auto flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between lg:gap-12">
           {schedule.length > 0 && (
-            <section className="flex flex-col">
+            <section className="hidden flex-col md:flex">
               <h2 className={labelClass}>{t("labels.schedule")}</h2>
               <ul className="flex w-fit flex-col gap-1 lg:gap-0">
                 {schedule.map(({ id, name, days }) => (
@@ -121,7 +121,7 @@ export default async function Footer() {
           </section>
         </div>
 
-        <div className="text-asphalt mx-auto mt-8 flex max-w-160 flex-col gap-1 text-xs sm:flex-row sm:justify-between sm:gap-6 lg:max-w-none">
+        <div className="text-asphalt mx-auto mt-8 flex flex-col gap-1 text-xs sm:flex-row sm:justify-between sm:gap-6 lg:max-w-none">
           <span>© {years} St. George HEMA School</span>
           <span>
             {t.rich("credit", {
