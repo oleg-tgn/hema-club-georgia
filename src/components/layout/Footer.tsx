@@ -52,7 +52,7 @@ export default async function Footer() {
   // Three rubrics, like a newspaper: each with a small label and flush left;
   // the outer two sit at the edges of the page.
   return (
-    <footer className="text-night flex w-full flex-col gap-8 pb-8 text-[15px] leading-6">
+    <footer className="text-night flex w-full flex-col gap-8 pb-8 text-sm leading-6">
       <div aria-hidden className="bg-night/15 h-px" />
 
       <Container>
