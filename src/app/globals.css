@@ -45,7 +45,7 @@ html {
 }
 @media (min-width: 40rem) {
   html {
-    --header-height: 68px;
+    --header-height: 56px;
   }
 }
 
