@@ -21,7 +21,7 @@ export default async function Join() {
   });
 
   return (
-    <div className="flex w-full flex-col items-center gap-8 lg:gap-12">
+    <div className="flex w-full flex-col items-center gap-8">
       <HomeTextSection
         title={join.title}
         headingAs="h2"
