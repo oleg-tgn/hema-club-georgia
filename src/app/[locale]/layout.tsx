@@ -75,7 +75,7 @@ export default async function LocaleLayout({
       <body className="bg-paper-100 flex min-h-full flex-col text-black">
         <NextIntlClientProvider>
           <Header />
-          <main className="flex-1 pt-6">
+          <main className="flex-1 py-6">
             <Container>{children}</Container>
           </main>
           <Footer />
