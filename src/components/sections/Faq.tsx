@@ -17,7 +17,7 @@ export default async function Faq() {
   });
 
   return (
-    <div className="mx-auto flex w-full max-w-160 flex-col items-center gap-6">
+    <div className="mx-auto flex w-full max-w-column flex-col items-center gap-6">
       <Heading as="h1" className="mb-2 text-center md:mb-4">
         {t("title")}
       </Heading>
@@ -28,7 +28,7 @@ export default async function Faq() {
             <dd className="mt-2">
               <RichText
                 data={item.answer}
-                className="[&_a]:text-gold-200 [&_a]:hover:text-gold-100 text-night/85 flex flex-col gap-2 [&_a]:transition-colors"
+                className="text-links text-night/85 flex flex-col gap-2"
               />
             </dd>
           </div>

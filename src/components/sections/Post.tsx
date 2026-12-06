@@ -76,7 +76,7 @@ export default async function Post({ post }: { post: PostDoc }) {
     : [];
 
   const article = (
-    <article className="mx-auto flex w-full max-w-160 flex-col gap-8 xl:col-start-2 xl:row-start-1">
+    <article className="mx-auto flex w-full max-w-column flex-col gap-8 xl:col-start-2 xl:row-start-1">
       {showContents ? (
         <div>
           <div
@@ -141,7 +141,7 @@ export default async function Post({ post }: { post: PostDoc }) {
   // timeline-scope lets the contents links see the parts' timelines.
   return (
     <div
-      className="xl:grid xl:grid-cols-[1fr_minmax(0,40rem)_1fr] xl:gap-x-16"
+      className="xl:grid xl:grid-cols-[1fr_minmax(0,var(--container-column))_1fr] xl:gap-x-16"
       style={{
         timelineScope: contents.map((_, i) => sectionTimeline(i)).join(),
       }}

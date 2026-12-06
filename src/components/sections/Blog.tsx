@@ -66,7 +66,7 @@ export default async function Blog() {
       <Heading as="h1" className="mb-5 text-center md:mb-10">
         {t("title")}
       </Heading>
-      <div className="flex w-full max-w-160 flex-col">
+      <div className="flex w-full max-w-column flex-col">
         {docs.length === 0 && (
           <p className="text-asphalt text-center">{t("empty")}</p>
         )}

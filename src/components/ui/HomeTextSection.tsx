@@ -16,14 +16,14 @@ export default function HomeTextSection({
 }: HomeTextSectionProps) {
   return (
     <div className="text-night flex w-full flex-col items-center">
-      <div className="flex w-full max-w-160 flex-col gap-4">
+      <div className="flex w-full max-w-column flex-col gap-4">
         <Heading as={headingAs} className="text-center">
           {title}
         </Heading>
         {description && (
           <RichText
             data={description}
-            className="[&_a]:text-gold-200 [&_a]:hover:text-gold-100 text-night/85 font-text text-body flex max-w-160 flex-col gap-4 [&_a]:transition-colors"
+            className="text-links text-night/85 font-text text-body flex flex-col gap-4"
           />
         )}
         <Tailpiece />

@@ -76,7 +76,7 @@ export default async function Schedule() {
   });
 
   return (
-    <div className="relative mx-auto flex w-full max-w-160 flex-col items-center gap-4 xl:gap-6">
+    <div className="max-w-column relative mx-auto flex w-full flex-col items-center gap-4 xl:gap-6">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 hidden select-none sm:block"
@@ -87,7 +87,7 @@ export default async function Schedule() {
       <Heading as="h2" className="relative text-center">
         {t("title")}
       </Heading>
-      <div className="text-night/85 font-text text-body relative flex w-full flex-col gap-6 sm:max-w-112.5 xl:leading-7">
+      <div className="text-night/85 font-text text-body relative flex w-full flex-col gap-6 sm:max-w-100 xl:leading-7">
         {groups.map((doc) => (
           <ScheduleCard key={doc.id} doc={doc} t={t} />
         ))}
