@@ -77,7 +77,9 @@ function TournamentCard({
   const upcoming = isUpcoming(tournament);
 
   return (
-    <article className="text-night flex flex-col items-center text-center">
+    // On lg each card takes 2 of 4 columns; an odd last card starts at the
+    // second column and so sits centered, on the page's one vertical axis.
+    <article className="text-night flex flex-col items-center text-center lg:col-span-2 lg:odd:last:col-start-2">
       <a
         href={mainLink}
         target="_blank"
@@ -141,7 +143,7 @@ export default async function Tournaments() {
       <Heading as="h1" className="mb-8 text-center">
         {t("title")}
       </Heading>
-      <div className="grid w-full grid-cols-1 gap-10 lg:grid-cols-2">
+      <div className="grid w-full grid-cols-1 gap-10 lg:grid-cols-4">
         {docs.map((tournament) => (
           <TournamentCard
             key={tournament.id}
