@@ -14,9 +14,8 @@ const ORIGIN_SECRET = process.env.ORIGIN_SECRET;
 const enforceOrigin =
   Boolean(ORIGIN_SECRET) && process.env.VERCEL_ENV === "production";
 
-// Payload's admin and REST API, plus files with an extension, skip locale
-// routing.
-const SKIP_INTL = /^\/(api|admin)(\/|$)|\.[^/]+$/;
+// Payload's admin and REST API skip locale routing.
+const SKIP_INTL = /^\/(api|admin)(\/|$)/;
 
 export default function proxy(request: NextRequest) {
   if (
@@ -34,6 +33,9 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Everything except Next's build assets and image optimizer.
-  matcher: ["/((?!_next/static|_next/image).*)"],
+  // Everything except Next's build assets, image optimizer and files with
+  // an extension (public/, robots.txt, sitemap.xml, icons): the proxy is a
+  // function call on Vercel, and those need neither the locale nor the
+  // secret — they are public anyway.
+  matcher: ["/((?!_next/static|_next/image|.*\\..*).*)"],
 };
