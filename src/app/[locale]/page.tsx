@@ -41,7 +41,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           St. George HEMA School
         </h1>
         <p className="text-night/70 text-body mt-2 font-serif italic sm:mt-3 sm:text-lg">
-          {t("tagline")}
+          Historical European Martial Arts in Tbilisi
         </p>
       </header>
 
