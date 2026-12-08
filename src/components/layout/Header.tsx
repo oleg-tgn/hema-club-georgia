@@ -10,9 +10,12 @@ import { ListIcon, XIcon } from "@phosphor-icons/react";
 import Container from "../ui/Container";
 import { HEADER_SLOT_ID } from "../ui/PostContentsMenu";
 
+// `stackedOnly`: shown only below lg. From lg the home page is a front page
+// with schedule and join side by side, so both links would land on the same
+// screen; "Schedule" alone leads there.
 const menuLinks = [
   { href: "/#schedule", labelKey: "schedule", section: "schedule" },
-  { href: "/#join", labelKey: "join", section: "join" },
+  { href: "/#join", labelKey: "join", section: "join", stackedOnly: true },
   { href: "/faq", labelKey: "faq", section: null },
   { href: "/instructors", labelKey: "instructors", section: null },
   { href: "/gallery", labelKey: "gallery", section: null },
@@ -64,7 +67,9 @@ function Nav({
 
   return (
     <nav className={`items-center gap-6 ${className}`}>
-      {menuLinks.map(({ href, labelKey, section }) => {
+      {menuLinks.map((link) => {
+        const { href, labelKey, section } = link;
+        const stackedOnly = "stackedOnly" in link && link.stackedOnly;
         // Section links are highlighted by CSS scroll timelines (globals.css).
         const isActive =
           section === null &&
@@ -78,7 +83,7 @@ function Nav({
             isHome={isHome}
             className={`group relative w-full text-center text-base leading-6 font-medium whitespace-nowrap text-black/60 not-[:lang(ka)]:tracking-[0.02em] hover:text-black xl:w-auto xl:text-sm ${
               isActive ? "text-night" : ""
-            }`}
+            } ${stackedOnly ? "lg:hidden" : ""}`}
           >
             {t(labelKey)}
             <span

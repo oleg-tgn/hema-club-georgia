@@ -4,14 +4,43 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { PauseIcon, PlayIcon } from "@phosphor-icons/react";
 
-export default function WelcomeVideo() {
+/**
+ * How the video is served:
+ * - `loop`: starts by itself and plays round and round;
+ * - `once`: starts by itself, plays once and rests back on its first frame;
+ * - `none`: shows the first frame until the visitor presses play, then
+ *   plays once and rests.
+ * With reduced motion it never starts by itself, whatever the mode.
+ *
+ * Give the video's first frame as `poster`: then every transition is
+ * seamless, poster to playback and rest to replay.
+ */
+export type VideoPlayback = "loop" | "once" | "none";
+
+export default function WelcomeVideo({
+  src,
+  poster,
+  playback,
+}: {
+  src: string;
+  poster?: string;
+  playback: VideoPlayback;
+}) {
   const t = useTranslations("Video");
   const ref = useRef<HTMLVideoElement>(null);
-  const [paused, setPaused] = useState(false);
+  const [paused, setPaused] = useState(playback === "none");
+
+  function rest(video: HTMLVideoElement) {
+    video.pause();
+    video.currentTime = 0;
+  }
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      ref.current?.pause();
+    if (
+      ref.current &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      rest(ref.current);
     }
   }, []);
 
@@ -37,27 +66,29 @@ export default function WelcomeVideo() {
       <video
         ref={ref}
         className="media-tone h-full w-full object-cover"
-        src="/videos/fencing.webm"
-        autoPlay
+        src={src}
+        poster={poster}
+        autoPlay={playback !== "none"}
+        loop={playback === "loop"}
         muted
-        loop
         playsInline
         onPlay={() => setPaused(false)}
         onPause={() => setPaused(true)}
+        onEnded={(e) => rest(e.currentTarget)}
       />
       <span
         aria-hidden
         className="media-vignette pointer-events-none absolute inset-0"
       />
       <span
-        className={`absolute top-1/2 left-1/2 flex size-12 -translate-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 md:size-16 ${
+        className={`absolute top-1/2 left-1/2 flex size-10 -translate-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 md:size-12 ${
           paused ? "opacity-100" : "opacity-0"
         }`}
       >
         {paused ? (
-          <PlayIcon weight="fill" className="size-5 md:size-7" aria-hidden />
+          <PlayIcon weight="fill" className="size-4 md:size-5" aria-hidden />
         ) : (
-          <PauseIcon weight="fill" className="size-5 md:size-7" aria-hidden />
+          <PauseIcon weight="fill" className="size-4 md:size-5" aria-hidden />
         )}
       </span>
     </button>

@@ -2,31 +2,29 @@ import config from "@payload-config";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getPayload } from "payload";
 import type { Locale } from "@/i18n/routing";
+import { groupByTime } from "@/lib/schedule";
 import type { ScheduleGroup } from "@/payload-types";
 import Heading from "../ui/Heading";
 import WeaponIcon from "../icons/WeaponIcon";
 
 type TFunc = Awaited<ReturnType<typeof getTranslations>>;
 
-const timeFormatter = new Intl.DateTimeFormat("en-GB", {
-  hour: "2-digit",
-  minute: "2-digit",
-  hour12: false,
-  timeZone: "Asia/Tbilisi",
-});
-
-function formatTime(value: string): string {
-  return timeFormatter.format(new Date(value));
-}
-
-function ScheduleCard({ doc, t }: { doc: ScheduleGroup; t: TFunc }) {
+function ScheduleCard({
+  doc,
+  t,
+  locale,
+}: {
+  doc: ScheduleGroup;
+  t: TFunc;
+  locale: string;
+}) {
   const weapon =
     doc.weapon && typeof doc.weapon === "object" ? doc.weapon : null;
   const sections = doc.sections ?? [];
 
   return (
     <div>
-      <div className="flex items-center justify-between gap-3 pb-2">
+      <div className="flex h-10 items-center justify-between gap-3">
         <Heading as="h3" className="shrink-0 whitespace-nowrap">
           {weapon?.name ?? doc.title}
         </Heading>
@@ -43,15 +41,19 @@ function ScheduleCard({ doc, t }: { doc: ScheduleGroup; t: TFunc }) {
             <p className="text-night/70 italic">
               {section.label || t("levels.all")}
             </p>
-            {(section.rows ?? []).map((row, idx) => (
-              <div key={idx} className="flex items-baseline gap-2">
-                <span>{t(`days.${row.day}`)}</span>
+            {groupByTime(
+              section.rows ?? [],
+              (day) => t(`days.${day}`),
+              locale,
+            ).map((line) => (
+              <div key={line.time} className="flex items-baseline gap-2">
+                <span>{line.days.join(", ")}</span>
                 <span
                   aria-hidden
                   className="border-night/30 mb-1.5 min-w-4 flex-1 border-b border-dotted"
                 />
                 <span className="whitespace-nowrap tabular-nums">
-                  {formatTime(row.startTime)}–{formatTime(row.endTime)}
+                  {line.time}
                 </span>
               </div>
             ))}
@@ -89,7 +91,7 @@ export default async function Schedule() {
       </Heading>
       <div className="text-night/85 font-text text-body relative flex w-full flex-col gap-6 sm:max-w-100">
         {groups.map((doc) => (
-          <ScheduleCard key={doc.id} doc={doc} t={t} />
+          <ScheduleCard key={doc.id} doc={doc} t={t} locale={locale} />
         ))}
       </div>
     </div>
