@@ -22,14 +22,17 @@ export default async function Join() {
   });
 
   return (
-    <div className="text-night flex flex-col gap-4">
-      <Heading as="h2" className="text-center">
-        {join.title}
-      </Heading>
-      {join.description && (
-        <RichText data={join.description} className="rich-text" />
-      )}
-      <div className="relative mt-2 aspect-[3/2] overflow-hidden rounded-2xl">
+    // Text keeps to the column; the map takes the whole width, like the video.
+    <div className="text-night flex flex-col gap-10">
+      <div className="max-w-column mx-auto flex w-full flex-col gap-4">
+        <Heading as="h2" className="text-center">
+          {join.title}
+        </Heading>
+        {join.description && (
+          <RichText data={join.description} className="rich-text" />
+        )}
+      </div>
+      <div className="relative aspect-video overflow-hidden rounded-2xl lg:aspect-[3/2]">
         <iframe
           title={join.title}
           src={mapEmbedSrc(join.googleMapEmbed, locale)}

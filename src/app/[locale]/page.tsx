@@ -33,7 +33,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const t = await getTranslations({ locale, namespace: "Home" });
 
   return (
-    <div className="flex flex-col lg:grid lg:grid-cols-[36rem_minmax(0,1fr)] lg:gap-y-10">
+    <div className="flex flex-col lg:grid lg:grid-cols-[36rem_minmax(0,1fr)] lg:gap-y-10 lg:pb-10">
       <SchoolJsonLd locale={locale} description={t("metaDescription")} />
 
       <header className="border-night/15 text-night order-2 mt-6 border-b pb-6 text-center sm:pb-8 lg:order-none lg:col-span-2 lg:mt-0">
@@ -48,7 +48,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <div className="contents lg:flex lg:flex-col lg:gap-12 lg:pr-12">
         <section
           id="welcome"
-          className="order-3 mt-6 sm:mt-8 lg:order-none lg:mt-0"
+          className="max-w-column order-3 mx-auto mt-6 w-full sm:mt-8 lg:order-none lg:mt-0"
         >
           <Welcome />
         </section>
