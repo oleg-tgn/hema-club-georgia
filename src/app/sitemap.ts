@@ -4,7 +4,9 @@ import { getPayload } from "payload";
 import { routing } from "@/i18n/routing";
 import { languageUrls, SITE_URL } from "@/lib/seo";
 
-export const revalidate = 3600;
+// A day, same as the pages (app/[locale]/layout.tsx). A plain number:
+// Next.js reads it at build time without running code.
+export const revalidate = 86400;
 
 const PAGES = ["", "/instructors", "/tournaments", "/gallery", "/blog", "/faq"];
 

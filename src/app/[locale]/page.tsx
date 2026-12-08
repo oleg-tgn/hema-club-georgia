@@ -6,8 +6,6 @@ import Join from "@/components/sections/Join";
 import SchoolJsonLd from "@/components/seo/SchoolJsonLd";
 import { pageMetadata, SITE_NAME } from "@/lib/seo";
 
-export const revalidate = 60;
-
 // Padding, not a flex gap: the nav highlight (globals.css) needs the
 // sections back-to-back, or it goes blank while scrolling through a gap.
 const sectionGap = "pb-10 sm:pb-15 md:pb-20 xl:pb-25";
