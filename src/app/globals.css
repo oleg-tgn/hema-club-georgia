@@ -92,11 +92,11 @@ body {
 #join {
   view-timeline-name: --join-visible;
 }
-/* From lg the home page is a front page: schedule and join stand side by side
-   on the first screen, so there is no reading order to track. Without a
-   timeline the links stay in their plain state. */
+/* From lg the home page is a front page: join stands beside the schedule,
+   and the menu has no join link (Header.tsx, `stackedOnly`). Join drops its
+   timeline, so it no longer switches the schedule link off; the schedule
+   link lights up on its own crossing or whole-visible range alone. */
 @media (min-width: 64rem) {
-  #schedule,
   #join {
     view-timeline-name: none;
   }
