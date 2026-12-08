@@ -24,7 +24,7 @@ function ScheduleCard({
 
   return (
     <div>
-      <div className="flex items-center justify-between gap-3 pb-2">
+      <div className="flex h-10 items-center justify-between gap-3">
         <Heading as="h3" className="shrink-0 whitespace-nowrap">
           {weapon?.name ?? doc.title}
         </Heading>

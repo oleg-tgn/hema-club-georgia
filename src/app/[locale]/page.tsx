@@ -62,7 +62,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       <div className="lg:border-night/15 contents lg:flex lg:flex-col lg:gap-12 lg:border-l lg:pl-12">
         <div className="relative order-1 aspect-video overflow-hidden rounded-2xl lg:order-none lg:aspect-[4/3]">
-          <WelcomeVideo playback="once" />
+          <WelcomeVideo
+            src="/videos/hema-intro.webm"
+            poster="/videos/hema-intro-poster.webp"
+            playback="once"
+          />
         </div>
         <section
           id="schedule"

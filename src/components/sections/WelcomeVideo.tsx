@@ -7,33 +7,32 @@ import { PauseIcon, PlayIcon } from "@phosphor-icons/react";
 /**
  * How the video is served:
  * - `loop`: starts by itself and plays round and round;
- * - `once`: starts by itself, plays once and rests on the poster's frame;
- * - `none`: shows the poster frame until the visitor presses play, then
+ * - `once`: starts by itself, plays once and rests back on its first frame;
+ * - `none`: shows the first frame until the visitor presses play, then
  *   plays once and rests.
- * Play on a resting video starts it over. With reduced motion it never
- * starts by itself and rests at once, whatever the mode.
+ * With reduced motion it never starts by itself, whatever the mode.
+ *
+ * Give the video's first frame as `poster`: then every transition is
+ * seamless, poster to playback and rest to replay.
  */
 export type VideoPlayback = "loop" | "once" | "none";
 
-const POSTER = "/videos/fencing-poster.jpg";
-// The second the poster was taken from; keep in sync if either changes.
-const REST_TIME = 7;
-
 export default function WelcomeVideo({
+  src,
+  poster,
   playback,
 }: {
+  src: string;
+  poster?: string;
   playback: VideoPlayback;
 }) {
   const t = useTranslations("Video");
   const ref = useRef<HTMLVideoElement>(null);
-  // Stopped on the poster frame: the next play starts from the beginning.
-  const resting = useRef(playback === "none");
   const [paused, setPaused] = useState(playback === "none");
 
   function rest(video: HTMLVideoElement) {
     video.pause();
-    video.currentTime = REST_TIME;
-    resting.current = true;
+    video.currentTime = 0;
   }
 
   useEffect(() => {
@@ -50,10 +49,6 @@ export default function WelcomeVideo({
     if (!video) return;
 
     if (video.paused) {
-      if (resting.current) {
-        resting.current = false;
-        video.currentTime = 0;
-      }
       void video.play();
     } else {
       video.pause();
@@ -71,8 +66,8 @@ export default function WelcomeVideo({
       <video
         ref={ref}
         className="media-tone h-full w-full object-cover"
-        src="/videos/fencing.webm"
-        poster={POSTER}
+        src={src}
+        poster={poster}
         autoPlay={playback !== "none"}
         loop={playback === "loop"}
         muted
