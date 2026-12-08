@@ -53,6 +53,14 @@ export async function generateMetadata({
   };
 }
 
+// Every page below is cached for a day (86400 s), then rebuilt on the next
+// visit: a safety net, since content edits in the admin rebuild pages at
+// once (lib/revalidate.ts); the daily rebuild also moves finished
+// tournaments out of "upcoming". Next.js reads this value at build time
+// without running code, so it has to be a plain number, not a constant.
+// Keep in step with app/sitemap.ts.
+export const revalidate = 86400;
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }

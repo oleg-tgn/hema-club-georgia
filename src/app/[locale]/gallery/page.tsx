@@ -3,8 +3,6 @@ import { getTranslations } from "next-intl/server";
 import { pageMetadata, SITE_NAME } from "@/lib/seo";
 import Gallery from "@/components/sections/Gallery";
 
-export const revalidate = 60;
-
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/gallery">): Promise<Metadata> {

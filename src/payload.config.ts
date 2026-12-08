@@ -21,6 +21,7 @@ import { GallerySection } from "./globals/GallerySection";
 import { JoinSection } from "./globals/JoinSection";
 import { Contacts } from "./globals/Contacts";
 import { seedUsers } from "./seed";
+import { withGlobalRevalidation, withSiteRevalidation } from "./lib/revalidate";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -36,14 +37,17 @@ export default buildConfig({
   },
   collections: [
     Users,
-    Media,
-    Weapons,
-    ScheduleGroups,
-    Instructors,
-    Tournaments,
-    Posts,
+    ...[Media, Weapons, ScheduleGroups, Instructors, Tournaments, Posts].map(
+      withSiteRevalidation,
+    ),
   ],
-  globals: [Contacts, WelcomeSection, GallerySection, FaqSection, JoinSection],
+  globals: [
+    Contacts,
+    WelcomeSection,
+    GallerySection,
+    FaqSection,
+    JoinSection,
+  ].map(withGlobalRevalidation),
   editor: lexicalEditor(),
   upload: {
     // Also enforced by R2 itself: with clientUploads the signed PUT URL
