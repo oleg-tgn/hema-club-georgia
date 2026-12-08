@@ -3,8 +3,6 @@ import { getTranslations } from "next-intl/server";
 import { pageMetadata, SITE_NAME } from "@/lib/seo";
 import Blog from "@/components/sections/Blog";
 
-export const revalidate = 60;
-
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/blog">): Promise<Metadata> {

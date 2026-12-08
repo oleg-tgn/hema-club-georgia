@@ -7,8 +7,6 @@ import Join from "@/components/sections/Join";
 import SchoolJsonLd from "@/components/seo/SchoolJsonLd";
 import { pageMetadata, SITE_NAME } from "@/lib/seo";
 
-export const revalidate = 60;
-
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]">): Promise<Metadata> {

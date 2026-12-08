@@ -4,8 +4,6 @@ import { getPost, getPostSlugs, previewOf } from "@/lib/posts";
 import Post from "@/components/sections/Post";
 import { pageMetadata, SITE_NAME } from "@/lib/seo";
 
-export const revalidate = 60;
-
 // Without it the route is never cached. Posts published later are built
 // on first visit.
 export async function generateStaticParams() {
