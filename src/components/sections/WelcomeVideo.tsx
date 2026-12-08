@@ -4,15 +4,44 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { PauseIcon, PlayIcon } from "@phosphor-icons/react";
 
-// `poster` shows while the video loads, and stays when reduced motion is on.
-export default function WelcomeVideo({ poster }: { poster?: string } = {}) {
+/**
+ * How the video is served:
+ * - `loop`: starts by itself and plays round and round;
+ * - `once`: starts by itself, plays once and rests on the poster's frame;
+ * - `none`: shows the poster frame until the visitor presses play, then
+ *   plays once and rests.
+ * Play on a resting video starts it over. With reduced motion it never
+ * starts by itself and rests at once, whatever the mode.
+ */
+export type VideoPlayback = "loop" | "once" | "none";
+
+const POSTER = "/videos/fencing-poster.jpg";
+// The second the poster was taken from; keep in sync if either changes.
+const REST_TIME = 7;
+
+export default function WelcomeVideo({
+  playback,
+}: {
+  playback: VideoPlayback;
+}) {
   const t = useTranslations("Video");
   const ref = useRef<HTMLVideoElement>(null);
-  const [paused, setPaused] = useState(false);
+  // Stopped on the poster frame: the next play starts from the beginning.
+  const resting = useRef(playback === "none");
+  const [paused, setPaused] = useState(playback === "none");
+
+  function rest(video: HTMLVideoElement) {
+    video.pause();
+    video.currentTime = REST_TIME;
+    resting.current = true;
+  }
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      ref.current?.pause();
+    if (
+      ref.current &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      rest(ref.current);
     }
   }, []);
 
@@ -21,6 +50,10 @@ export default function WelcomeVideo({ poster }: { poster?: string } = {}) {
     if (!video) return;
 
     if (video.paused) {
+      if (resting.current) {
+        resting.current = false;
+        video.currentTime = 0;
+      }
       void video.play();
     } else {
       video.pause();
@@ -39,13 +72,14 @@ export default function WelcomeVideo({ poster }: { poster?: string } = {}) {
         ref={ref}
         className="media-tone h-full w-full object-cover"
         src="/videos/fencing.webm"
-        poster={poster}
-        autoPlay
+        poster={POSTER}
+        autoPlay={playback !== "none"}
+        loop={playback === "loop"}
         muted
-        loop
         playsInline
         onPlay={() => setPaused(false)}
         onPause={() => setPaused(true)}
+        onEnded={(e) => rest(e.currentTarget)}
       />
       <span
         aria-hidden
