@@ -1,8 +1,9 @@
 import config from "@payload-config";
+import { RichText } from "@payloadcms/richtext-lexical/react";
 import { getLocale } from "next-intl/server";
 import { getPayload } from "payload";
 import type { Locale } from "@/i18n/routing";
-import HomeTextSection from "../ui/HomeTextSection";
+import Heading from "../ui/Heading";
 
 // `googleMapEmbed` is the src of Google's "Share → Embed a map" iframe (the URL
 // only, not the tag). The interface language is the `!1s<lang>!2s<region>` part
@@ -21,14 +22,14 @@ export default async function Join() {
   });
 
   return (
-    <div className="flex w-full flex-col items-center gap-8">
-      <HomeTextSection
-        title={join.title}
-        headingAs="h2"
-        description={join.description}
-      />
-
-      <div className="media-frame media-frame-low max-w-column">
+    <div className="text-night flex flex-col gap-4">
+      <Heading as="h2" className="text-center">
+        {join.title}
+      </Heading>
+      {join.description && (
+        <RichText data={join.description} className="rich-text" />
+      )}
+      <div className="relative mt-2 aspect-[3/2] overflow-hidden rounded-2xl">
         <iframe
           title={join.title}
           src={mapEmbedSrc(join.googleMapEmbed, locale)}

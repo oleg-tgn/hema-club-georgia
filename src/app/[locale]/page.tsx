@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import Welcome from "@/components/sections/Welcome";
+import WelcomeVideo from "@/components/sections/WelcomeVideo";
 import Schedule from "@/components/sections/Schedule";
 import Join from "@/components/sections/Join";
 import SchoolJsonLd from "@/components/seo/SchoolJsonLd";
@@ -22,24 +23,54 @@ export async function generateMetadata({
   });
 }
 
+// A newspaper front page: the masthead across the width, then two columns
+// divided by a rule — welcome and join on the left, the video and the
+// schedule on the right. Below lg the columns are `display: contents`, so
+// their blocks join one flow and `order` sets the mobile sequence: video,
+// masthead, welcome, schedule, join.
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Home" });
 
   return (
-    <div className="flex flex-col gap-10 sm:gap-15 xl:gap-22">
+    <div className="flex flex-col lg:grid lg:grid-cols-[36rem_minmax(0,1fr)] lg:gap-y-10">
       <SchoolJsonLd locale={locale} description={t("metaDescription")} />
-      <section id="welcome">
-        <Welcome />
-      </section>
 
-      <section id="schedule">
-        <Schedule />
-      </section>
+      <header className="border-night/15 text-night order-2 mt-6 border-b pb-6 text-center sm:pb-8 lg:order-none lg:col-span-2 lg:mt-0">
+        <h1 className="text-h1 font-serif leading-[1.1] font-[350] tracking-tight min-[25rem]:text-[2rem] sm:text-5xl xl:text-6xl">
+          St. George HEMA School
+        </h1>
+        <p className="text-night/70 text-body mt-2 font-serif italic sm:mt-3 sm:text-lg">
+          {t("tagline")}
+        </p>
+      </header>
 
-      <section id="join">
-        <Join />
-      </section>
+      <div className="contents lg:flex lg:flex-col lg:gap-12 lg:pr-12">
+        <section
+          id="welcome"
+          className="order-3 mt-6 sm:mt-8 lg:order-none lg:mt-0"
+        >
+          <Welcome />
+        </section>
+        <section
+          id="join"
+          className="order-5 mt-10 sm:mt-15 lg:order-none lg:mt-0"
+        >
+          <Join />
+        </section>
+      </div>
+
+      <div className="lg:border-night/15 contents lg:flex lg:flex-col lg:gap-12 lg:border-l lg:pl-12">
+        <div className="relative order-1 aspect-video overflow-hidden rounded-2xl lg:order-none lg:aspect-[4/3]">
+          <WelcomeVideo poster="/videos/fencing-poster.jpg" />
+        </div>
+        <section
+          id="schedule"
+          className="order-4 mt-10 sm:mt-15 lg:order-none lg:mt-0 lg:[&_.frieze]:hidden"
+        >
+          <Schedule />
+        </section>
+      </div>
     </div>
   );
 }

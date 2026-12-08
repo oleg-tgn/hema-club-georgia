@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { PauseIcon, PlayIcon } from "@phosphor-icons/react";
 
-export default function WelcomeVideo() {
+// `poster` shows while the video loads, and stays when reduced motion is on.
+export default function WelcomeVideo({ poster }: { poster?: string } = {}) {
   const t = useTranslations("Video");
   const ref = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(false);
@@ -38,6 +39,7 @@ export default function WelcomeVideo() {
         ref={ref}
         className="media-tone h-full w-full object-cover"
         src="/videos/fencing.webm"
+        poster={poster}
         autoPlay
         muted
         loop
@@ -50,14 +52,14 @@ export default function WelcomeVideo() {
         className="media-vignette pointer-events-none absolute inset-0"
       />
       <span
-        className={`absolute top-1/2 left-1/2 flex size-12 -translate-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 md:size-16 ${
+        className={`absolute top-1/2 left-1/2 flex size-10 -translate-1/2 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 md:size-12 ${
           paused ? "opacity-100" : "opacity-0"
         }`}
       >
         {paused ? (
-          <PlayIcon weight="fill" className="size-5 md:size-7" aria-hidden />
+          <PlayIcon weight="fill" className="size-4 md:size-5" aria-hidden />
         ) : (
-          <PauseIcon weight="fill" className="size-5 md:size-7" aria-hidden />
+          <PauseIcon weight="fill" className="size-4 md:size-5" aria-hidden />
         )}
       </span>
     </button>

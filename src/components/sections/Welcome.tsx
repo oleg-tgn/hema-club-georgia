@@ -1,10 +1,11 @@
 import config from "@payload-config";
+import { RichText } from "@payloadcms/richtext-lexical/react";
 import { getLocale } from "next-intl/server";
 import { getPayload } from "payload";
 import type { Locale } from "@/i18n/routing";
-import WelcomeVideo from "./WelcomeVideo";
-import HomeTextSection from "../ui/HomeTextSection";
 
+// The welcome text under the masthead. Opens with a drop cap, like the first
+// article on a newspaper's front page.
 export default async function Welcome() {
   const locale = await getLocale();
   const payload = await getPayload({ config });
@@ -14,18 +15,7 @@ export default async function Welcome() {
     locale: locale as Locale,
   });
 
-  return (
-    <div className="text-night flex w-full flex-col items-center gap-6">
-      <div className="media-frame">
-        <WelcomeVideo />
-      </div>
+  if (!welcome.description) return null;
 
-      <HomeTextSection
-        title="St. George HEMA School"
-        headingAs="h1"
-        description={welcome.description}
-        tailpiece
-      />
-    </div>
-  );
+  return <RichText data={welcome.description} className="rich-text drop-cap" />;
 }
