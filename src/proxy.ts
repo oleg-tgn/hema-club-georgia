@@ -17,8 +17,15 @@ const enforceOrigin =
   (process.env.VERCEL_ENV === "production" ||
     process.env.VERCEL_ENV === "preview");
 
-// Payload's admin and REST API skip locale routing.
-const SKIP_INTL = /^\/(api|admin)(\/|$)/;
+// Paths next-intl's middleware doesn't handle: Payload's admin and REST
+// API, and paths that already start with a language (/en, /ru/faq) —
+// pages take the language from the URL and have hreflang links in their
+// <head>, so for them the middleware would only set the language cookie
+// and a Link header, and a response with Set-Cookie can't be cached by
+// Cloudflare. The cookie is set by the language switchers instead
+// (next-intl's Link and router write it in the browser) and read by the
+// middleware for `/` and paths without a language.
+const SKIP_INTL = new RegExp(`^/(api|admin|${routing.locales.join("|")})(/|$)`);
 
 export default function proxy(request: NextRequest) {
   if (
