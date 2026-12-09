@@ -23,6 +23,18 @@ export function languageUrls(path: string): Record<string, string> {
   };
 }
 
+// Link preview picture for messengers and social networks, the same on every
+// page. Set here and not as an opengraph-image file: a page's own openGraph
+// replaces the parent's whole, so a file in [locale] showed only on the home
+// page. Served from public/ with a week's cache: to replace the picture,
+// give the new file a new name.
+const OG_IMAGE = {
+  url: "/images/og/site.png",
+  width: 1200,
+  height: 630,
+  alt: "St. George HEMA School: Historical European Martial Arts in Tbilisi",
+};
+
 // Canonical, hreflang alternates and Open Graph for a page.
 export function pageMetadata({
   locale,
@@ -45,6 +57,7 @@ export function pageMetadata({
     description,
     siteName: SITE_NAME,
     locale: OG_LOCALES[locale],
+    images: [OG_IMAGE],
   };
 
   return {
@@ -57,5 +70,6 @@ export function pageMetadata({
     openGraph: publishedTime
       ? { ...common, type: "article", publishedTime }
       : { ...common, type: "website" },
+    twitter: { card: "summary_large_image" },
   };
 }
