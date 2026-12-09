@@ -3,17 +3,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type {
   ExpressionSpecification,
-  FilterSpecification,
-  LayerSpecification,
   Marker,
   Map as MapLibreMap,
   StyleSpecification,
 } from "maplibre-gl";
 import { useTranslations } from "next-intl";
 import "maplibre-gl/dist/maplibre-gl.css";
-
-// OpenFreeMap: OpenStreetMap vector tiles, free, no key, no limits.
-const STYLE_URL = "https://tiles.openfreemap.org/styles/positron";
 
 // Made once per visit and kept here when the home page unmounts, so coming
 // back puts the same map back without loading or drawing it again.
@@ -56,7 +51,7 @@ export default function ClubMap({
         loading="lazy"
         referrerPolicy="strict-origin-when-cross-origin"
         allowFullScreen
-        className="block h-full w-full border-0"
+        className="block h-full w-full border-0 mix-blend-multiply contrast-90 grayscale sepia-[.1]"
       />
     );
   }
@@ -149,7 +144,7 @@ function OsmMap({
           href={placeHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-paper-100 border-night/15 text-night absolute top-2.5 left-2.5 z-10 rounded-md border px-2.5 py-1 font-sans text-sm hover:underline"
+          className="bg-paper-100 border-night/15 text-night absolute top-2.5 left-2.5 z-10 rounded-md border px-2.5 py-1 font-sans text-sm hover:bg-[color-mix(in_oklab,var(--color-paper-100),var(--color-night)_10%)] focus-visible:bg-[color-mix(in_oklab,var(--color-paper-100),var(--color-night)_10%)]"
         >
           {t("openInGoogleMaps")}
         </a>
@@ -216,111 +211,36 @@ function create(
   return creating;
 }
 
-// Road number shields mean nothing in a city map, and their filters compare
-// a number most roads lack, which fills the console with warnings.
-const DROPPED_LAYERS = /shield/;
-
-// OpenFreeMap's style, trimmed and with labels in the page's language: the
-// style labels in Latin plus the local script; show the page's language
-// where OpenStreetMap has it, else the Latin name, else the local one.
+// The map's look: OpenFreeMap's "positron" recoloured to the page — paper
+// ground, light streets between slightly darker blocks, muted water and
+// parks, labels in night — trimmed to what a city map needs, with metro
+// stations added. Edit it as plain JSON or in Maputnik.
 async function loadStyle(locale: string): Promise<StyleSpecification> {
-  const response = await fetch(STYLE_URL);
-  if (!response.ok) throw new Error(`Map style: ${response.status}`);
-  const style: StyleSpecification = await response.json();
-
-  style.layers = style.layers
-    .filter((layer) => !DROPPED_LAYERS.test(layer.id))
-    .map((layer) => {
-      if (layer.type !== "symbol") return layer;
-      const field = layer.layout?.["text-field"];
-      if (!field || !JSON.stringify(field).includes("name")) return layer;
-      return {
-        ...layer,
-        layout: {
-          ...layer.layout,
-          "text-field": [
-            "coalesce",
-            ["get", `name:${locale}`],
-            ["get", "name:latin"],
-            ["get", "name"],
-          ],
-        },
-      };
-    });
-  style.layers.push(...metroLayers(locale));
+  const { default: json } = await import("./map-style.json");
+  const style = structuredClone(json) as unknown as StyleSpecification;
+  style.layers = style.layers.map((layer) => {
+    if (layer.type !== "symbol") return layer;
+    const field = layer.layout?.["text-field"];
+    if (!field || !JSON.stringify(field).includes("name")) return layer;
+    return {
+      ...layer,
+      layout: { ...layer.layout, "text-field": labelName(layer.id, locale) },
+    };
+  });
   return style;
 }
 
-// Russian station names in OpenStreetMap are partly transliterated from
-// Georgian ("Тависуплебис моедани"), so outside the Georgian page the
-// stations go by their English names, as on Google Maps.
-function metroName(locale: string): ExpressionSpecification {
-  if (locale === "ka") return ["get", "name"];
+// Labels in the page's language where OpenStreetMap has it, else the Latin
+// name, else the local one. Russian metro names in OpenStreetMap are partly
+// transliterated from Georgian ("Тависуплебис моедани"), so outside the
+// Georgian page stations go by their English names, as on Google Maps.
+function labelName(layerId: string, locale: string): ExpressionSpecification {
+  const language = layerId === "metro_name" && locale !== "ka" ? "en" : locale;
   return [
     "coalesce",
-    ["get", "name:en"],
+    ["get", `name:${language}`],
     ["get", "name:latin"],
     ["get", "name"],
-  ];
-}
-
-// Metro stations: the classic round "M" sign and the station's name, from
-// zoom 12. The lines run underground, so they are left off.
-function metroLayers(locale: string): LayerSpecification[] {
-  const base = {
-    source: "openmaptiles",
-    "source-layer": "poi",
-    minzoom: 12,
-    filter: [
-      "all",
-      ["==", ["get", "class"], "railway"],
-      ["==", ["get", "subclass"], "subway"],
-    ] satisfies FilterSpecification,
-  };
-  return [
-    {
-      ...base,
-      id: "metro_sign",
-      type: "circle",
-      paint: {
-        "circle-radius": 8,
-        "circle-color": "#0f0f0e",
-        "circle-stroke-width": 1.5,
-        "circle-stroke-color": "#efebe2",
-      },
-    },
-    {
-      ...base,
-      id: "metro_letter",
-      type: "symbol",
-      layout: {
-        "text-field": "M",
-        "text-font": ["Noto Sans Bold"],
-        "text-size": 10,
-        "text-allow-overlap": true,
-        "text-ignore-placement": true,
-      },
-      paint: { "text-color": "#efebe2" },
-    },
-    {
-      ...base,
-      id: "metro_name",
-      type: "symbol",
-      layout: {
-        "text-field": metroName(locale),
-        "text-font": ["Noto Sans Regular"],
-        "text-size": 12,
-        "text-anchor": "top",
-        "text-offset": [0, 0.9],
-        "text-max-width": 8,
-        "text-optional": true,
-      },
-      paint: {
-        "text-color": "#0f0f0e",
-        "text-halo-color": "#efebe2",
-        "text-halo-width": 1.5,
-      },
-    },
   ];
 }
 

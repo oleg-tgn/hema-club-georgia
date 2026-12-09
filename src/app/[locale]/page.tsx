@@ -103,7 +103,7 @@ async function JoinSection({ locale }: { locale: Locale }) {
           <RichText data={join.description} className="rich-text" />
         )}
       </div>
-      <div className="relative aspect-3/2 overflow-hidden rounded-2xl mix-blend-multiply contrast-90 grayscale sepia-[.1]">
+      <div className="relative aspect-3/2 overflow-hidden rounded-2xl">
         <ClubMap
           embedSrc={mapEmbedSrc(join.googleMapEmbed, locale)}
           title={join.title}
