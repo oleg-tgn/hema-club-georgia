@@ -66,7 +66,7 @@ function Nav({
   const t = useTranslations("Nav");
 
   return (
-    <nav className={`items-center gap-6 ${className}`}>
+    <nav className={`items-center gap-6 xl:gap-8 ${className}`}>
       {menuLinks.map((link) => {
         const { href, labelKey, section } = link;
         const stackedOnly = "stackedOnly" in link && link.stackedOnly;
@@ -81,7 +81,7 @@ function Nav({
             href={href}
             section={section}
             isHome={isHome}
-            className={`group relative w-full text-center text-base leading-6 font-medium whitespace-nowrap text-black/60 not-[:lang(ka)]:tracking-[0.02em] hover:text-black xl:w-auto xl:text-sm ${
+            className={`group relative w-full text-center text-base leading-6 font-medium whitespace-nowrap text-black/60 not-[:lang(ka)]:tracking-[0.02em] hover:text-black xl:w-auto ${
               isActive ? "text-night" : ""
             } ${stackedOnly ? "lg:hidden" : ""}`}
           >

@@ -56,11 +56,11 @@ export default function LocaleSwitcher() {
   return (
     <Menu.Root>
       <Menu.Trigger
-        className="flex items-center gap-1 text-sm font-medium text-black/60 outline-none hover:text-black"
+        className="flex items-center gap-1 text-base font-medium text-black/60 outline-none hover:text-black"
         aria-label={t("changeLanguage")}
       >
         {labels[locale]}
-        <CaretDownIcon size={12} aria-hidden />
+        <CaretDownIcon size={14} aria-hidden />
       </Menu.Trigger>
 
       <Menu.Portal>
@@ -72,7 +72,7 @@ export default function LocaleSwitcher() {
                 onClick={() =>
                   router.replace(pathname, { locale: loc, scroll: false })
                 }
-                className={`cursor-pointer px-3 py-2 text-sm font-medium transition-colors outline-none ${
+                className={`cursor-pointer px-3 py-2 text-base font-medium transition-colors outline-none ${
                   loc === locale
                     ? "bg-night/10 hover:bg-night/10 text-black"
                     : "hover:bg-night/5 text-black/60 hover:text-black"
