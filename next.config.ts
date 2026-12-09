@@ -22,6 +22,23 @@ const nextConfig: NextConfig = {
       ? [new URL(`${process.env.R2_PUBLIC_URL}/**`)]
       : [],
   },
+  async headers() {
+    // Files from public/ and the site icons keep their names when replaced,
+    // unlike the hashed /_next/static files. Without this Vercel sends
+    // max-age=0, so Cloudflare asks Vercel again on every request. A week
+    // for browsers and Cloudflare; to change a file sooner, give it a new
+    // name (or purge Cloudflare — browsers keep their copy for the week).
+    const cacheControl = [
+      { key: "Cache-Control", value: "public, max-age=604800" },
+    ];
+    return [
+      "/images/:path*",
+      "/videos/:path*",
+      "/icon.svg",
+      "/apple-icon.png",
+      "/favicon.ico",
+    ].map((source) => ({ source, headers: cacheControl }));
+  },
 };
 
 const withNextIntl = createNextIntlPlugin();
