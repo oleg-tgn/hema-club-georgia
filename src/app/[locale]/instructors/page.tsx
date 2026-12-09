@@ -19,7 +19,7 @@ export async function generateMetadata({
 
 export default function InstructorsPage() {
   return (
-    <section className="pb-10 sm:pb-15 md:pb-20">
+    <section className="pb-6">
       <Instructors />
     </section>
   );

@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
+import config from "@payload-config";
+import { RichText } from "@payloadcms/richtext-lexical/react";
 import { getTranslations } from "next-intl/server";
-import Welcome from "@/components/sections/Welcome";
+import { getPayload } from "payload";
+import type { Locale } from "@/i18n/routing";
+import WelcomeVideo from "@/components/sections/WelcomeVideo";
 import Schedule from "@/components/sections/Schedule";
-import Join from "@/components/sections/Join";
+import Heading from "@/components/ui/Heading";
 import SchoolJsonLd from "@/components/seo/SchoolJsonLd";
 import { pageMetadata, SITE_NAME } from "@/lib/seo";
-
-// Padding, not a flex gap: the nav highlight (globals.css) needs the
-// sections back-to-back, or it goes blank while scrolling through a gap.
-const sectionGap = "pb-10 sm:pb-15 md:pb-20 xl:pb-25";
 
 export async function generateMetadata({
   params,
@@ -24,24 +24,121 @@ export async function generateMetadata({
   });
 }
 
+// A newspaper front page: the masthead across the width, then two columns
+// divided by a rule — welcome and join on the left, the video and the
+// schedule on the right. Below lg the columns are `display: contents`, so
+// their blocks join one flow and `order` sets the mobile sequence: video,
+// masthead, welcome, schedule, join.
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Home" });
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col lg:grid lg:grid-cols-[36rem_minmax(0,1fr)] lg:gap-y-10 lg:pb-10 xl:grid-cols-[40rem_minmax(0,1fr)]">
       <SchoolJsonLd locale={locale} description={t("metaDescription")} />
-      <section className={`pt-2.5 md:pt-5 ${sectionGap}`}>
-        <Welcome />
-      </section>
 
-      <section id="schedule" className={sectionGap}>
-        <Schedule />
-      </section>
+      <Masthead />
 
-      <section id="join">
-        <Join />
-      </section>
+      <div className="contents lg:flex lg:flex-col lg:gap-12 lg:pr-12 xl:pr-16">
+        <WelcomeSection locale={locale as Locale} />
+        <JoinSection locale={locale as Locale} />
+      </div>
+
+      <div className="lg:border-night/15 contents lg:flex lg:flex-col lg:gap-12 lg:border-l lg:pl-12 xl:pl-16">
+        <IntroVideo />
+        <ScheduleSection />
+      </div>
     </div>
+  );
+}
+
+function Masthead() {
+  return (
+    <hgroup className="border-night/15 text-night order-2 mt-6 flex flex-col gap-2 border-b pb-6 text-center sm:gap-3 sm:pb-8 lg:order-0 lg:col-span-2 lg:mt-0">
+      <h1 className="home-title">St. George HEMA School</h1>
+      <p className="text-night/70 text-body font-serif italic sm:text-lg">
+        Historical European Martial Arts in Tbilisi
+      </p>
+    </hgroup>
+  );
+}
+
+// The welcome text under the masthead. Opens with a drop cap, like the first
+// article on a newspaper's front page.
+async function WelcomeSection({ locale }: { locale: Locale }) {
+  const payload = await getPayload({ config });
+  const welcome = await payload.findGlobal({ slug: "welcome-section", locale });
+
+  if (!welcome.description) return null;
+
+  return (
+    <section
+      id="welcome"
+      className="max-w-column order-3 mx-auto mt-6 w-full sm:mt-8 lg:order-0 lg:mt-0"
+    >
+      <RichText data={welcome.description} className="rich-text drop-cap" />
+    </section>
+  );
+}
+
+// Text keeps to the column; the map takes the whole width, like the video.
+async function JoinSection({ locale }: { locale: Locale }) {
+  const payload = await getPayload({ config });
+  const join = await payload.findGlobal({ slug: "join", locale });
+
+  return (
+    <section
+      id="join"
+      className="max-w-column text-night order-5 mx-auto mt-10 flex flex-col gap-10 sm:mt-15 lg:order-0 lg:mt-0"
+    >
+      <div className="flex w-full flex-col gap-4">
+        <Heading as="h2" className="text-center">
+          {join.title}
+        </Heading>
+        {join.description && (
+          <RichText data={join.description} className="rich-text" />
+        )}
+      </div>
+      <div className="relative aspect-3/2 overflow-hidden rounded-2xl">
+        <iframe
+          title={join.title}
+          src={mapEmbedSrc(join.googleMapEmbed, locale)}
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+          className="block h-full w-full border-0 mix-blend-multiply contrast-90 grayscale sepia-[.1]"
+        />
+      </div>
+    </section>
+  );
+}
+
+// `googleMapEmbed` is the src of Google's "Share → Embed a map" iframe (the URL
+// only, not the tag). The interface language is the `!1s<lang>!2s<region>` part
+// of the `!3m2`/`!5m2` blocks; swap it for the page locale.
+function mapEmbedSrc(src: string, locale: string) {
+  return src.replace(/!1s[a-z]{2}!2s/g, `!1s${locale}!2s`);
+}
+
+function IntroVideo() {
+  return (
+    <div className="relative order-1 aspect-video overflow-hidden rounded-2xl lg:order-0 lg:aspect-16/10">
+      <WelcomeVideo
+        src="/videos/hema-intro.webm"
+        poster="/videos/hema-intro-poster.webp"
+        playback="once"
+      />
+    </div>
+  );
+}
+
+function ScheduleSection() {
+  return (
+    <section
+      id="schedule"
+      className="order-4 mt-10 sm:mt-15 lg:order-0 lg:mt-0 lg:[&_.frieze]:hidden"
+    >
+      <Schedule />
+    </section>
   );
 }

@@ -10,9 +10,12 @@ import { ListIcon, XIcon } from "@phosphor-icons/react";
 import Container from "../ui/Container";
 import { HEADER_SLOT_ID } from "../ui/PostContentsMenu";
 
+// `stackedOnly`: shown only below lg. From lg the home page is a front page
+// with schedule and join side by side, so both links would land on the same
+// screen; "Schedule" alone leads there.
 const menuLinks = [
   { href: "/#schedule", labelKey: "schedule", section: "schedule" },
-  { href: "/#join", labelKey: "join", section: "join" },
+  { href: "/#join", labelKey: "join", section: "join", stackedOnly: true },
   { href: "/faq", labelKey: "faq", section: null },
   { href: "/instructors", labelKey: "instructors", section: null },
   { href: "/gallery", labelKey: "gallery", section: null },
@@ -64,7 +67,9 @@ function Nav({
 
   return (
     <nav className={`items-center gap-6 xl:gap-8 ${className}`}>
-      {menuLinks.map(({ href, labelKey, section }) => {
+      {menuLinks.map((link) => {
+        const { href, labelKey, section } = link;
+        const stackedOnly = "stackedOnly" in link && link.stackedOnly;
         // Section links are highlighted by CSS scroll timelines (globals.css).
         const isActive =
           section === null &&
@@ -76,9 +81,9 @@ function Nav({
             href={href}
             section={section}
             isHome={isHome}
-            className={`group relative w-full text-center text-xl leading-7 font-medium text-black/40 hover:text-black xl:w-auto xl:text-base xl:leading-6 xl:font-semibold ${
+            className={`group relative w-full text-center text-base leading-6 font-medium whitespace-nowrap text-black/60 not-[:lang(ka)]:tracking-[0.02em] hover:text-black xl:w-auto ${
               isActive ? "text-night" : ""
-            }`}
+            } ${stackedOnly ? "lg:hidden" : ""}`}
           >
             {t(labelKey)}
             <span
@@ -151,7 +156,7 @@ export default function Header() {
   const isHome = pathname === "/";
 
   return (
-    <header className="bg-paper-100 border-night/15 fixed top-0 z-50 w-full border-b">
+    <header className="bg-paper-100 border-night/15 sticky top-0 z-50 w-full border-b">
       <Container className="flex h-(--header-height) items-center justify-between">
         {/* Equal flex-1 sides keep the nav centred. */}
         <div className="flex flex-1">

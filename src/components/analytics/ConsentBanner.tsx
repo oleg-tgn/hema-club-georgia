@@ -56,7 +56,7 @@ export default function ConsentBanner() {
     <div
       role="dialog"
       aria-label={t("label")}
-      className="bg-paper-100 text-night border-night/15 fixed inset-x-3 bottom-3 z-50 rounded-md border font-sans text-[15px] leading-6 sm:right-6 sm:bottom-6 sm:left-auto sm:w-90"
+      className="bg-paper-100 text-night border-night/15 fixed inset-x-3 bottom-3 z-50 rounded-md border font-sans text-base leading-6.5 sm:right-6 sm:bottom-6 sm:left-auto sm:w-90"
     >
       <div className="flex flex-col gap-4 p-5">
         <p>{t("text")}</p>

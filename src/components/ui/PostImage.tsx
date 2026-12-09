@@ -12,9 +12,9 @@ type ImageSettings = {
   caption?: string | null;
 };
 
-// Max rendered width as a share of the 640px column, for `sizes`.
-// Keep in sync with .post-figure-* in globals.css.
-const COLUMN = 640;
+// Max rendered width as a share of the 576px column, for `sizes`.
+// Keep in sync with --container-column and .post-figure-* in globals.css.
+const COLUMN = 576;
 const SHARE: Record<Size, number> = { full: 1, medium: 0.6, small: 0.4 };
 
 export default function PostImage({

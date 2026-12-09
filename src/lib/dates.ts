@@ -28,3 +28,15 @@ export function formatDateRange(
     locale,
   );
 }
+
+const timeFormatter = new Intl.DateTimeFormat("en-GB", {
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: false,
+  timeZone: "Asia/Tbilisi",
+});
+
+// "19:00", in Tbilisi time.
+export function formatTime(value: string | Date): string {
+  return timeFormatter.format(new Date(value));
+}

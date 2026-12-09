@@ -17,19 +17,16 @@ export default async function Faq() {
   });
 
   return (
-    <div className="mx-auto flex w-full flex-col items-center gap-6">
+    <div className="max-w-column mx-auto flex w-full flex-col items-center gap-6">
       <Heading as="h1" className="mb-2 text-center md:mb-4">
         {t("title")}
       </Heading>
-      <dl className="faq-list font-text text-body w-full max-w-160">
+      <dl className="faq-list font-text text-body w-full">
         {(faq.items ?? []).map((item, i) => (
           <div key={item.id ?? i}>
             <dt className="text-night font-medium">{item.question}</dt>
             <dd className="mt-2">
-              <RichText
-                data={item.answer}
-                className="[&_a]:text-gold-200 [&_a]:hover:text-gold-100 text-night/85 flex flex-col gap-2 [&_a]:transition-colors"
-              />
+              <RichText data={item.answer} className="rich-text" />
             </dd>
           </div>
         ))}

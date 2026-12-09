@@ -17,29 +17,28 @@
 
   /* Heading sizes per breakpoint (base / sm / lg / xl; h3 has no lg). */
   --text-h1: 1.625rem;
-  --text-h1-sm: 2.125rem;
-  --text-h1-lg: 2.625rem;
-  --text-h1-xl: 3.25rem;
+  --text-h1-sm: 1.875rem;
+  --text-h1-lg: 2.25rem;
+  --text-h1-xl: 2.5rem;
   --text-h2: 1.5rem;
-  --text-h2-sm: 1.75rem;
-  --text-h2-lg: 2.125rem;
-  --text-h2-xl: 2.625rem;
+  --text-h2-sm: 1.625rem;
+  --text-h2-lg: 1.75rem;
+  --text-h2-xl: 2rem;
   --text-h3: 1.25rem;
   --text-h3-sm: 1.375rem;
-  --text-h3-xl: 1.625rem;
-  /* Body and lead grow at xl (see the media query below). */
+  --text-h3-xl: 1.375rem;
+  /* Text column: running text, FAQ, blog (max-w-column). */
+  /* Equal to tailwind max-w-xl */
+  --container-column: 36rem;
+
+  /* Body and lead are the same at every width. */
   --text-body: 1rem;
   --text-body--line-height: 1.625rem;
   --text-lead: 1.25rem;
   --text-lead--line-height: 1.875rem;
-}
-@media (min-width: 80rem) {
-  :root {
-    --text-body: 1.125rem;
-    --text-body--line-height: 1.875rem;
-    --text-lead: 1.375rem;
-    --text-lead--line-height: 2.125rem;
-  }
+
+  /* Between paragraphs of running text. */
+  --spacing-paragraph: 0.75rem;
 }
 
 html {
@@ -53,13 +52,13 @@ html {
 }
 @media (min-width: 40rem) {
   html {
-    --header-height: 68px;
+    --header-height: 56px;
   }
 }
 
 body {
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
   timeline-scope: --schedule-visible, --join-visible;
 }
 
@@ -93,11 +92,20 @@ body {
 #join {
   view-timeline-name: --join-visible;
 }
+/* From lg the home page is a front page: join stands beside the schedule,
+   and the menu has no join link (Header.tsx, `stackedOnly`). Join drops its
+   timeline, so it no longer switches the schedule link off; the schedule
+   link lights up on its own crossing or whole-visible range alone. */
+@media (min-width: 64rem) {
+  #join {
+    view-timeline-name: none;
+  }
+}
 
 @keyframes nav-link-active {
   0%,
   100% {
-    color: rgb(0 0 0 / 0.4);
+    color: rgb(0 0 0 / 0.6);
   }
   1%,
   99% {
@@ -124,7 +132,7 @@ body {
 @keyframes nav-link-off {
   from,
   to {
-    color: rgb(0 0 0 / 0.4);
+    color: rgb(0 0 0 / 0.6);
   }
 }
 @keyframes nav-dot-on {
@@ -218,15 +226,26 @@ nav a[data-section="join"] > span {
 }
 
 /*
- * Media beside a text column (Welcome / Join, xl). The row must be an
- * @container. Height = a 4:3 box at 5/11 of the row; width is at least 5/11
- * and grows into whatever the text column leaves, so no gap opens between.
+ * Home page masthead title: larger than the h1 of other pages, like a
+ * newspaper's name above its front page. The 25rem step is the largest size
+ * at which the title still fits on one line on a typical phone.
  */
-@utility side-media {
-  aspect-ratio: auto;
-  height: calc(100cqw * 5 / 11 * 3 / 4);
-  max-width: none;
-  flex: 1 0 calc(100% * 5 / 11);
+@utility home-title {
+  font-family: var(--font-serif);
+  font-size: 1.625rem;
+  font-weight: 350;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+
+  @media (min-width: 25rem) {
+    font-size: 2rem;
+  }
+  @media (min-width: 40rem) {
+    font-size: 3rem;
+  }
+  @media (min-width: 80rem) {
+    font-size: 3.75rem;
+  }
 }
 
 /* Welcome video toning; the vignette is a separate layer over the video. */
@@ -247,6 +266,46 @@ nav a[data-section="join"] > span {
   );
 }
 
+/*
+ * Drop cap: the first letter of the first paragraph sinks into the first two
+ * lines, like the opening of a newspaper's lead article. Night, not gold: gold
+ * is for small accents only.
+ */
+.drop-cap > p:first-child::first-letter {
+  float: left;
+  margin: 0.3rem 0.5rem 0 0;
+  color: var(--color-night);
+  font-size: 4.1rem;
+  font-weight: 350;
+  line-height: 3.3rem;
+}
+
+/*
+ * Running text from rich text fields (home sections, FAQ answers,
+ * instructors, blog posts): one look everywhere. In the components layer, so a
+ * utility class on the same element can still override it.
+ */
+@layer components {
+  .rich-text {
+    color: color-mix(in oklab, var(--color-night) 85%, transparent);
+    font-family: var(--font-text);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+  .rich-text > * + * {
+    margin-top: var(--spacing-paragraph);
+  }
+}
+
+/* Links in running text. */
+.rich-text a {
+  color: var(--color-gold-200);
+  transition: color 150ms;
+}
+.rich-text a:hover {
+  color: var(--color-gold-100);
+}
+
 /* FAQ separator: a pseudo-element, since <dl> allows only <dt>/<dd> groups. */
 .faq-list > div + div {
   padding-top: 1.5rem;
@@ -261,19 +320,19 @@ nav a[data-section="join"] > span {
 }
 
 /*
- * Blog post rich text. Block flow, not flex, so images can float;
- * flow-root contains a trailing float.
+ * Blog post: what a post adds on top of .rich-text (used together).
+ * Block flow, not flex, so images can float; flow-root contains a
+ * trailing float.
  */
 .post-body {
   display: flow-root;
-  color: var(--color-night);
-  font-family: var(--font-text);
-  font-size: var(--text-body);
-  line-height: var(--text-body--line-height);
 }
 .post-body > * + *,
 .post-body > section > * + * {
   margin-top: 1.25rem;
+}
+.post-body p + p {
+  margin-top: var(--spacing-paragraph);
 }
 /* Sections (Post.tsx) are back-to-back for the scroll timelines; flow-root
    keeps the heading's top margin inside its section. */
@@ -287,9 +346,11 @@ nav a[data-section="join"] > span {
   /* a new section starts below any image still floating beside the text */
   clear: both;
   margin-top: 2.5rem;
+  /* headings in full night, like everywhere; the text is night/85 */
+  color: var(--color-night);
   font-family: var(--font-serif);
   font-weight: 350;
-  line-height: 1.1;
+  line-height: 1.15;
   letter-spacing: -0.025em;
 }
 .post-body h2 {
@@ -317,13 +378,6 @@ nav a[data-section="join"] > span {
 .post-body li::marker {
   color: var(--color-gold-200);
 }
-.post-body a {
-  color: var(--color-gold-200);
-  transition: color 150ms;
-}
-.post-body a:hover {
-  color: var(--color-gold-100);
-}
 .post-body blockquote {
   border-left: 1px solid var(--color-gold-200);
   padding-left: 1.25rem;
@@ -344,12 +398,12 @@ nav a[data-section="join"] > span {
   font-style: italic;
   text-align: center;
 }
-/* 60% / 40% of the 40rem column; keep in sync with PostImage.tsx. */
+/* 60% / 40% of the column; keep in sync with PostImage.tsx. */
 .post-body .post-figure-medium {
-  max-width: 24rem;
+  max-width: calc(var(--container-column) * 0.6);
 }
 .post-body .post-figure-small {
-  max-width: 16rem;
+  max-width: calc(var(--container-column) * 0.4);
 }
 .post-body .post-figure-medium,
 .post-body .post-figure-small {
