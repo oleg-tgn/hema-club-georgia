@@ -1,0 +1,30 @@
+name: Purge Cloudflare after deploy
+
+# Cloudflare keeps the pages for up to two hours (Cache Rule "HTML prod
+# pages"), so after a production deploy it would still serve pages from the
+# previous one. Vercel reports every deployment to GitHub; when a production
+# one succeeds, clear the same paths as after an admin edit
+# (src/lib/revalidate.ts). Scripts, styles and images keep their cache: a
+# deploy gives changed files new names.
+on: deployment_status
+
+permissions: {}
+
+jobs:
+  purge:
+    if: >-
+      github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Purge /en, /ru and /ka
+        env:
+          ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+          TOKEN: ${{ secrets.CLOUDFLARE_PURGE_TOKEN }}
+        run: |
+          curl --fail-with-body --silent --show-error \
+            --request POST \
+            "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/purge_cache" \
+            --header "Authorization: Bearer $TOKEN" \
+            --header "Content-Type: application/json" \
+            --data '{"prefixes":["hemageorgia.com/en","hemageorgia.com/ru","hemageorgia.com/ka"]}'
