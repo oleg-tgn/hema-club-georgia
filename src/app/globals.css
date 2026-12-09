@@ -225,6 +225,29 @@ nav a[data-section="join"] > span {
   );
 }
 
+/*
+ * Home page masthead title: larger than the h1 of other pages, like a
+ * newspaper's name above its front page. The 25rem step is the largest size
+ * at which the title still fits on one line on a typical phone.
+ */
+@utility home-title {
+  font-family: var(--font-serif);
+  font-size: 1.625rem;
+  font-weight: 350;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+
+  @media (min-width: 25rem) {
+    font-size: 2rem;
+  }
+  @media (min-width: 40rem) {
+    font-size: 3rem;
+  }
+  @media (min-width: 80rem) {
+    font-size: 3.75rem;
+  }
+}
+
 /* Welcome video toning; the vignette is a separate layer over the video. */
 @utility media-tone {
   filter: grayscale(0.7) sepia(0.5) saturate(1.3) contrast(1.1) brightness(0.75);
