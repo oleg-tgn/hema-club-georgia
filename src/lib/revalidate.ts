@@ -1,5 +1,10 @@
 import { revalidatePath } from "next/cache";
-import type { CollectionConfig, GlobalConfig } from "payload";
+import type {
+  CollectionAfterChangeHook,
+  CollectionAfterDeleteHook,
+  CollectionConfig,
+  GlobalConfig,
+} from "payload";
 
 // Pages are rebuilt right away when content changes in the admin. The site
 // is small and most content (contacts, schedule) shows on several pages, so
@@ -18,6 +23,27 @@ function revalidateSite() {
   }
 }
 
+// Posts have drafts. The site shows only published posts, so saving a
+// draft of a post that has never been published changes nothing there.
+// Rebuild when the post is published now or was before (an edit, or an
+// unpublish). Collections without drafts have no _status: always rebuild.
+function isOnSite(doc: { _status?: string | null }) {
+  return doc._status === undefined || doc._status === "published";
+}
+
+const revalidateAfterChange: CollectionAfterChangeHook = ({
+  doc,
+  previousDoc,
+}) => {
+  if (isOnSite(doc) || previousDoc?._status === "published") {
+    revalidateSite();
+  }
+};
+
+const revalidateAfterDelete: CollectionAfterDeleteHook = ({ doc }) => {
+  if (isOnSite(doc)) revalidateSite();
+};
+
 export function withSiteRevalidation(
   collection: CollectionConfig,
 ): CollectionConfig {
@@ -26,8 +52,8 @@ export function withSiteRevalidation(
     ...collection,
     hooks: {
       ...hooks,
-      afterChange: [...(hooks.afterChange ?? []), revalidateSite],
-      afterDelete: [...(hooks.afterDelete ?? []), revalidateSite],
+      afterChange: [...(hooks.afterChange ?? []), revalidateAfterChange],
+      afterDelete: [...(hooks.afterDelete ?? []), revalidateAfterDelete],
     },
   };
 }
