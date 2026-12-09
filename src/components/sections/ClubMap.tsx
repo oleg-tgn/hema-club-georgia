@@ -1,7 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Map as MapLibreMap, Marker } from "maplibre-gl";
+import type {
+  Marker,
+  Map as MapLibreMap,
+  StyleSpecification,
+} from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 
 // OpenFreeMap: OpenStreetMap vector tiles, free, no key, no limits.
@@ -143,7 +147,10 @@ function create(
   locale: string,
 ) {
   creating ??= (async () => {
-    const { default: maplibregl } = await import("maplibre-gl");
+    const [{ default: maplibregl }, style] = await Promise.all([
+      import("maplibre-gl"),
+      loadStyle(locale),
+    ]);
 
     // MapLibre measures its node on creation, so it is made inside the
     // page's box and only then kept for later visits.
@@ -154,7 +161,7 @@ function create(
 
     const map = new maplibregl.Map({
       container: node,
-      style: STYLE_URL,
+      style,
       center: [point.lng, point.lat],
       zoom: 15,
       attributionControl: { compact: true },
@@ -177,10 +184,7 @@ function create(
     }
 
     const ready = new Promise<void>((resolve, reject) => {
-      map.once("load", () => {
-        localizeLabels(map, locale);
-        map.once("idle", () => resolve());
-      });
+      map.once("load", () => map.once("idle", () => resolve()));
       map.once("error", (event) => {
         if (!map.loaded()) reject(event.error);
       });
@@ -193,20 +197,38 @@ function create(
   return creating;
 }
 
-// The style labels in Latin plus the local script; show the page's language
+// Road number shields mean nothing in a city map, and their filters compare
+// a number most roads lack, which fills the console with warnings.
+const DROPPED_LAYERS = /shield/;
+
+// OpenFreeMap's style, trimmed and with labels in the page's language: the
+// style labels in Latin plus the local script; show the page's language
 // where OpenStreetMap has it, else the Latin name, else the local one.
-function localizeLabels(map: MapLibreMap, locale: string) {
-  for (const layer of map.getStyle().layers) {
-    if (layer.type !== "symbol") continue;
-    const field = map.getLayoutProperty(layer.id, "text-field");
-    if (!field || !JSON.stringify(field).includes("name")) continue;
-    map.setLayoutProperty(layer.id, "text-field", [
-      "coalesce",
-      ["get", `name:${locale}`],
-      ["get", "name:latin"],
-      ["get", "name"],
-    ]);
-  }
+async function loadStyle(locale: string): Promise<StyleSpecification> {
+  const response = await fetch(STYLE_URL);
+  if (!response.ok) throw new Error(`Map style: ${response.status}`);
+  const style: StyleSpecification = await response.json();
+
+  style.layers = style.layers
+    .filter((layer) => !DROPPED_LAYERS.test(layer.id))
+    .map((layer) => {
+      if (layer.type !== "symbol") return layer;
+      const field = layer.layout?.["text-field"];
+      if (!field || !JSON.stringify(field).includes("name")) return layer;
+      return {
+        ...layer,
+        layout: {
+          ...layer.layout,
+          "text-field": [
+            "coalesce",
+            ["get", `name:${locale}`],
+            ["get", "name:latin"],
+            ["get", "name"],
+          ],
+        },
+      };
+    });
+  return style;
 }
 
 // The embed src carries the map's centre — the place — as `!2d<lng>!3d<lat>`.
