@@ -32,12 +32,21 @@ const nextConfig: NextConfig = {
       { key: "Cache-Control", value: "public, max-age=604800" },
     ];
     return [
-      "/images/:path*",
-      "/videos/:path*",
-      "/icon.svg",
-      "/apple-icon.png",
-      "/favicon.ico",
-    ].map((source) => ({ source, headers: cacheControl }));
+      ...[
+        "/images/:path*",
+        "/videos/:path*",
+        "/icon.svg",
+        "/apple-icon.png",
+        "/favicon.ico",
+      ].map((source) => ({ source, headers: cacheControl })),
+      // robots.txt is built per request (it depends on the domain), so
+      // every crawler visit ran a function. Cloudflare keeps a copy per
+      // domain for a day.
+      {
+        source: "/robots.txt",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
+      },
+    ];
   },
 };
 
