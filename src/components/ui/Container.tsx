@@ -9,7 +9,7 @@ export default function Container({
 }) {
   return (
     <div
-      className={`mx-auto w-full max-w-6xl px-4 sm:px-5 md:px-10 ${className}`}
+      className={`mx-auto w-full max-w-7xl px-4 sm:px-5 md:px-10 ${className}`}
     >
       {children}
     </div>
