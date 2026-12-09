@@ -4,15 +4,18 @@ import { routing } from "./i18n/routing";
 
 const intl = createMiddleware(routing);
 
-// Production sits behind Cloudflare (bot protection, Access on /admin), but
-// Vercel still answers directly on *.vercel.app and its own IPs — a way
-// around all of that. Cloudflare adds this secret header to every request
-// it forwards (Rules → Transform Rules → Modify Request Header), so a
-// request without it didn't come through Cloudflare and is refused.
-// No-op until ORIGIN_SECRET is set, and never active outside Production.
+// The site (hemageorgia.com, dev.hemageorgia.com) sits behind Cloudflare
+// (bot protection, Access on /admin), but Vercel still answers directly on
+// every deployment's *.vercel.app URL — a way around all of that.
+// Cloudflare adds this secret header to every request it forwards (Rules →
+// Transform Rules → Modify Request Header), so a request without it didn't
+// come through Cloudflare and is refused. Applies to production and preview
+// deployments; no-op until ORIGIN_SECRET is set, and never in local dev.
 const ORIGIN_SECRET = process.env.ORIGIN_SECRET;
 const enforceOrigin =
-  Boolean(ORIGIN_SECRET) && process.env.VERCEL_ENV === "production";
+  Boolean(ORIGIN_SECRET) &&
+  (process.env.VERCEL_ENV === "production" ||
+    process.env.VERCEL_ENV === "preview");
 
 // Payload's admin and REST API skip locale routing.
 const SKIP_INTL = /^\/(api|admin)(\/|$)/;
