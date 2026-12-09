@@ -37,19 +37,10 @@ const CLOUDFLARE_PURGE =
   process.env.VERCEL_ENV === "production" &&
   Boolean(CLOUDFLARE_ZONE_ID && CLOUDFLARE_PURGE_TOKEN);
 
-// After revalidatePath, Vercel rebuilds a page on its next visit and may
-// answer that visit with the old page once. If Cloudflare stores that
-// answer, the old page would stay for two more hours, so purge again once
-// the pages have been rebuilt.
-const REPURGE_AFTER_MS = 15_000;
-
+// One purge is enough: after revalidatePath Vercel renders the page anew for
+// its next visit (x-vercel-cache: REVALIDATED) instead of serving the old
+// one, so Cloudflare stores the new page right away.
 async function purgeCloudflarePages() {
-  await purgeCloudflare();
-  await new Promise((resolve) => setTimeout(resolve, REPURGE_AFTER_MS));
-  await purgeCloudflare();
-}
-
-async function purgeCloudflare() {
   const host = new URL(SITE_URL).host;
   try {
     const res = await fetch(
