@@ -34,14 +34,14 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     <div className="flex flex-col lg:grid lg:grid-cols-[36rem_minmax(0,1fr)] lg:gap-y-10 lg:pb-10">
       <SchoolJsonLd locale={locale} description={t("metaDescription")} />
 
-      <header className="border-night/15 text-night order-2 mt-6 border-b pb-6 text-center sm:pb-8 lg:order-0 lg:col-span-2 lg:mt-0">
+      <hgroup className="border-night/15 text-night order-2 mt-6 flex flex-col gap-2 border-b pb-6 text-center sm:gap-3 sm:pb-8 lg:order-0 lg:col-span-2 lg:mt-0">
         <h1 className="home-title">
           St. George HEMA School
         </h1>
-        <p className="text-night/70 text-body mt-2 font-serif italic sm:mt-3 sm:text-lg">
+        <p className="text-night/70 text-body font-serif italic sm:text-lg">
           Historical European Martial Arts in Tbilisi
         </p>
-      </header>
+      </hgroup>
 
       <div className="contents lg:flex lg:flex-col lg:gap-12 lg:pr-12">
         <section
