@@ -2,10 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type {
+  ExpressionSpecification,
+  FilterSpecification,
+  LayerSpecification,
   Marker,
   Map as MapLibreMap,
   StyleSpecification,
 } from "maplibre-gl";
+import { useTranslations } from "next-intl";
 import "maplibre-gl/dist/maplibre-gl.css";
 
 // OpenFreeMap: OpenStreetMap vector tiles, free, no key, no limits.
@@ -82,6 +86,7 @@ function OsmMap({
   onFail: () => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const t = useTranslations("Map");
   const [ready, setReady] = useState(false);
   const { lat, lng } = position;
 
@@ -130,12 +135,26 @@ function OsmMap({
     };
   }, [lat, lng, title, placeHref, locale, onFail]);
 
+  // Like the link on Google's own embed: reviews, directions and taxis are
+  // a tap away, in the app on a phone.
   return (
-    <div
-      ref={ref}
-      aria-label={title}
-      className={ready ? "h-full w-full" : "invisible h-full w-full"}
-    />
+    <>
+      <div
+        ref={ref}
+        aria-label={title}
+        className={ready ? "h-full w-full" : "invisible h-full w-full"}
+      />
+      {placeHref && ready && (
+        <a
+          href={placeHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bg-paper-100 border-night/15 text-night absolute top-2.5 left-2.5 z-10 rounded-md border px-2.5 py-1 font-sans text-sm hover:underline"
+        >
+          {t("openInGoogleMaps")}
+        </a>
+      )}
+    </>
   );
 }
 
@@ -228,7 +247,81 @@ async function loadStyle(locale: string): Promise<StyleSpecification> {
         },
       };
     });
+  style.layers.push(...metroLayers(locale));
   return style;
+}
+
+// Russian station names in OpenStreetMap are partly transliterated from
+// Georgian ("Тависуплебис моедани"), so outside the Georgian page the
+// stations go by their English names, as on Google Maps.
+function metroName(locale: string): ExpressionSpecification {
+  if (locale === "ka") return ["get", "name"];
+  return [
+    "coalesce",
+    ["get", "name:en"],
+    ["get", "name:latin"],
+    ["get", "name"],
+  ];
+}
+
+// Metro stations: the classic round "M" sign and the station's name, from
+// zoom 12. The lines run underground, so they are left off.
+function metroLayers(locale: string): LayerSpecification[] {
+  const base = {
+    source: "openmaptiles",
+    "source-layer": "poi",
+    minzoom: 12,
+    filter: [
+      "all",
+      ["==", ["get", "class"], "railway"],
+      ["==", ["get", "subclass"], "subway"],
+    ] satisfies FilterSpecification,
+  };
+  return [
+    {
+      ...base,
+      id: "metro_sign",
+      type: "circle",
+      paint: {
+        "circle-radius": 8,
+        "circle-color": "#0f0f0e",
+        "circle-stroke-width": 1.5,
+        "circle-stroke-color": "#efebe2",
+      },
+    },
+    {
+      ...base,
+      id: "metro_letter",
+      type: "symbol",
+      layout: {
+        "text-field": "M",
+        "text-font": ["Noto Sans Bold"],
+        "text-size": 10,
+        "text-allow-overlap": true,
+        "text-ignore-placement": true,
+      },
+      paint: { "text-color": "#efebe2" },
+    },
+    {
+      ...base,
+      id: "metro_name",
+      type: "symbol",
+      layout: {
+        "text-field": metroName(locale),
+        "text-font": ["Noto Sans Regular"],
+        "text-size": 12,
+        "text-anchor": "top",
+        "text-offset": [0, 0.9],
+        "text-max-width": 8,
+        "text-optional": true,
+      },
+      paint: {
+        "text-color": "#0f0f0e",
+        "text-halo-color": "#efebe2",
+        "text-halo-width": 1.5,
+      },
+    },
+  ];
 }
 
 // The embed src carries the map's centre — the place — as `!2d<lng>!3d<lat>`.

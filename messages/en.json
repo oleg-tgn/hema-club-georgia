@@ -15,6 +15,9 @@
     "pauseVideo": "Pause video",
     "playVideo": "Play video"
   },
+  "Map": {
+    "openInGoogleMaps": "Open in Google Maps"
+  },
   "Home": {
     "metaDescription": "Historical European Martial Arts (HEMA) school in Tbilisi",
     "tagline": "Historical European martial arts in Tbilisi"
