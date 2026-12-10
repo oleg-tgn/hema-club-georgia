@@ -81,13 +81,13 @@ function Nav({
             href={href}
             section={section}
             isHome={isHome}
-            className={`group relative w-full text-center text-ui leading-6 font-normal whitespace-nowrap text-black/60 not-[:lang(ka)]:nav-caps hover:text-black xl:w-auto ${
+            className={`group text-ui not-[:lang(ka)]:nav-caps relative w-full text-center leading-6 font-normal whitespace-nowrap text-black/60 hover:text-black xl:w-auto ${
               isActive ? "text-night" : ""
             } ${stackedOnly ? "lg:hidden" : ""}`}
           >
             {t(labelKey)}
             <span
-              className={`absolute -bottom-1.5 left-1/2 h-px w-5 -translate-x-1/2 xl:-bottom-1 ${
+              className={`absolute -bottom-px left-1/2 h-px w-5 -translate-x-1/2 ${
                 isActive
                   ? "bg-gold-100"
                   : "group-hover:bg-gold-100 bg-transparent"
