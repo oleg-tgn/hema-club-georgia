@@ -41,11 +41,11 @@ export default function ClubMap({
   placeHref?: string | null;
   locale: string;
 }) {
-  const position = embedPosition(embedSrc);
+  const position = CLUB_POSITION;
   const [failed, setFailed] = useState(false);
   const onFail = useCallback(() => setFailed(true), []);
 
-  if (!position || failed) {
+  if (failed) {
     return (
       <iframe
         title={title}
@@ -308,9 +308,8 @@ function labelName(layerId: string, locale: string): ExpressionSpecification {
   ];
 }
 
-// The embed src carries the map's centre — the place — as `!2d<lng>!3d<lat>`.
-function embedPosition(src: string) {
-  const match = src.match(/!2d(-?[\d.]+)!3d(-?[\d.]+)/);
-  if (!match) return null;
-  return { lng: Number(match[1]), lat: Number(match[2]) };
-}
+// The club's building. The embed link's centre was some metres off, out in
+// the road, so the pin's point is set here. Google puts the entrance at
+// 41.710552, 44.804000; OpenStreetMap draws the building a few metres
+// further east, so the point is nudged east (~8 m) to sit on it.
+const CLUB_POSITION = { lat: 41.710552, lng: 44.8041 };
