@@ -44,9 +44,12 @@
   outline-offset: -1px;
 }
 
+/* No text selection when the "i" is clicked twice; the links still work. */
 .club-map .maplibregl-ctrl-attrib {
   color: var(--color-night);
   font-family: var(--font-sans);
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .club-map .maplibregl-ctrl-attrib a {
