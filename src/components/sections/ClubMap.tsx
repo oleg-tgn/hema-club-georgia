@@ -1,6 +1,8 @@
 "use client";
 
+import { InfoIcon, MinusIcon, PlusIcon } from "@phosphor-icons/react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type {
   ExpressionSpecification,
   Marker,
@@ -86,6 +88,13 @@ function OsmMap({
   const ref = useRef<HTMLDivElement>(null);
   const t = useTranslations("Map");
   const [ready, setReady] = useState(false);
+  // MapLibre's zoom buttons and data credit's button, to put the site's
+  // icons in.
+  const [slots, setSlots] = useState<{
+    zoomIn: Element;
+    zoomOut: Element;
+    info: Element;
+  } | null>(null);
   const { lat, lng } = position;
 
   useEffect(() => {
@@ -111,8 +120,20 @@ function OsmMap({
         kept.marker.setLngLat([lng, lat]);
         kept.map.setCenter([lng, lat]);
       }
+      const { node } = kept;
       kept.ready.then(
-        () => !cancelled && setReady(true),
+        () => {
+          if (cancelled) return;
+          setReady(true);
+          const zoomIn = node.querySelector(
+            ".maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon",
+          );
+          const zoomOut = node.querySelector(
+            ".maplibregl-ctrl-zoom-out .maplibregl-ctrl-icon",
+          );
+          const info = node.querySelector(".maplibregl-ctrl-attrib-button");
+          if (zoomIn && zoomOut && info) setSlots({ zoomIn, zoomOut, info });
+        },
         () => !cancelled && onFail(),
       );
     }
@@ -154,6 +175,22 @@ function OsmMap({
         aria-label={title}
         className={`club-map h-full w-full ${ready ? "" : "invisible"}`}
       />
+      {slots && (
+        <>
+          {createPortal(
+            <PlusIcon size={16} className="text-night" />,
+            slots.zoomIn,
+          )}
+          {createPortal(
+            <MinusIcon size={16} className="text-night" />,
+            slots.zoomOut,
+          )}
+          {createPortal(
+            <InfoIcon size={20} className="text-night" />,
+            slots.info,
+          )}
+        </>
+      )}
       {placeHref && ready && (
         <a
           href={placeHref}

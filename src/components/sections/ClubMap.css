@@ -55,3 +55,25 @@
 .club-map .maplibregl-ctrl-attrib a {
   color: var(--color-night);
 }
+
+/*
+ * The site's Phosphor icons (put in from ClubMap.tsx) in place of MapLibre's
+ * own pictures. 32 px buttons centre the icons (16 px +/−, 20 px info) on
+ * whole pixels, so they stay sharp.
+ */
+.club-map .maplibregl-ctrl-group button {
+  width: 32px;
+  height: 32px;
+}
+
+.club-map .maplibregl-ctrl button.maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon,
+.club-map
+  .maplibregl-ctrl
+  button.maplibregl-ctrl-zoom-out
+  .maplibregl-ctrl-icon,
+.club-map .maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button {
+  background-image: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
