@@ -1,0 +1,54 @@
+/*
+ * MapLibre's controls in the site's look, like the language menu: paper,
+ * a night/15 hairline, a night/5 shade on hover. Loaded after
+ * maplibre-gl.css, which is unlayered, so these must be unlayered too.
+ */
+.club-map .maplibregl-ctrl-group {
+  background: var(--color-paper-100);
+  border: 1px solid color-mix(in oklab, var(--color-night) 15%, transparent);
+  border-radius: 0.375rem;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.club-map .maplibregl-ctrl-group button + button {
+  border-top: 1px solid color-mix(in oklab, var(--color-night) 15%, transparent);
+}
+
+.club-map .maplibregl-ctrl-group button:not(:disabled):hover,
+.club-map .maplibregl-ctrl-group button:focus-visible {
+  background-color: color-mix(in oklab, var(--color-night) 5%, transparent);
+}
+
+.club-map .maplibregl-ctrl-group button:focus-visible {
+  box-shadow: none;
+}
+
+/*
+ * The data credit: only the "i" button, on the map itself; opened, the
+ * text sits on paper with the same hairline as the buttons.
+ */
+.club-map .maplibregl-ctrl.maplibregl-ctrl-attrib,
+.club-map .maplibregl-ctrl-attrib.maplibregl-compact,
+.club-map .maplibregl-ctrl-attrib-button,
+.club-map
+  .maplibregl-ctrl-attrib.maplibregl-compact-show
+  .maplibregl-ctrl-attrib-button {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.club-map .maplibregl-ctrl-attrib.maplibregl-compact-show {
+  background-color: var(--color-paper-100);
+  outline: 1px solid color-mix(in oklab, var(--color-night) 15%, transparent);
+  outline-offset: -1px;
+}
+
+.club-map .maplibregl-ctrl-attrib {
+  color: var(--color-night);
+  font-family: var(--font-sans);
+}
+
+.club-map .maplibregl-ctrl-attrib a {
+  color: var(--color-night);
+}

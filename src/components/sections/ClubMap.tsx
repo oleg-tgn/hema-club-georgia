@@ -9,10 +9,12 @@ import type {
 } from "maplibre-gl";
 import { useTranslations } from "next-intl";
 import "maplibre-gl/dist/maplibre-gl.css";
+import "./ClubMap.css";
 
 // Made once per visit and kept here when the home page unmounts, so coming
 // back puts the same map back without loading or drawing it again.
 let kept: {
+  locale: string;
   node: HTMLDivElement;
   map: MapLibreMap;
   marker: Marker;
@@ -90,8 +92,17 @@ function OsmMap({
     if (!container) return;
     let cancelled = false;
 
+    // Labels and MapLibre's own text are set when the map is made, so a
+    // map kept from a visit in another language is made again.
+    if (kept && kept.locale !== locale) {
+      kept.map.remove();
+      kept.node.remove();
+      kept = null;
+      creating = null;
+    }
+
     function attach() {
-      if (!kept || cancelled) return;
+      if (!kept || cancelled || kept.locale !== locale) return;
       container!.appendChild(kept.node);
       kept.map.resize();
       const at = kept.marker.getLngLat();
@@ -140,14 +151,14 @@ function OsmMap({
       <div
         ref={ref}
         aria-label={title}
-        className={ready ? "h-full w-full" : "invisible h-full w-full"}
+        className={`club-map h-full w-full ${ready ? "" : "invisible"}`}
       />
       {placeHref && ready && (
         <a
           href={placeHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-paper-100 border-night/15 text-night absolute top-2.5 left-2.5 z-10 rounded-md border px-2.5 py-1 font-sans text-sm hover:bg-[color-mix(in_oklab,var(--color-paper-100),var(--color-night)_10%)] focus-visible:bg-[color-mix(in_oklab,var(--color-paper-100),var(--color-night)_10%)]"
+          className="bg-paper-100 border-night/15 text-night absolute top-2.5 left-2.5 z-10 rounded-md border px-2.5 py-1 font-sans text-sm hover:bg-[color-mix(in_oklab,var(--color-paper-100),var(--color-night)_5%)] focus-visible:bg-[color-mix(in_oklab,var(--color-paper-100),var(--color-night)_5%)]"
         >
           {t("openInGoogleMaps")}
         </a>
@@ -242,13 +253,21 @@ function create(
       pin.addEventListener("click", () => window.open(placeHref, "_blank"));
     }
 
+    // The data credit opens expanded; start with only its "i" button, the
+    // full text a click away (MapLibre won't reopen it by itself).
+    map.once("load", () => {
+      node
+        .querySelector(".maplibregl-ctrl-attrib")
+        ?.classList.remove("maplibregl-compact-show");
+    });
+
     const ready = new Promise<void>((resolve, reject) => {
       map.once("load", () => map.once("idle", () => resolve()));
       map.once("error", (event) => {
         if (!map.loaded()) reject(event.error);
       });
     });
-    kept = { node, map, marker, ready };
+    kept = { locale, node, map, marker, ready };
   })();
   creating.catch(() => {
     creating = null;
