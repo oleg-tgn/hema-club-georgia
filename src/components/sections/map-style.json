@@ -112,8 +112,8 @@
       "minzoom": 12,
       "paint": {
         "fill-antialias": true,
-        "fill-color": "#d8cdba",
-        "fill-outline-color": "#bcb19f"
+        "fill-color": "#dfd6c4",
+        "fill-outline-color": "#d2c8b5"
       }
     },
     {
