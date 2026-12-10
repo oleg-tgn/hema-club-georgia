@@ -6,7 +6,7 @@ import { getPayload } from "payload";
 import type { Locale } from "@/i18n/routing";
 import WelcomeVideo from "@/components/sections/WelcomeVideo";
 import Schedule from "@/components/sections/Schedule";
-import ClubMap from "@/components/sections/ClubMap";
+import PlaceMap from "@/components/map/PlaceMap";
 import Heading from "@/components/ui/Heading";
 import SchoolJsonLd from "@/components/seo/SchoolJsonLd";
 import { pageMetadata, SITE_NAME } from "@/lib/seo";
@@ -104,7 +104,8 @@ async function JoinSection({ locale }: { locale: Locale }) {
         )}
       </div>
       <div className="relative aspect-3/2 overflow-hidden rounded-2xl">
-        <ClubMap
+        <PlaceMap
+          position={CLUB_POSITION}
           embedSrc={mapEmbedSrc(join.googleMapEmbed, locale)}
           title={join.title}
           placeHref={contacts.googleMapLink}
@@ -114,6 +115,13 @@ async function JoinSection({ locale }: { locale: Locale }) {
     </section>
   );
 }
+
+// The club's building, until it moves to the admin. The embed link's centre
+// was some metres off, out in the road, so the pin's point is set here.
+// Google puts the entrance at 41.710552, 44.804000; OpenStreetMap draws the
+// building a few metres further east, so the point is nudged east (~8 m) to
+// sit on it.
+const CLUB_POSITION = { lat: 41.710552, lng: 44.8041 };
 
 // `googleMapEmbed` is the src of Google's "Share → Embed a map" iframe (the URL
 // only, not the tag). The interface language is the `!1s<lang>!2s<region>` part
