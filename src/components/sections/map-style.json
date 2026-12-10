@@ -30,7 +30,7 @@
         false
       ],
       "paint": {
-        "fill-color": "#d6d4bf"
+        "fill-color": "#d9d5c0"
       }
     },
     {
@@ -45,7 +45,7 @@
       ],
       "paint": {
         "fill-antialias": true,
-        "fill-color": "#b9c5c1"
+        "fill-color": "#d5d7cd"
       }
     },
     {
@@ -84,7 +84,7 @@
         ["==", ["get", "class"], "wood"]
       ],
       "paint": {
-        "fill-color": "#cdcbb5",
+        "fill-color": "#d9d5c0",
         "fill-opacity": ["interpolate", ["linear"], ["zoom"], 8, 0, 12, 1]
       }
     },
@@ -101,7 +101,7 @@
         false
       ],
       "paint": {
-        "line-color": "#b9c5c1"
+        "line-color": "#d5d7cd"
       }
     },
     {
