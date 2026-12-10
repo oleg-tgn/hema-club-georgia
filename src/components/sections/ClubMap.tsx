@@ -194,7 +194,7 @@ function create(
       container: node,
       style,
       center: [point.lng, point.lat],
-      zoom: 14,
+      zoom: 13,
       attributionControl: { compact: true },
       locale: uiText,
       // As on Google Maps: the wheel scrolls the page and Ctrl/⌘ + wheel
