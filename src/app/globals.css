@@ -34,10 +34,6 @@
   /* Body and lead are the same at every width. */
   --text-body: 1rem;
   --text-body--line-height: 1.625rem;
-  /* Interface lowercase: 15 px matches the x-height of 16 px Literata.
-     Used for the Georgian menu, which has no capitals (see nav-caps). */
-  --text-ui: 0.9375rem;
-  --text-ui--line-height: 1.5rem;
   --text-lead: 1.25rem;
   --text-lead--line-height: 1.875rem;
 
@@ -505,14 +501,44 @@ nav a[data-section="join"] > span {
 }
 
 /*
- * Menu and language switcher in spaced capitals, like a running head in a
- * book: 13 px caps are about as tall as 16 px Literata lowercase. Not for
- * Georgian: uppercase would turn it into Mtavruli, which is not used for
- * ordinary words; Georgian keeps lowercase text-ui at weight 400.
+ * Menu items in spaced capitals, like a running head in a book: 13 px caps
+ * are about as tall as 16 px Literata lowercase. Larger below xl, where the
+ * only menu is the burger menu. Georgian is not set in caps: uppercase would
+ * turn it into Mtavruli, which is not used for ordinary words.
  */
-@utility nav-caps {
-  font-size: 0.8125rem;
+@utility menu-item {
+  font-size: 0.9375rem;
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+
+  @media (width >= 80rem) {
+    font-size: 0.8125rem;
+  }
+
+  &:lang(ka) {
+    font-size: 1.0625rem;
+    font-weight: 400;
+    letter-spacing: normal;
+    text-transform: none;
+
+    @media (width >= 80rem) {
+      font-size: 0.9375rem;
+    }
+  }
+}
+
+/*
+ * Language codes (RU, GE, EN): set like menu items, but always caps, since
+ * they are Latin on every page, Georgian included.
+ */
+@utility locale-item {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  @media (width >= 80rem) {
+    font-size: 0.8125rem;
+  }
 }
