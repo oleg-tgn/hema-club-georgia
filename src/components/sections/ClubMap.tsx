@@ -10,6 +10,7 @@ import type {
 import { useTranslations } from "next-intl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./ClubMap.css";
+import { PIN_SIZE, PIN_SVG } from "./club-map-pin";
 
 // Made once per visit and kept here when the home page unmounts, so coming
 // back puts the same map back without loading or drawing it again.
@@ -243,11 +244,14 @@ function create(
       "top-right",
     );
 
-    const marker = new maplibregl.Marker({ color: "#1f1a17" })
+    // The club's own mark, its centre on the place.
+    const pin = document.createElement("div");
+    pin.innerHTML = PIN_SVG;
+    pin.style.width = pin.style.height = `${PIN_SIZE}px`;
+    pin.title = title;
+    const marker = new maplibregl.Marker({ element: pin, anchor: "center" })
       .setLngLat([point.lng, point.lat])
       .addTo(map);
-    const pin = marker.getElement();
-    pin.title = title;
     if (placeHref) {
       pin.style.cursor = "pointer";
       pin.addEventListener("click", () => window.open(placeHref, "_blank"));
