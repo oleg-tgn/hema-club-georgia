@@ -279,10 +279,11 @@ function create(
   return creating;
 }
 
-// The map's look: OpenFreeMap's "positron" recoloured to the page — paper
-// ground, light streets between slightly darker blocks, muted water and
-// parks, labels in night — trimmed to what a city map needs, with metro
-// stations added. Edit it as plain JSON or in Maputnik.
+// The map's look: OpenFreeMap's "positron" recoloured in the page's warm
+// paper, with a touch of sepia so the paper buttons stand out on it — light
+// streets between slightly darker blocks, beige buildings, muted water and
+// parks — trimmed to what a city map needs, with metro stations added.
+// Edit it as plain JSON or in Maputnik.
 async function loadStyle(locale: string): Promise<StyleSpecification> {
   const { default: json } = await import("./map-style.json");
   const style = structuredClone(json) as unknown as StyleSpecification;
