@@ -35,6 +35,7 @@ const nextConfig: NextConfig = {
       ...[
         "/images/:path*",
         "/videos/:path*",
+        "/map-fonts/:path*",
         "/icon.svg",
         "/apple-icon.png",
         "/favicon.ico",

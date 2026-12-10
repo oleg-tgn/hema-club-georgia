@@ -324,6 +324,9 @@ function create(
 async function loadStyle(locale: string): Promise<StyleSpecification> {
   const { default: json } = await import("./map-style.json");
   const style = structuredClone(json) as unknown as StyleSpecification;
+  // The site's Manrope (with Noto Sans Georgian), made into map glyphs
+  // and served from public/map-fonts. MapLibre wants an absolute URL.
+  style.glyphs = location.origin + style.glyphs;
   style.layers = style.layers.map((layer) => {
     if (layer.type !== "symbol") return layer;
     const field = layer.layout?.["text-field"];
