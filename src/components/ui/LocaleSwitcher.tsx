@@ -54,7 +54,9 @@ export default function LocaleSwitcher() {
   const router = useRouter();
 
   return (
-    <Menu.Root>
+    // Not modal: a small dropdown shouldn't lock page scroll (that hides the
+    // scrollbar and shifts the page while the menu is open).
+    <Menu.Root modal={false}>
       <Menu.Trigger
         className="locale-item flex items-center gap-0.5 text-black/60 outline-none hover:text-black"
         aria-label={t("changeLanguage")}
