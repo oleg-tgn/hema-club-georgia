@@ -35,11 +35,18 @@ const nextConfig: NextConfig = {
       ...[
         "/images/:path*",
         "/videos/:path*",
-        "/map-fonts/:path*",
         "/icon.svg",
         "/apple-icon.png",
         "/favicon.ico",
       ].map((source) => ({ source, headers: cacheControl })),
+      // Map label glyphs never change: a new font goes in a new folder (and
+      // the style points to it), so browsers and Cloudflare keep a year.
+      {
+        source: "/map-fonts/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
       // robots.txt is built per request (it depends on the domain), so
       // every crawler visit ran a function. Cloudflare keeps a copy per
       // domain for a day.
