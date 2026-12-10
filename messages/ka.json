@@ -16,7 +16,12 @@
     "playVideo": "ვიდეოს ჩართვა"
   },
   "Map": {
-    "openInGoogleMaps": "Google Maps-ში გახსნა"
+    "openInGoogleMaps": "Google Maps-ში გახსნა",
+    "zoomIn": "გადიდება",
+    "zoomOut": "დაპატარავება",
+    "ctrlScrollToZoom": "რუკის მასშტაბის შესაცვლელად გამოიყენეთ Ctrl + გადახვევა",
+    "cmdScrollToZoom": "რუკის მასშტაბის შესაცვლელად გამოიყენეთ ⌘ + გადახვევა",
+    "twoFingersToMove": "რუკის გადასაადგილებლად გამოიყენეთ ორი თითი"
   },
   "Home": {
     "metaDescription": "ისტორიული ევროპული საბრძოლო ხელოვნების (HEMA) სკოლა თბილისში",

@@ -16,7 +16,12 @@
     "playVideo": "Воспроизвести видео"
   },
   "Map": {
-    "openInGoogleMaps": "Открыть в Google Maps"
+    "openInGoogleMaps": "Открыть в Google Maps",
+    "zoomIn": "Увеличить",
+    "zoomOut": "Уменьшить",
+    "ctrlScrollToZoom": "Чтобы изменить масштаб, прокручивайте карту, удерживая клавишу Ctrl",
+    "cmdScrollToZoom": "Чтобы изменить масштаб, прокручивайте карту, удерживая клавишу ⌘",
+    "twoFingersToMove": "Чтобы переместить карту, проведите по ней двумя пальцами"
   },
   "Home": {
     "metaDescription": "Школа исторических европейских боевых искусств (HEMA) в Тбилиси",

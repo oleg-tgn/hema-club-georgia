@@ -113,10 +113,13 @@ function OsmMap({
         (entries) => {
           if (!entries.some((entry) => entry.isIntersecting)) return;
           observer?.disconnect();
-          create(container, { lat, lng }, title, placeHref, locale).then(
-            attach,
-            () => !cancelled && onFail(),
-          );
+          create(container, { lat, lng }, title, placeHref, locale, {
+            "NavigationControl.ZoomIn": t("zoomIn"),
+            "NavigationControl.ZoomOut": t("zoomOut"),
+            "CooperativeGesturesHandler.WindowsHelpText": t("ctrlScrollToZoom"),
+            "CooperativeGesturesHandler.MacHelpText": t("cmdScrollToZoom"),
+            "CooperativeGesturesHandler.MobileHelpText": t("twoFingersToMove"),
+          }).then(attach, () => !cancelled && onFail());
         },
         { rootMargin: "400px" },
       );
@@ -128,7 +131,7 @@ function OsmMap({
       observer?.disconnect();
       kept?.node.remove();
     };
-  }, [lat, lng, title, placeHref, locale, onFail]);
+  }, [lat, lng, title, placeHref, locale, onFail, t]);
 
   // Like the link on Google's own embed: reviews, directions and taxis are
   // a tap away, in the app on a phone.
@@ -159,6 +162,8 @@ function create(
   title: string,
   placeHref: string | null | undefined,
   locale: string,
+  // MapLibre's own interface text, in the page's language.
+  uiText: Record<string, string>,
 ) {
   creating ??= (async () => {
     const [{ default: maplibregl }, style] = await Promise.all([
@@ -179,9 +184,49 @@ function create(
       center: [point.lng, point.lat],
       zoom: 15,
       attributionControl: { compact: true },
-      // One finger scrolls the page on phones; two move the map.
+      locale: uiText,
+      // As on Google Maps: the wheel scrolls the page and Ctrl/⌘ + wheel
+      // zooms; on phones one finger scrolls the page and two move the map.
       cooperativeGestures: true,
+      // A flat map, north up, as on Google Maps: no rotating or tilting by
+      // Ctrl + drag, right-button drag, two fingers or the keyboard, and no
+      // Shift + drag box zoom.
+      dragRotate: false,
+      touchPitch: false,
+      pitchWithRotate: false,
+      maxPitch: 0,
+      boxZoom: false,
     });
+    map.touchZoomRotate.disableRotation();
+    map.keyboard.disableRotation();
+
+    // MapLibre keeps Ctrl + drag for rotating and won't pan with Ctrl held,
+    // so with rotation off that drag did nothing. Google Maps pans: hand
+    // MapLibre the same press without Ctrl (it checks keys only on press).
+    node.addEventListener(
+      "mousedown",
+      (event) => {
+        if (!event.isTrusted || !event.ctrlKey || event.button !== 0) return;
+        event.stopImmediatePropagation();
+        event.target?.dispatchEvent(
+          new MouseEvent("mousedown", {
+            bubbles: true,
+            cancelable: true,
+            view: window,
+            clientX: event.clientX,
+            clientY: event.clientY,
+            screenX: event.screenX,
+            screenY: event.screenY,
+            button: event.button,
+            buttons: event.buttons,
+            shiftKey: event.shiftKey,
+            altKey: event.altKey,
+            metaKey: event.metaKey,
+          }),
+        );
+      },
+      { capture: true },
+    );
     map.addControl(
       new maplibregl.NavigationControl({ showCompass: false }),
       "top-right",
