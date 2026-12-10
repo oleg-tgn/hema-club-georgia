@@ -28,14 +28,14 @@ export const PIN_SVG = `
     </g>
   </g>
   <!-- the mask, a little smaller than the swords' crossing so they show -->
-  <g transform="translate(16 16.5) scale(0.8) translate(-16 -16.5)">
+  <g transform="translate(16 16.5) scale(0.9) translate(-16 -16.5)">
     <g fill="#efebe2" stroke="#5a4520" stroke-width="1.1" stroke-linejoin="round">
       <path d="M11.2 19.5 Q16 25.1 20.8 19.5 L19.9 22.7 Q16 26.1 12.1 22.7Z"/>
       <path d="${FACE}"/>
     </g>
-    <g clip-path="url(#club-pin-face)" stroke="#5a4520" stroke-width="0.5">
-      <path d="M12.4 6 V23 M14.2 6 V23 M16 6 V23 M17.8 6 V23 M19.6 6 V23"/>
-      <path d="M10 9.3 H22 M10 11.1 H22 M10 12.9 H22 M10 14.7 H22 M10 16.5 H22 M10 18.3 H22 M10 20.1 H22"/>
+    <g clip-path="url(#club-pin-face)" stroke="#5a4520" stroke-width="0.4">
+      <path d="M10.4 6 V23 M11.8 6 V23 M13.2 6 V23 M14.6 6 V23 M16.0 6 V23 M17.4 6 V23 M18.8 6 V23 M20.2 6 V23 M21.6 6 V23"/>
+      <path d="M10 8.1 H22 M10 9.5 H22 M10 10.9 H22 M10 12.3 H22 M10 13.7 H22 M10 15.1 H22 M10 16.5 H22 M10 17.9 H22 M10 19.3 H22 M10 20.7 H22 M10 22.1 H22"/>
     </g>
   </g>
 </svg>`;
