@@ -6,6 +6,7 @@ import { getPayload } from "payload";
 import type { Locale } from "@/i18n/routing";
 import WelcomeVideo from "@/components/sections/WelcomeVideo";
 import Schedule from "@/components/sections/Schedule";
+import ClubMap from "@/components/sections/ClubMap";
 import Heading from "@/components/ui/Heading";
 import SchoolJsonLd from "@/components/seo/SchoolJsonLd";
 import { pageMetadata, SITE_NAME } from "@/lib/seo";
@@ -84,7 +85,10 @@ async function WelcomeSection({ locale }: { locale: Locale }) {
 // Text keeps to the column; the map takes the whole width, like the video.
 async function JoinSection({ locale }: { locale: Locale }) {
   const payload = await getPayload({ config });
-  const join = await payload.findGlobal({ slug: "join", locale });
+  const [join, contacts] = await Promise.all([
+    payload.findGlobal({ slug: "join", locale }),
+    payload.findGlobal({ slug: "contacts", locale }),
+  ]);
 
   return (
     <section
@@ -100,13 +104,11 @@ async function JoinSection({ locale }: { locale: Locale }) {
         )}
       </div>
       <div className="relative aspect-3/2 overflow-hidden rounded-2xl">
-        <iframe
+        <ClubMap
+          embedSrc={mapEmbedSrc(join.googleMapEmbed, locale)}
           title={join.title}
-          src={mapEmbedSrc(join.googleMapEmbed, locale)}
-          loading="lazy"
-          referrerPolicy="strict-origin-when-cross-origin"
-          allowFullScreen
-          className="block h-full w-full border-0 mix-blend-multiply contrast-90 grayscale sepia-[.1]"
+          placeHref={contacts.googleMapLink}
+          locale={locale}
         />
       </div>
     </section>
