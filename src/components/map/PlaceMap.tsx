@@ -11,8 +11,9 @@ import type {
 } from "maplibre-gl";
 import { useTranslations } from "next-intl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import "./ClubMap.css";
-import { PIN_SIZE, PIN_SVG } from "./club-map-pin";
+import "./PlaceMap.css";
+// Built into /_next/static under a hashed name, so cached for good.
+import pinSvg from "./pin.svg";
 
 // Made once per visit and kept here when the home page unmounts, so coming
 // back puts the same map back without loading or drawing it again.
@@ -26,25 +27,27 @@ let kept: {
 let creating: Promise<void> | null = null;
 
 /**
- * The club on an OpenStreetMap map (MapLibre + OpenFreeMap tiles). Made only
- * when it nears the screen. The marker opens the place on Google Maps, for
- * reviews, directions and taxis. If the map can't load, Google's free embed
- * iframe stands in.
+ * A place on an OpenStreetMap map (MapLibre + OpenFreeMap tiles), marked
+ * with the club's pin. Made only when it nears the screen. The marker opens
+ * the place on Google Maps, for reviews, directions and taxis. If the map
+ * can't load, Google's free embed iframe stands in.
  */
-export default function ClubMap({
+export default function PlaceMap({
+  position,
   embedSrc,
   title,
   placeHref,
   locale,
 }: {
-  // Google's "Embed a map" src: where the point comes from, and the fallback.
+  // Where the pin's centre stands.
+  position: { lat: number; lng: number };
+  // Google's "Embed a map" src: the fallback if the map can't load.
   embedSrc: string;
   title: string;
   // Opened from the marker: the place on Google Maps.
   placeHref?: string | null;
   locale: string;
 }) {
-  const position = CLUB_POSITION;
   const [failed, setFailed] = useState(false);
   const onFail = useCallback(() => setFailed(true), []);
 
@@ -139,29 +142,47 @@ function OsmMap({
     }
 
     let observer: IntersectionObserver | undefined;
+    let idle: number | undefined;
+    const onLoad = () => {
+      idle = requestIdle(start);
+    };
+    let started = false;
+    function start() {
+      if (started) return;
+      started = true;
+      observer?.disconnect();
+      window.removeEventListener("load", onLoad);
+      if (idle !== undefined) cancelIdle(idle);
+      create(container!, { lat, lng }, title, placeHref, locale, {
+        "NavigationControl.ZoomIn": t("zoomIn"),
+        "NavigationControl.ZoomOut": t("zoomOut"),
+        "CooperativeGesturesHandler.WindowsHelpText": t("ctrlScrollToZoom"),
+        "CooperativeGesturesHandler.MacHelpText": t("cmdScrollToZoom"),
+        "CooperativeGesturesHandler.MobileHelpText": t("twoFingersToMove"),
+      }).then(attach, () => !cancelled && onFail());
+    }
     if (kept) {
       attach();
     } else {
+      // Made once the page has loaded and the browser is free, so it is
+      // drawn before a quick scroll reaches it; or earlier, if the reader
+      // gets near it first.
       observer = new IntersectionObserver(
         (entries) => {
-          if (!entries.some((entry) => entry.isIntersecting)) return;
-          observer?.disconnect();
-          create(container, { lat, lng }, title, placeHref, locale, {
-            "NavigationControl.ZoomIn": t("zoomIn"),
-            "NavigationControl.ZoomOut": t("zoomOut"),
-            "CooperativeGesturesHandler.WindowsHelpText": t("ctrlScrollToZoom"),
-            "CooperativeGesturesHandler.MacHelpText": t("cmdScrollToZoom"),
-            "CooperativeGesturesHandler.MobileHelpText": t("twoFingersToMove"),
-          }).then(attach, () => !cancelled && onFail());
+          if (entries.some((entry) => entry.isIntersecting)) start();
         },
         { rootMargin: "400px" },
       );
       observer.observe(container);
+      if (document.readyState === "complete") onLoad();
+      else window.addEventListener("load", onLoad);
     }
 
     return () => {
       cancelled = true;
       observer?.disconnect();
+      window.removeEventListener("load", onLoad);
+      if (idle !== undefined) cancelIdle(idle);
       kept?.node.remove();
     };
   }, [lat, lng, title, placeHref, locale, onFail, t]);
@@ -173,7 +194,9 @@ function OsmMap({
       <div
         ref={ref}
         aria-label={title}
-        className={`club-map h-full w-full ${ready ? "" : "invisible"}`}
+        // Until the map is drawn, its box shows the map's own ground
+        // (map-style.json's background), so it doesn't flash in.
+        className={`place-map h-full w-full bg-[#e9e3d4] ${ready ? "" : "[&>*]:invisible"}`}
       />
       {slots && (
         <>
@@ -203,6 +226,18 @@ function OsmMap({
       )}
     </>
   );
+}
+
+// Safari has no requestIdleCallback.
+function requestIdle(callback: () => void) {
+  return typeof requestIdleCallback === "function"
+    ? requestIdleCallback(callback, { timeout: 3000 })
+    : window.setTimeout(callback, 1000);
+}
+
+function cancelIdle(id: number) {
+  if (typeof cancelIdleCallback === "function") cancelIdleCallback(id);
+  else window.clearTimeout(id);
 }
 
 function create(
@@ -282,9 +317,12 @@ function create(
     );
 
     // The club's own mark, its centre on the place.
-    const pin = document.createElement("div");
-    pin.innerHTML = PIN_SVG;
-    pin.style.width = pin.style.height = `${PIN_SIZE}px`;
+    const pin = document.createElement("img");
+    pin.src = pinSvg.src;
+    pin.width = pinSvg.width;
+    pin.height = pinSvg.height;
+    pin.alt = "";
+    pin.draggable = false;
     pin.title = title;
     const marker = new maplibregl.Marker({ element: pin, anchor: "center" })
       .setLngLat([point.lng, point.lat])
@@ -352,9 +390,3 @@ function labelName(layerId: string, locale: string): ExpressionSpecification {
     ["get", "name"],
   ];
 }
-
-// The club's building. The embed link's centre was some metres off, out in
-// the road, so the pin's point is set here. Google puts the entrance at
-// 41.710552, 44.804000; OpenStreetMap draws the building a few metres
-// further east, so the point is nudged east (~8 m) to sit on it.
-const CLUB_POSITION = { lat: 41.710552, lng: 44.8041 };
