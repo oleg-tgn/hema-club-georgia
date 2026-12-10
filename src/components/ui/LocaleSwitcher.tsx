@@ -33,7 +33,7 @@ export function LocaleRow({ onSelect }: { onSelect?: () => void }) {
             hrefLang={loc}
             aria-current={isActive ? "true" : undefined}
             onClick={onSelect}
-            className={`nav-caps rounded-sm border px-3 py-1.5 ${
+            className={`locale-item rounded-sm border px-3 py-1.5 ${
               isActive
                 ? "border-night/15 text-black"
                 : "border-transparent text-black/60 hover:text-black"
@@ -56,7 +56,7 @@ export default function LocaleSwitcher() {
   return (
     <Menu.Root>
       <Menu.Trigger
-        className="nav-caps flex items-center gap-0.5 text-black/60 outline-none hover:text-black"
+        className="locale-item flex items-center gap-0.5 text-black/60 outline-none hover:text-black"
         aria-label={t("changeLanguage")}
       >
         {labels[locale]}
@@ -72,7 +72,7 @@ export default function LocaleSwitcher() {
                 onClick={() =>
                   router.replace(pathname, { locale: loc, scroll: false })
                 }
-                className={`nav-caps cursor-pointer px-3 py-2 transition-colors outline-none ${
+                className={`locale-item cursor-pointer px-3 py-2 transition-colors outline-none ${
                   loc === locale
                     ? "bg-night/10 hover:bg-night/10 text-black"
                     : "hover:bg-night/5 text-black/60 hover:text-black"

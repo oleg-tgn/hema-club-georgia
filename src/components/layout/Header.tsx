@@ -81,7 +81,7 @@ function Nav({
             href={href}
             section={section}
             isHome={isHome}
-            className={`group text-ui not-[:lang(ka)]:nav-caps relative w-full text-center leading-6 font-normal whitespace-nowrap text-black/60 hover:text-black xl:w-auto ${
+            className={`group menu-item relative w-full text-center leading-6 whitespace-nowrap text-black/60 hover:text-black xl:w-auto ${
               isActive ? "text-night" : ""
             } ${stackedOnly ? "lg:hidden" : ""}`}
           >
