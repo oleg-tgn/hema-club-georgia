@@ -295,6 +295,24 @@ nav a[data-section="join"] > span {
 }
 
 /*
+ * English: a Fraktur initial (UnifrakturCook), as in the German fencing books
+ * of the 16th century. The H has a tail below its body, so it is set like an
+ * ornamental initial: the whole letter, tail included, fits the three lines,
+ * from the capitals of line 1 to the baseline of line 3. Always a float:
+ * Chrome's initial-letter blows this font up several times over. The font is
+ * loaded on the home page only (--font-cook, page.tsx).
+ */
+:lang(en) .drop-cap > p:first-child::first-letter {
+  float: left;
+  margin: 0.58rem 0.4rem 0 0;
+  font-family: var(--font-cook), var(--font-serif);
+  font-size: 4.2rem;
+  font-weight: 700;
+  line-height: 3.2rem;
+  initial-letter: normal;
+}
+
+/*
  * Running text from rich text fields (home sections, FAQ answers,
  * instructors, blog posts): one look everywhere. In the components layer, so a
  * utility class on the same element can still override it.

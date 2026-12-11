@@ -10,6 +10,15 @@ import PlaceMap from "@/components/map/PlaceMap";
 import Heading from "@/components/ui/Heading";
 import SchoolJsonLd from "@/components/seo/SchoolJsonLd";
 import { pageMetadata, SITE_NAME } from "@/lib/seo";
+import { UnifrakturCook } from "next/font/google";
+
+// The English drop cap's face (see .drop-cap in globals.css). Only on the
+// home page, so other pages don't load it.
+const cook = UnifrakturCook({
+  weight: "700",
+  subsets: ["latin"],
+  variable: "--font-cook",
+});
 
 export async function generateMetadata({
   params,
@@ -75,7 +84,7 @@ async function WelcomeSection({ locale }: { locale: Locale }) {
   return (
     <section
       id="welcome"
-      className="max-w-column order-3 mx-auto mt-6 w-full sm:mt-8 lg:order-0 lg:mt-0"
+      className={`max-w-column order-3 mx-auto mt-6 w-full sm:mt-8 lg:order-0 lg:mt-0 ${locale === "en" ? cook.variable : ""}`}
     >
       <RichText data={welcome.description} className="rich-text drop-cap" />
     </section>
