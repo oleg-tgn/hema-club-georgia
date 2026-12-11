@@ -15,7 +15,7 @@ const noSubscribe = () => () => {};
 const getSlot = () => document.getElementById(HEADER_SLOT_ID);
 const getNoSlot = () => null;
 
-// Post contents below xl: the button is portalled into the header, but the
+// Post contents below lg: the button is portalled into the header, but the
 // panel renders inside the post, so its links can read the sections'
 // timelines (timeline-scope is set in Post.tsx).
 export default function PostContentsMenu({

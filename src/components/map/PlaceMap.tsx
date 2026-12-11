@@ -2,7 +2,7 @@
 
 import { InfoIcon, MinusIcon, PlusIcon } from "@phosphor-icons/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { createPortal, preconnect } from "react-dom";
 import type {
   ExpressionSpecification,
   Marker,
@@ -14,6 +14,18 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import "./PlaceMap.css";
 // Built into /_next/static under a hashed name, so cached for good.
 import pinSvg from "./pin.svg";
+// The map as drawn, shown until the live one is: screenshots of this map in
+// its largest box, 576 × 384, at double density. Taken again by hand after
+// the map's look or the club's place changes.
+import snapshotEn from "./snapshots/en.webp";
+import snapshotKa from "./snapshots/ka.webp";
+import snapshotRu from "./snapshots/ru.webp";
+
+const snapshots: Record<string, { src: string }> = {
+  en: snapshotEn,
+  ka: snapshotKa,
+  ru: snapshotRu,
+};
 
 // Made once per visit and kept here when the home page unmounts, so coming
 // back puts the same map back without loading or drawing it again.
@@ -28,9 +40,9 @@ let creating: Promise<void> | null = null;
 
 /**
  * A place on an OpenStreetMap map (MapLibre + OpenFreeMap tiles), marked
- * with the club's pin. Made only when it nears the screen. The marker opens
- * the place on Google Maps, for reviews, directions and taxis. If the map
- * can't load, Google's free embed iframe stands in.
+ * with the club's pin. The marker opens the place on Google Maps, for
+ * reviews, directions and taxis. If the map can't load, Google's free embed
+ * iframe stands in.
  */
 export default function PlaceMap({
   position,
@@ -48,6 +60,8 @@ export default function PlaceMap({
   placeHref?: string | null;
   locale: string;
 }) {
+  // Opened while the page's HTML is still read, so the tiles come sooner.
+  preconnect("https://tiles.openfreemap.org", { crossOrigin: "anonymous" });
   const [failed, setFailed] = useState(false);
   const onFail = useCallback(() => setFailed(true), []);
 
@@ -141,48 +155,21 @@ function OsmMap({
       );
     }
 
-    let observer: IntersectionObserver | undefined;
-    let idle: number | undefined;
-    const onLoad = () => {
-      idle = requestIdle(start);
-    };
-    let started = false;
-    function start() {
-      if (started) return;
-      started = true;
-      observer?.disconnect();
-      window.removeEventListener("load", onLoad);
-      if (idle !== undefined) cancelIdle(idle);
-      create(container!, { lat, lng }, title, placeHref, locale, {
+    // Made as soon as the page is up, not when scrolled to: on big screens
+    // the map is in sight from the start, and the sooner it is drawn the
+    // less the empty box shows.
+    if (kept) attach();
+    else
+      create(container, { lat, lng }, title, placeHref, locale, {
         "NavigationControl.ZoomIn": t("zoomIn"),
         "NavigationControl.ZoomOut": t("zoomOut"),
         "CooperativeGesturesHandler.WindowsHelpText": t("ctrlScrollToZoom"),
         "CooperativeGesturesHandler.MacHelpText": t("cmdScrollToZoom"),
         "CooperativeGesturesHandler.MobileHelpText": t("twoFingersToMove"),
       }).then(attach, () => !cancelled && onFail());
-    }
-    if (kept) {
-      attach();
-    } else {
-      // Made once the page has loaded and the browser is free, so it is
-      // drawn before a quick scroll reaches it; or earlier, if the reader
-      // gets near it first.
-      observer = new IntersectionObserver(
-        (entries) => {
-          if (entries.some((entry) => entry.isIntersecting)) start();
-        },
-        { rootMargin: "400px" },
-      );
-      observer.observe(container);
-      if (document.readyState === "complete") onLoad();
-      else window.addEventListener("load", onLoad);
-    }
 
     return () => {
       cancelled = true;
-      observer?.disconnect();
-      window.removeEventListener("load", onLoad);
-      if (idle !== undefined) cancelIdle(idle);
       kept?.node.remove();
     };
   }, [lat, lng, title, placeHref, locale, onFail, t]);
@@ -194,10 +181,27 @@ function OsmMap({
       <div
         ref={ref}
         aria-label={title}
-        // Until the map is drawn, its box shows the map's own ground
-        // (map-style.json's background), so it doesn't flash in.
-        className={`place-map h-full w-full bg-[#e9e3d4] ${ready ? "" : "[&>*]:invisible"}`}
+        // Until the map is drawn, it is hidden (see PlaceMap.css) and its
+        // box shows the map's own ground (map-style.json's background) under
+        // the picture below, so it doesn't flash in.
+        data-loading={ready ? undefined : ""}
+        className="place-map h-full w-full bg-[#e9e3d4]"
       />
+      {!ready && snapshots[locale] && (
+        // A picture of the map, taken in its largest box (576 × 384) at
+        // double density and kept to that size: a smaller box shows it cut
+        // down around the centre, as the live map would be, so the swap
+        // doesn't show. Placed without a transform, so the browser puts it
+        // on whole pixels as it does the map.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={snapshots[locale].src}
+          alt=""
+          width={576}
+          height={384}
+          className="pointer-events-none absolute top-[calc(50%-192px)] left-[calc(50%-288px)] h-96 w-144 max-w-none"
+        />
+      )}
       {slots && (
         <>
           {createPortal(
@@ -219,25 +223,13 @@ function OsmMap({
           href={placeHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-paper-100 border-night/15 text-night absolute top-2.5 left-2.5 z-10 rounded-md border px-2.5 py-1 font-sans text-sm hover:bg-[color-mix(in_oklab,var(--color-paper-100),var(--color-night)_5%)] focus-visible:bg-[color-mix(in_oklab,var(--color-paper-100),var(--color-night)_5%)]"
+          className="bg-paper-100 border-night/15 text-night absolute top-2.5 left-2.5 z-10 rounded-md border px-2.5 py-1.5 font-sans text-sm hover:bg-[color-mix(in_oklab,var(--color-paper-100),var(--color-night)_5%)] focus-visible:bg-[color-mix(in_oklab,var(--color-paper-100),var(--color-night)_5%)]"
         >
           {t("openInGoogleMaps")}
         </a>
       )}
     </>
   );
-}
-
-// Safari has no requestIdleCallback.
-function requestIdle(callback: () => void) {
-  return typeof requestIdleCallback === "function"
-    ? requestIdleCallback(callback, { timeout: 3000 })
-    : window.setTimeout(callback, 1000);
-}
-
-function cancelIdle(id: number) {
-  if (typeof cancelIdleCallback === "function") cancelIdleCallback(id);
-  else window.clearTimeout(id);
 }
 
 function create(
@@ -267,6 +259,10 @@ function create(
       style,
       center: [point.lng, point.lat],
       zoom: 13,
+      // Drawn at least at double density, then scaled down on plain
+      // screens, like the picture shown until it is ready: the two match,
+      // and lines and labels come out as smooth as on a sharp screen.
+      pixelRatio: Math.max(devicePixelRatio, 2),
       attributionControl: { compact: true },
       locale: uiText,
       // As on Google Maps: the wheel scrolls the page and Ctrl/⌘ + wheel
@@ -283,6 +279,24 @@ function create(
     });
     map.touchZoomRotate.disableRotation();
     map.keyboard.disableRotation();
+
+    // A set density stays as it was when the map was made, so it is set
+    // again when the screen's changes: on browser zoom, or when the window
+    // moves to a sharper screen.
+    let density: MediaQueryList | undefined;
+    const followDensity = () => {
+      map.setPixelRatio(Math.max(devicePixelRatio, 2));
+      watchDensity();
+    };
+    const watchDensity = () => {
+      density?.removeEventListener("change", followDensity);
+      density = matchMedia(`(resolution: ${devicePixelRatio}dppx)`);
+      density.addEventListener("change", followDensity);
+    };
+    watchDensity();
+    map.once("remove", () =>
+      density?.removeEventListener("change", followDensity),
+    );
 
     // MapLibre keeps Ctrl + drag for rotating and won't pan with Ctrl held,
     // so with rotation off that drag did nothing. Google Maps pans: hand

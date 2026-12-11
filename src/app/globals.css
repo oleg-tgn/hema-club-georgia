@@ -306,7 +306,11 @@ nav a[data-section="join"] > span {
   color: var(--color-gold-100);
 }
 
-/* FAQ separator: a pseudo-element, since <dl> allows only <dt>/<dd> groups. */
+/*
+ * FAQ separator: a pseudo-element, since <dl> allows only <dt>/<dd> groups.
+ * Hairlines are borders, not 1px-tall backgrounds: at 125%/150% scaling a
+ * border stays one device pixel, a background box comes out 1 or 2.
+ */
 .faq-list > div + div {
   padding-top: 1.5rem;
 }
@@ -314,9 +318,9 @@ nav a[data-section="join"] > span {
   content: "";
   display: block;
   width: 4rem;
-  height: 1px;
   margin: 0 auto 1.5rem;
-  background-color: color-mix(in oklab, var(--color-gold-200) 60%, transparent);
+  border-top: 1px solid
+    color-mix(in oklab, var(--color-gold-200) 60%, transparent);
 }
 
 /*
@@ -502,7 +506,7 @@ nav a[data-section="join"] > span {
 
 /*
  * Menu items in spaced capitals, like a running head in a book: 13 px caps
- * are about as tall as 16 px Literata lowercase. Larger below xl, where the
+ * are about as tall as 16 px Literata lowercase. Larger below lg, where the
  * only menu is the burger menu. Georgian is not set in caps: uppercase would
  * turn it into Mtavruli, which is not used for ordinary words.
  */
@@ -512,7 +516,7 @@ nav a[data-section="join"] > span {
   letter-spacing: 0.06em;
   text-transform: uppercase;
 
-  @media (width >= 80rem) {
+  @media (width >= 64rem) {
     font-size: 0.8125rem;
   }
 
@@ -522,7 +526,7 @@ nav a[data-section="join"] > span {
     letter-spacing: normal;
     text-transform: none;
 
-    @media (width >= 80rem) {
+    @media (width >= 64rem) {
       font-size: 0.9375rem;
     }
   }
@@ -538,7 +542,7 @@ nav a[data-section="join"] > span {
   letter-spacing: 0.06em;
   text-transform: uppercase;
 
-  @media (width >= 80rem) {
+  @media (width >= 64rem) {
     font-size: 0.8125rem;
   }
 }

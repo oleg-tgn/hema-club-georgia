@@ -28,14 +28,14 @@ export default function Tailpiece() {
       aria-hidden
       className="text-gold-200 flex items-center justify-center gap-3 md:gap-4"
     >
-      <span className="bg-gold-200/60 h-px w-10 md:w-16" />
+      <span className="border-gold-200/60 w-10 border-t md:w-16" />
       <svg viewBox="0 0 32 32" className="h-6 w-auto md:h-8">
         <Sword />
         <g transform="matrix(-1 0 0 1 32 0)">
           <Sword front />
         </g>
       </svg>
-      <span className="bg-gold-200/60 h-px w-10 md:w-16" />
+      <span className="border-gold-200/60 w-10 border-t md:w-16" />
     </div>
   );
 }

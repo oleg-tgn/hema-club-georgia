@@ -76,7 +76,7 @@ export default async function Post({ post }: { post: PostDoc }) {
     : [];
 
   const article = (
-    <article className="max-w-column mx-auto flex w-full flex-col gap-8 xl:col-start-2 xl:row-start-1">
+    <article className="max-w-column mx-auto flex w-full flex-col gap-8 lg:col-start-2 lg:row-start-1">
       {showContents ? (
         <div>
           <div
@@ -137,11 +137,9 @@ export default async function Post({ post }: { post: PostDoc }) {
     ...outline.items,
   ];
 
-  // The middle column keeps the text centred as without contents;
-  // timeline-scope lets the contents links see the parts' timelines.
   return (
     <div
-      className="xl:grid xl:grid-cols-[1fr_minmax(0,var(--container-column))_1fr] xl:gap-x-16"
+      className="lg:grid lg:grid-cols-[minmax(14rem,1fr)_minmax(0,var(--container-column))_minmax(0,1fr)] lg:gap-x-12"
       style={{
         timelineScope: contents.map((_, i) => sectionTimeline(i)).join(),
       }}
@@ -149,7 +147,7 @@ export default async function Post({ post }: { post: PostDoc }) {
       <PostContents
         items={contents}
         label={t("contents")}
-        className="sticky top-[calc(var(--header-height)+0.75rem)] hidden max-h-[calc(100vh-var(--header-height)-1.5rem)] max-w-64 self-start justify-self-end overflow-y-auto xl:col-start-1 xl:row-start-1 xl:block"
+        className="sticky top-[calc(var(--header-height)+0.75rem)] hidden max-h-[calc(100vh-var(--header-height)-1.5rem)] max-w-64 self-start overflow-y-auto lg:col-start-1 lg:row-start-1 lg:block"
       />
       {article}
       <PostContentsMenu items={contents} label={t("contents")} />

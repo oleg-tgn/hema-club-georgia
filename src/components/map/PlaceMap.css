@@ -1,4 +1,14 @@
 /*
+ * Hidden until drawn. MapLibre's controls set `visibility: visible` on
+ * themselves, so they are hidden by name too; and here, unlayered like
+ * maplibre-gl.css, or its rule would win.
+ */
+.place-map[data-loading] > *,
+.place-map[data-loading] .maplibregl-ctrl {
+  visibility: hidden;
+}
+
+/*
  * MapLibre's controls in the site's look, like the language menu: paper,
  * a night/15 hairline, a night/5 shade on hover. Loaded after
  * maplibre-gl.css, which is unlayered, so these must be unlayered too.
@@ -66,7 +76,10 @@
   height: 32px;
 }
 
-.place-map .maplibregl-ctrl button.maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon,
+.place-map
+  .maplibregl-ctrl
+  button.maplibregl-ctrl-zoom-in
+  .maplibregl-ctrl-icon,
 .place-map
   .maplibregl-ctrl
   button.maplibregl-ctrl-zoom-out
