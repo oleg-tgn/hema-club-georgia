@@ -121,7 +121,7 @@ export default async function Post({ post }: { post: PostDoc }) {
       <Tailpiece />
       <Link
         href="/blog"
-        className="text-night hover:text-gold-200 self-center text-sm font-medium transition-colors"
+        className="standalone-link self-center text-sm font-medium"
       >
         {t("allPosts")}
       </Link>

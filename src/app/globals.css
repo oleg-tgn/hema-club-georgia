@@ -297,12 +297,20 @@ nav a[data-section="join"] > span {
 
 /* Text links: underlined on hover and focus, a cue beyond color. */
 @utility hover-underline {
+  text-decoration-color: var(--color-gold-200);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
   &:hover,
   &:focus-visible {
     text-decoration-line: underline;
   }
+}
+
+/* Links standing apart from running text: black, a solid gold underline. */
+@utility standalone-link {
+  @apply hover-underline;
+  color: var(--color-night);
+  text-decoration-skip-ink: none;
 }
 
 .rich-text a {
