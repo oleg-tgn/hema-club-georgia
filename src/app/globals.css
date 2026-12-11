@@ -272,13 +272,14 @@ nav a[data-section="join"] > span {
 
 /*
  * Drop cap: the first letter of the first paragraph sinks into the first two
- * lines, like the opening of a newspaper's lead article. Night, not gold: gold
- * is for small accents only.
+ * lines, like the opening of a newspaper's lead article. Gold, like the
+ * logo's cross: a single letter is the kind of small accent gold is for, and
+ * old books set their initials in colour too (red rubrics).
  */
 .drop-cap > p:first-child::first-letter {
   float: left;
   margin: 0.3rem 0.5rem 0 0;
-  color: var(--color-night);
+  color: var(--color-gold-200);
   font-size: 4.1rem;
   font-weight: 350;
   line-height: 3.3rem;
