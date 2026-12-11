@@ -1,11 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  /* Noto covers Georgian, which Manrope/Literata lack; it loads only when
-     Georgian text is present. No generic family before Noto, or a system
-     font would take the Georgian glyphs. */
+  /* No generic family before Noto, or a system font takes the Georgian glyphs. */
   --font-sans: var(--font-manrope), var(--font-noto-sans-georgian), sans-serif;
-  /* --font-text is an alias of --font-serif for running text. */
   --font-serif: var(--font-literata), var(--font-noto-serif-georgian), serif;
   --font-text: var(--font-serif);
 
@@ -27,17 +24,14 @@
   --text-h3: 1.25rem;
   --text-h3-sm: 1.375rem;
   --text-h3-xl: 1.375rem;
-  /* Text column: running text, FAQ, blog (max-w-column). */
-  /* Equal to tailwind max-w-xl */
+  /* Text column (max-w-column), = max-w-xl. */
   --container-column: 36rem;
 
-  /* Body and lead are the same at every width. */
   --text-body: 1rem;
   --text-body--line-height: 1.625rem;
   --text-lead: 1.25rem;
   --text-lead--line-height: 1.875rem;
 
-  /* Between paragraphs of running text. */
   --spacing-paragraph: 0.75rem;
 }
 
@@ -49,8 +43,7 @@ html {
   --page-gap: 1rem;
   scroll-padding-top: calc(var(--header-height) + var(--page-gap));
 }
-/* Set at the first press (SmoothScroll.tsx), so the browser's scroll restore on
-   reload isn't animated. */
+/* Set at the first press (SmoothScroll.tsx), so scroll restore isn't animated. */
 html[data-scroll-behavior="smooth"] {
   scroll-behavior: smooth;
 }
@@ -67,24 +60,11 @@ body {
 }
 
 /*
- * Scroll-driven nav highlighting: each section gets a named view-timeline
- * (scoped to `body` so the nav can read it), and the matching nav link
- * animates off it instead of a JS IntersectionObserver.
- *
- * `view-timeline-inset` puts a line `--nav-active-offset` below the
- * header. A section's link is active while either:
- *   - `exit-crossing`: the section's box spans that line, or
- *   - `contain`: the section fits whole between the line and the bottom
- *     of the screen - so a short last section (Join) still lights up on a
- *     tall screen, where the page ends before its top reaches the line.
- * Sections are back-to-back, so crossings never overlap; when a later
- * section is wholly visible it wins, and switches the earlier links off
- * (an extra `nav-*-off` animation on its timeline). Animations later in
- * the list win, and the `contain` ones use fill-mode `none`, so they only
- * apply inside their own range.
- *
- * Unsupported browsers (e.g. Firefox) just stay at the 0%/100% keyframe —
- * asphalt text, transparent dot, hover still works.
+ * Nav highlighting on scroll-driven animations (no JS). A link is active
+ * while its section spans a line --nav-active-offset below the header
+ * (exit-crossing) or fits whole on screen (contain), so a short last section
+ * still lights up. A wholly visible later section switches earlier links off
+ * (nav-*-off). Without support (Firefox) links stay in the 0%/100% state.
  */
 #schedule,
 #join {
@@ -96,10 +76,8 @@ body {
 #join {
   view-timeline-name: --join-visible;
 }
-/* From lg the home page is a front page: join stands beside the schedule,
-   and the menu has no join link (Header.tsx, `stackedOnly`). Join drops its
-   timeline, so it no longer switches the schedule link off; the schedule
-   link lights up on its own crossing or whole-visible range alone. */
+/* From lg join stands beside the schedule and has no menu link (Header.tsx),
+   so it must not switch the schedule link off. */
 @media (min-width: 64rem) {
   #join {
     view-timeline-name: none;
@@ -126,7 +104,7 @@ body {
     background-color: var(--color-gold-100);
   }
 }
-/* constant on/off states for the `contain` ranges (no 0%/100% blink) */
+/* Constant states for the contain ranges (no 0%/100% blink). */
 @keyframes nav-link-on {
   from,
   to {
@@ -152,8 +130,7 @@ body {
   }
 }
 
-/* list order: own crossing, own whole-visible, later sections' whole-visible
-   (shorter name lists just drop the trailing range/fill entries) */
+/* Order: own crossing, own whole-visible, later sections' whole-visible. */
 nav a[data-section],
 nav a[data-section] > span {
   animation-timing-function: linear;
@@ -162,7 +139,7 @@ nav a[data-section] > span {
   animation-range: exit-crossing, contain, contain;
 }
 
-/* animation always wins over :hover, so hover needs !important here */
+/* Animations outrank :hover, hence !important. */
 nav a[data-section]:hover {
   color: #000 !important;
 }
@@ -191,10 +168,7 @@ nav a[data-section="join"] > span {
   animation-timeline: --join-visible, --join-visible;
 }
 
-/*
- * Post contents: same highlighting as the nav, without the dot. Timeline
- * names are set inline (Post.tsx / PostContents.tsx).
- */
+/* Post contents: nav highlighting; timeline names inline (Post.tsx). */
 .post-part {
   view-timeline-inset: calc(var(--header-height) + var(--nav-active-offset)) 0;
 }
@@ -209,11 +183,7 @@ nav a[data-section="join"] > span {
   color: #000 !important;
 }
 
-/*
- * Bedia church frieze ornament. The 48x97 tile is drawn 87px tall (a whole
- * pixel, so every repeat lands the same way); its strokes are sized so the
- * visible lines come out exactly 1px at that scale.
- */
+/* Bedia frieze. 87px tall: whole pixels, and its strokes come out 1px. */
 @utility frieze {
   width: 43px;
   background-image: url("/images/ornaments/bedia-frieze.svg");
@@ -229,11 +199,7 @@ nav a[data-section="join"] > span {
   );
 }
 
-/*
- * Home page masthead title: larger than the h1 of other pages, like a
- * newspaper's name above its front page. The 25rem step is the largest size
- * at which the title still fits on one line on a typical phone.
- */
+/* Home masthead title. 25rem: the largest size that fits one line on a phone. */
 @utility home-title {
   font-family: var(--font-serif);
   font-size: 1.625rem;
@@ -252,7 +218,7 @@ nav a[data-section="join"] > span {
   }
 }
 
-/* Welcome video toning; the vignette is a separate layer over the video. */
+/* Welcome video toning; the vignette is a layer over the video. */
 @utility media-tone {
   filter: grayscale(0.7) sepia(0.5) saturate(1.3) contrast(1.1) brightness(0.75);
 }
@@ -271,10 +237,9 @@ nav a[data-section="join"] > span {
 }
 
 /*
- * Drop cap: the first letter of the first paragraph sinks into the first two
- * lines, like the opening of a newspaper's lead article. Gold, like the
- * logo's cross: a single letter is the kind of small accent gold is for, and
- * old books set their initials in colour too (red rubrics).
+ * Drop caps: three lines, from line 1's capitals to line 3's baseline. Each
+ * language's face is a float tuned by hand: initial-letter misplaces these
+ * fonts. Fonts are loaded in page.tsx.
  */
 .drop-cap > p:first-child::first-letter {
   float: left;
@@ -284,14 +249,8 @@ nav a[data-section="join"] > span {
   font-weight: 350;
   line-height: 3.3rem;
 }
-/*
- * Georgian has no capitals: the letter (Noto Serif Georgian) runs from the
- * ascender line of line 1 to the baseline of line 3, three lines like the
- * English and Russian initials. The font's metrics sink a big letter about
- * half a line, so the negative top margin lifts it; the bottom margin keeps
- * the box past line 3, so exactly three lines wrap. Weight 600, as dark as
- * the other two initials.
- */
+/* No capitals in Georgian: top at the ascender line. The font sinks a large
+   letter, hence the negative margin; the bottom one keeps three lines wrapped. */
 :lang(ka) .drop-cap > p:first-child::first-letter {
   float: left;
   margin: -0.8rem 0.32rem 0.6rem 0;
@@ -301,13 +260,7 @@ nav a[data-section="join"] > span {
   initial-letter: normal;
 }
 
-/*
- * Russian: Ponomar, a Church Slavonic face after the old Russian printed
- * books, a match for the German Fraktur fencing books. Its cap-height metric
- * is off, so initial-letter misplaces it: a float tuned by hand puts it from
- * the capitals of line 1 to the baseline of line 3. Its box (0.75rem + 4rem)
- * stays under four lines, so line 4 is not indented.
- */
+/* Church Slavonic face, after old Russian printed books. */
 :lang(ru) .drop-cap > p:first-child::first-letter {
   float: left;
   margin: 0.75rem 0.4rem 0 0;
@@ -318,14 +271,7 @@ nav a[data-section="join"] > span {
   initial-letter: normal;
 }
 
-/*
- * English: a Fraktur initial (UnifrakturCook), as in the German fencing books
- * of the 16th century. The H has a tail below its body, so it is set like an
- * ornamental initial: the whole letter, tail included, fits the three lines,
- * from the capitals of line 1 to the baseline of line 3. Always a float:
- * Chrome's initial-letter blows this font up several times over. The font is
- * loaded on the home page only (--font-cook, page.tsx).
- */
+/* Fraktur, as in German fencing books; the H's tail is kept within the lines. */
 :lang(en) .drop-cap > p:first-child::first-letter {
   float: left;
   margin: 0.58rem 0.51rem 0 0;
@@ -336,11 +282,7 @@ nav a[data-section="join"] > span {
   initial-letter: normal;
 }
 
-/*
- * Running text from rich text fields (home sections, FAQ answers,
- * instructors, blog posts): one look everywhere. In the components layer, so a
- * utility class on the same element can still override it.
- */
+/* Running text from rich text fields. A component, so utilities override it. */
 @layer components {
   .rich-text {
     color: color-mix(in oklab, var(--color-night) 85%, transparent);
@@ -353,7 +295,6 @@ nav a[data-section="join"] > span {
   }
 }
 
-/* Links in running text. */
 .rich-text a {
   color: var(--color-gold-200);
   transition: color 150ms;
@@ -362,11 +303,8 @@ nav a[data-section="join"] > span {
   color: var(--color-gold-100);
 }
 
-/*
- * FAQ separator: a pseudo-element, since <dl> allows only <dt>/<dd> groups.
- * Hairlines are borders, not 1px-tall backgrounds: at 125%/150% scaling a
- * border stays one device pixel, a background box comes out 1 or 2.
- */
+/* A pseudo-element: <dl> allows only <dt>/<dd> groups. A border, not a 1px
+   background, stays one device pixel at 125%/150% scaling. */
 .faq-list > div + div {
   padding-top: 1.5rem;
 }
@@ -379,11 +317,7 @@ nav a[data-section="join"] > span {
     color-mix(in oklab, var(--color-gold-200) 60%, transparent);
 }
 
-/*
- * Blog post: what a post adds on top of .rich-text (used together).
- * Block flow, not flex, so images can float; flow-root contains a
- * trailing float.
- */
+/* Blog post, on top of .rich-text. Block flow, so images can float. */
 .post-body {
   display: flow-root;
 }
@@ -394,8 +328,7 @@ nav a[data-section="join"] > span {
 .post-body p + p {
   margin-top: var(--spacing-paragraph);
 }
-/* Sections (Post.tsx) are back-to-back for the scroll timelines; flow-root
-   keeps the heading's top margin inside its section. */
+/* Sections are back-to-back for the scroll timelines (Post.tsx). */
 .post-body > section {
   display: flow-root;
   margin-top: 0;
@@ -403,10 +336,8 @@ nav a[data-section="join"] > span {
 .post-body h2,
 .post-body h3,
 .post-body h4 {
-  /* a new section starts below any image still floating beside the text */
   clear: both;
   margin-top: 2.5rem;
-  /* headings in full night, like everywhere; the text is night/85 */
   color: var(--color-night);
   font-family: var(--font-serif);
   font-weight: 350;
@@ -446,7 +377,7 @@ nav a[data-section="join"] > span {
 .post-body img {
   width: 100%;
   height: auto;
-  border-radius: 0.375rem; /* rounded-md, like other small images */
+  border-radius: 0.375rem;
 }
 .post-body .post-figure {
   margin-block: 2rem;
@@ -458,7 +389,7 @@ nav a[data-section="join"] > span {
   font-style: italic;
   text-align: center;
 }
-/* 60% / 40% of the column; keep in sync with PostImage.tsx. */
+/* Keep in sync with PostImage.tsx. */
 .post-body .post-figure-medium {
   max-width: calc(var(--container-column) * 0.6);
 }
@@ -474,7 +405,6 @@ nav a[data-section="join"] > span {
 @media (min-width: 40rem) {
   .post-body .post-figure-left,
   .post-body .post-figure-right {
-    /* top in line with the text that wraps around it */
     margin-top: 1.5rem;
     margin-bottom: 1rem;
   }
@@ -498,8 +428,7 @@ nav a[data-section="join"] > span {
   border-color: rgb(157 125 43 / 0.6);
 }
 
-/* Lightbox overrides, scoped under .gallery-lightbox to outrank the
-   library's single-class rules. */
+/* Scoped under .gallery-lightbox to outrank the library's rules. */
 .gallery-lightbox .yarl__navigation_prev,
 .gallery-lightbox .yarl__navigation_next {
   display: flex;
@@ -509,9 +438,7 @@ nav a[data-section="join"] > span {
   height: 3rem;
   padding: 0;
   margin-inline: 1.25rem;
-  /* the ring is the arrow's colour, a little see-through so it stays
-     quieter than the arrow; derived from it, so it dims with it when
-     disabled */
+  /* From currentColor, so it dims with the arrow when disabled. */
   border: 1px solid color-mix(in srgb, currentColor 60%, transparent);
   border-radius: 9999px;
   color: #fff;
@@ -522,14 +449,10 @@ nav a[data-section="join"] > span {
 .gallery-lightbox .yarl__navigation_next:hover:not(:disabled) {
   background-color: rgb(255 255 255 / 0.15);
 }
-/* first / last photo (the carousel is finite): same dim as the toolbar's
-   disabled buttons */
 .gallery-lightbox .yarl__navigation_prev:disabled,
 .gallery-lightbox .yarl__navigation_next:disabled {
   color: rgb(255 255 255 / 0.35);
 }
-/* close / zoom: same white and weight as the arrows, no outline at rest -
-   only the arrows' hover circle, so they read as one set */
 .gallery-lightbox .yarl__toolbar {
   gap: 0.25rem;
   padding: 0.75rem;
@@ -552,7 +475,7 @@ nav a[data-section="join"] > span {
 .gallery-lightbox .yarl__toolbar .yarl__button:disabled {
   color: rgb(255 255 255 / 0.35);
 }
-/* phones swipe instead */
+/* Phones swipe instead. */
 @media (width < 40rem) {
   .gallery-lightbox .yarl__navigation_prev,
   .gallery-lightbox .yarl__navigation_next {
@@ -560,12 +483,8 @@ nav a[data-section="join"] > span {
   }
 }
 
-/*
- * Menu items in spaced capitals, like a running head in a book: 13 px caps
- * are about as tall as 16 px Literata lowercase. Larger below lg, where the
- * only menu is the burger menu. Georgian is not set in caps: uppercase would
- * turn it into Mtavruli, which is not used for ordinary words.
- */
+/* Georgian is not uppercased: that would turn it into Mtavruli, which is not
+   used for ordinary words. */
 @utility menu-item {
   font-size: 0.9375rem;
   font-weight: 500;
@@ -588,10 +507,7 @@ nav a[data-section="join"] > span {
   }
 }
 
-/*
- * Language codes (RU, GE, EN): set like menu items, but always caps, since
- * they are Latin on every page, Georgian included.
- */
+/* Like menu-item, but always caps: the codes are Latin on every page. */
 @utility locale-item {
   font-size: 0.9375rem;
   font-weight: 500;
