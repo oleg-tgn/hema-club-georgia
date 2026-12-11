@@ -17,7 +17,7 @@ The design is light and simple, inspired by the early web and old newspapers.
 - **next-intl**: localization (en / ka / ru)
 - **Payload CMS**: admin panel and content management
 - **MongoDB**: database (via the Payload Mongoose adapter)
-- **Cloudflare R2**: media storage (S3-compatible, with direct uploads from the browser)
+- **Cloudflare R2**: media storage
 - **Tailwind CSS**: styling
 - **Base UI**: unstyled accessible UI components
 - **React Photo Album** and **Yet Another React Lightbox**: photo gallery
