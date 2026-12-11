@@ -2,7 +2,7 @@
 
 import { InfoIcon, MinusIcon, PlusIcon } from "@phosphor-icons/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { createPortal, preconnect } from "react-dom";
 import type {
   ExpressionSpecification,
   Marker,
@@ -28,9 +28,9 @@ let creating: Promise<void> | null = null;
 
 /**
  * A place on an OpenStreetMap map (MapLibre + OpenFreeMap tiles), marked
- * with the club's pin. Made only when it nears the screen. The marker opens
- * the place on Google Maps, for reviews, directions and taxis. If the map
- * can't load, Google's free embed iframe stands in.
+ * with the club's pin. The marker opens the place on Google Maps, for
+ * reviews, directions and taxis. If the map can't load, Google's free embed
+ * iframe stands in.
  */
 export default function PlaceMap({
   position,
@@ -48,6 +48,8 @@ export default function PlaceMap({
   placeHref?: string | null;
   locale: string;
 }) {
+  // Opened while the page's HTML is still read, so the tiles come sooner.
+  preconnect("https://tiles.openfreemap.org", { crossOrigin: "anonymous" });
   const [failed, setFailed] = useState(false);
   const onFail = useCallback(() => setFailed(true), []);
 
@@ -141,48 +143,21 @@ function OsmMap({
       );
     }
 
-    let observer: IntersectionObserver | undefined;
-    let idle: number | undefined;
-    const onLoad = () => {
-      idle = requestIdle(start);
-    };
-    let started = false;
-    function start() {
-      if (started) return;
-      started = true;
-      observer?.disconnect();
-      window.removeEventListener("load", onLoad);
-      if (idle !== undefined) cancelIdle(idle);
-      create(container!, { lat, lng }, title, placeHref, locale, {
+    // Made as soon as the page is up, not when scrolled to: on big screens
+    // the map is in sight from the start, and the sooner it is drawn the
+    // less the empty box shows.
+    if (kept) attach();
+    else
+      create(container, { lat, lng }, title, placeHref, locale, {
         "NavigationControl.ZoomIn": t("zoomIn"),
         "NavigationControl.ZoomOut": t("zoomOut"),
         "CooperativeGesturesHandler.WindowsHelpText": t("ctrlScrollToZoom"),
         "CooperativeGesturesHandler.MacHelpText": t("cmdScrollToZoom"),
         "CooperativeGesturesHandler.MobileHelpText": t("twoFingersToMove"),
       }).then(attach, () => !cancelled && onFail());
-    }
-    if (kept) {
-      attach();
-    } else {
-      // Made once the page has loaded and the browser is free, so it is
-      // drawn before a quick scroll reaches it; or earlier, if the reader
-      // gets near it first.
-      observer = new IntersectionObserver(
-        (entries) => {
-          if (entries.some((entry) => entry.isIntersecting)) start();
-        },
-        { rootMargin: "400px" },
-      );
-      observer.observe(container);
-      if (document.readyState === "complete") onLoad();
-      else window.addEventListener("load", onLoad);
-    }
 
     return () => {
       cancelled = true;
-      observer?.disconnect();
-      window.removeEventListener("load", onLoad);
-      if (idle !== undefined) cancelIdle(idle);
       kept?.node.remove();
     };
   }, [lat, lng, title, placeHref, locale, onFail, t]);
@@ -226,18 +201,6 @@ function OsmMap({
       )}
     </>
   );
-}
-
-// Safari has no requestIdleCallback.
-function requestIdle(callback: () => void) {
-  return typeof requestIdleCallback === "function"
-    ? requestIdleCallback(callback, { timeout: 3000 })
-    : window.setTimeout(callback, 1000);
-}
-
-function cancelIdle(id: number) {
-  if (typeof cancelIdleCallback === "function") cancelIdleCallback(id);
-  else window.clearTimeout(id);
 }
 
 function create(
