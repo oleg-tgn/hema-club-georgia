@@ -1,8 +1,9 @@
 import config from "@payload-config";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getPayload } from "payload";
-import { RichText } from "@payloadcms/richtext-lexical/react";
+import TypesetRichText from "../ui/TypesetRichText";
 import type { Locale } from "@/i18n/routing";
+import { typography } from "@/lib/typography";
 import Heading from "../ui/Heading";
 import Tailpiece from "../ui/Tailpiece";
 
@@ -24,9 +25,11 @@ export default async function Faq() {
       <dl className="faq-list font-text text-body w-full">
         {(faq.items ?? []).map((item, i) => (
           <div key={item.id ?? i}>
-            <dt className="text-night font-medium">{item.question}</dt>
+            <dt className="text-night font-medium">
+              {typography(item.question, locale)}
+            </dt>
             <dd className="mt-2">
-              <RichText data={item.answer} className="rich-text" />
+              <TypesetRichText data={item.answer} className="rich-text" />
             </dd>
           </div>
         ))}

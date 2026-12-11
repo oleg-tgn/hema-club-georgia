@@ -31,6 +31,7 @@
     "react-dom": "19.2.9",
     "react-photo-album": "^3.6.1",
     "sharp": "^0.35.6",
+    "typograf": "^7.9.1",
     "yet-another-react-lightbox": "^3.32.2"
   },
   "devDependencies": {

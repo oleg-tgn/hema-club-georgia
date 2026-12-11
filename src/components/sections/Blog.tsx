@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import type { Post } from "@/payload-types";
 import { previewOf } from "@/lib/posts";
+import { typography } from "@/lib/typography";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import Heading from "../ui/Heading";
 import PostDateline from "../ui/PostDateline";
@@ -30,7 +31,9 @@ function PostEntry({
         </Link>
       </Heading>
       {preview && (
-        <p className="text-night/85 font-text text-body">{preview}</p>
+        <p className="text-night/85 font-text text-body text-pretty">
+          {typography(preview, locale)}
+        </p>
       )}
       <Link
         href={href}

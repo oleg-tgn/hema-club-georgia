@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import config from "@payload-config";
-import { RichText } from "@payloadcms/richtext-lexical/react";
+import TypesetRichText from "@/components/ui/TypesetRichText";
 import { getTranslations } from "next-intl/server";
 import { getPayload } from "payload";
 import type { Locale } from "@/i18n/routing";
@@ -96,7 +96,10 @@ async function WelcomeSection({ locale }: { locale: Locale }) {
       id="welcome"
       className={`max-w-column order-3 mx-auto mt-6 w-full sm:mt-8 lg:order-0 lg:mt-0 ${dropCapFace[locale] ?? ""}`}
     >
-      <RichText data={welcome.description} className="rich-text drop-cap" />
+      <TypesetRichText
+        data={welcome.description}
+        className="rich-text drop-cap"
+      />
     </section>
   );
 }
@@ -119,7 +122,7 @@ async function JoinSection({ locale }: { locale: Locale }) {
           {join.title}
         </Heading>
         {join.description && (
-          <RichText data={join.description} className="rich-text" />
+          <TypesetRichText data={join.description} className="rich-text" />
         )}
       </div>
       <div className="relative aspect-3/2 overflow-hidden rounded-2xl">

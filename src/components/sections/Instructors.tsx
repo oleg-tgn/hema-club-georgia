@@ -6,7 +6,7 @@ import { getPayload } from "payload";
 import Image from "next/image";
 import Heading from "../ui/Heading";
 import ExternalIcon from "../icons/externalIcon";
-import { RichText } from "@payloadcms/richtext-lexical/react";
+import TypesetRichText from "../ui/TypesetRichText";
 
 function ProfileLink({ href, children }: { href: string; children: string }) {
   return (
@@ -86,7 +86,7 @@ export default async function Instructors() {
                 )}
 
                 {instructor.description && (
-                  <RichText
+                  <TypesetRichText
                     data={instructor.description}
                     className="rich-text mt-3"
                   />

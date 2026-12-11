@@ -289,6 +289,8 @@ nav a[data-section="join"] > span {
     font-family: var(--font-text);
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
+    /* No lone word on a paragraph's last line. */
+    text-wrap: pretty;
   }
   .rich-text > * + * {
     margin-top: var(--spacing-paragraph);
