@@ -58,7 +58,7 @@ export default async function Footer() {
       <Container>
         <div className="mx-auto flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between lg:gap-12">
           {hours.length > 0 && (
-            <section className="flex flex-col">
+            <section className="hidden flex-col md:flex">
               <h2 className={labelClass}>{t("labels.hours")}</h2>
               <ul className="flex w-fit flex-col gap-1 lg:gap-0">
                 {hours.map((line) => (
