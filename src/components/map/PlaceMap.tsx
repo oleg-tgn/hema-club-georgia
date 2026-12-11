@@ -223,7 +223,7 @@ function OsmMap({
           href={placeHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-paper-100 border-night/15 text-night absolute top-2.5 left-2.5 z-10 rounded-md border px-2.5 py-1 font-sans text-sm hover:bg-[color-mix(in_oklab,var(--color-paper-100),var(--color-night)_5%)] focus-visible:bg-[color-mix(in_oklab,var(--color-paper-100),var(--color-night)_5%)]"
+          className="bg-paper-100 border-night/15 text-night absolute top-2.5 left-2.5 z-10 rounded-md border px-2.5 py-1.5 font-sans text-sm hover:bg-[color-mix(in_oklab,var(--color-paper-100),var(--color-night)_5%)] focus-visible:bg-[color-mix(in_oklab,var(--color-paper-100),var(--color-night)_5%)]"
         >
           {t("openInGoogleMaps")}
         </a>
