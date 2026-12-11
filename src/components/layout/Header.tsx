@@ -81,13 +81,13 @@ function Nav({
             href={href}
             section={section}
             isHome={isHome}
-            className={`group menu-item relative w-full text-center leading-6 whitespace-nowrap text-black/60 hover:text-black xl:w-auto ${
+            className={`group menu-item relative w-full text-center leading-6 whitespace-nowrap text-black/60 hover:text-black lg:w-auto ${
               isActive ? "text-night" : ""
             } ${stackedOnly ? "lg:hidden" : ""}`}
           >
             {t(labelKey)}
             <span
-              className={`absolute -bottom-1 left-1/2 h-px w-6 -translate-x-1/2 xl:-bottom-px xl:w-5 ${
+              className={`absolute -bottom-1 left-1/2 h-px w-6 -translate-x-1/2 lg:-bottom-px lg:w-5 ${
                 isActive
                   ? "bg-gold-100"
                   : "group-hover:bg-gold-100 bg-transparent"
@@ -116,7 +116,7 @@ function MobileNav({
           drawn lines up with the container edge: 8px button inset + ~3.7px
           of Phosphor's own side bearing at 28px. */}
       <Dialog.Trigger
-        className="group text-night relative -mr-3 flex size-11 items-center justify-center transition-colors hover:text-black/60 xl:hidden"
+        className="group text-night relative -mr-3 flex size-11 items-center justify-center transition-colors hover:text-black/60 lg:hidden"
         aria-label={open ? t("closeMenu") : t("openMenu")}
       >
         <ListIcon
@@ -170,14 +170,14 @@ export default function Header() {
             </Link>
           )}
         </div>
-        <Nav pathname={pathname} isHome={isHome} className="hidden xl:flex" />
+        <Nav pathname={pathname} isHome={isHome} className="hidden lg:flex" />
         <div className="flex flex-1 items-center justify-end gap-2 lg:gap-4">
-          <div className="hidden xl:flex">
+          <div className="hidden lg:flex">
             <LocaleSwitcher />
           </div>
 
           {/* a page's own toggle, e.g. a long post's contents */}
-          <div id={HEADER_SLOT_ID} className="flex xl:hidden" />
+          <div id={HEADER_SLOT_ID} className="flex lg:hidden" />
           <MobileNav pathname={pathname} isHome={isHome} />
         </div>
       </Container>

@@ -502,7 +502,7 @@ nav a[data-section="join"] > span {
 
 /*
  * Menu items in spaced capitals, like a running head in a book: 13 px caps
- * are about as tall as 16 px Literata lowercase. Larger below xl, where the
+ * are about as tall as 16 px Literata lowercase. Larger below lg, where the
  * only menu is the burger menu. Georgian is not set in caps: uppercase would
  * turn it into Mtavruli, which is not used for ordinary words.
  */
@@ -512,7 +512,7 @@ nav a[data-section="join"] > span {
   letter-spacing: 0.06em;
   text-transform: uppercase;
 
-  @media (width >= 80rem) {
+  @media (width >= 64rem) {
     font-size: 0.8125rem;
   }
 
@@ -522,7 +522,7 @@ nav a[data-section="join"] > span {
     letter-spacing: normal;
     text-transform: none;
 
-    @media (width >= 80rem) {
+    @media (width >= 64rem) {
       font-size: 0.9375rem;
     }
   }
@@ -538,7 +538,7 @@ nav a[data-section="join"] > span {
   letter-spacing: 0.06em;
   text-transform: uppercase;
 
-  @media (width >= 80rem) {
+  @media (width >= 64rem) {
     font-size: 0.8125rem;
   }
 }
