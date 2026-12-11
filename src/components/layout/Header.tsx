@@ -87,7 +87,7 @@ function Nav({
           >
             {t(labelKey)}
             <span
-              className={`absolute -bottom-px left-1/2 h-px w-5 -translate-x-1/2 ${
+              className={`absolute -bottom-1 left-1/2 h-px w-6 -translate-x-1/2 xl:-bottom-px xl:w-5 ${
                 isActive
                   ? "bg-gold-100"
                   : "group-hover:bg-gold-100 bg-transparent"
