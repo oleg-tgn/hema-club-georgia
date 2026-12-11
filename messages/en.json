@@ -85,7 +85,7 @@
       "sunday": "Sun"
     },
     "labels": {
-      "schedule": "Training",
+      "hours": "Opening hours",
       "address": "Address",
       "contacts": "Contacts"
     }
