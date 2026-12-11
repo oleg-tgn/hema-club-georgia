@@ -259,6 +259,10 @@ function create(
       style,
       center: [point.lng, point.lat],
       zoom: 13,
+      // Drawn at least at double density, then scaled down on plain
+      // screens, like the picture shown until it is ready: the two match,
+      // and lines and labels come out as smooth as on a sharp screen.
+      pixelRatio: Math.max(devicePixelRatio, 2),
       attributionControl: { compact: true },
       locale: uiText,
       // As on Google Maps: the wheel scrolls the page and Ctrl/⌘ + wheel
