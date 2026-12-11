@@ -11,6 +11,7 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import SmoothScroll from "@/components/layout/SmoothScroll";
 import Container from "@/components/ui/Container";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
@@ -88,6 +89,7 @@ export default async function LocaleLayout({
           </main>
           <Footer />
           <GoogleAnalytics />
+          <SmoothScroll />
         </NextIntlClientProvider>
       </body>
     </html>
