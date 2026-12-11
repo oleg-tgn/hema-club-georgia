@@ -87,10 +87,10 @@ function Nav({
           >
             {t(labelKey)}
             <span
-              className={`absolute -bottom-1 left-1/2 h-px w-6 -translate-x-1/2 lg:-bottom-px lg:w-5 ${
+              className={`absolute -bottom-1 left-1/2 w-6 -translate-x-1/2 border-t lg:-bottom-px lg:w-5 ${
                 isActive
-                  ? "bg-gold-100"
-                  : "group-hover:bg-gold-100 bg-transparent"
+                  ? "border-gold-100"
+                  : "group-hover:border-gold-100 border-transparent"
               }`}
             />
           </MenuLink>

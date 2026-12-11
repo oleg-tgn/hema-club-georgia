@@ -306,7 +306,11 @@ nav a[data-section="join"] > span {
   color: var(--color-gold-100);
 }
 
-/* FAQ separator: a pseudo-element, since <dl> allows only <dt>/<dd> groups. */
+/*
+ * FAQ separator: a pseudo-element, since <dl> allows only <dt>/<dd> groups.
+ * Hairlines are borders, not 1px-tall backgrounds: at 125%/150% scaling a
+ * border stays one device pixel, a background box comes out 1 or 2.
+ */
 .faq-list > div + div {
   padding-top: 1.5rem;
 }
@@ -314,9 +318,9 @@ nav a[data-section="join"] > span {
   content: "";
   display: block;
   width: 4rem;
-  height: 1px;
   margin: 0 auto 1.5rem;
-  background-color: color-mix(in oklab, var(--color-gold-200) 60%, transparent);
+  border-top: 1px solid
+    color-mix(in oklab, var(--color-gold-200) 60%, transparent);
 }
 
 /*

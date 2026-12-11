@@ -53,7 +53,7 @@ export default async function Footer() {
   // the outer two sit at the edges of the page.
   return (
     <footer className="text-night flex w-full flex-col gap-8 pb-8 text-sm leading-6">
-      <div aria-hidden className="bg-night/15 h-px" />
+      <div aria-hidden className="border-night/15 border-t" />
 
       <Container>
         <div className="mx-auto flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between lg:gap-12">
