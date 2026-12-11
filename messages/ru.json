@@ -85,7 +85,7 @@
       "sunday": "вс"
     },
     "labels": {
-      "schedule": "Тренировки",
+      "hours": "Часы работы",
       "address": "Адрес",
       "contacts": "Контакты"
     }

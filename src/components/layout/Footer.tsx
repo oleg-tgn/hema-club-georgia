@@ -2,7 +2,7 @@ import config from "@payload-config";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getPayload } from "payload";
 import type { Locale } from "@/i18n/routing";
-import { getScheduleSummary } from "@/lib/scheduleSummary";
+import { getOpeningHours } from "@/lib/openingHours";
 import {
   FacebookLogoIcon,
   InstagramLogoIcon,
@@ -21,9 +21,9 @@ export default async function Footer() {
   const t = await getTranslations("Footer");
   const payload = await getPayload({ config });
 
-  const [contacts, schedule] = await Promise.all([
+  const [contacts, hours] = await Promise.all([
     payload.findGlobal({ slug: "contacts", locale: locale as Locale }),
-    getScheduleSummary(locale),
+    getOpeningHours(locale),
   ]);
 
   const year = new Date().getFullYear();
@@ -57,17 +57,19 @@ export default async function Footer() {
 
       <Container>
         <div className="mx-auto flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between lg:gap-12">
-          {schedule.length > 0 && (
+          {hours.length > 0 && (
             <section className="hidden flex-col md:flex">
-              <h2 className={labelClass}>{t("labels.schedule")}</h2>
+              <h2 className={labelClass}>{t("labels.hours")}</h2>
               <ul className="flex w-fit flex-col gap-1 lg:gap-0">
-                {schedule.map(({ id, name, days }) => (
+                {hours.map((line) => (
                   <li
-                    key={id}
+                    key={line.days}
                     className="flex items-baseline justify-between gap-6"
                   >
-                    <span>{name}</span>
-                    <span className="whitespace-nowrap">{days}</span>
+                    <span>{line.days}</span>
+                    <span className="whitespace-nowrap tabular-nums">
+                      {line.hours}
+                    </span>
                   </li>
                 ))}
               </ul>
