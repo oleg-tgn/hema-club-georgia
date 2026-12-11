@@ -10,15 +10,25 @@ import PlaceMap from "@/components/map/PlaceMap";
 import Heading from "@/components/ui/Heading";
 import SchoolJsonLd from "@/components/seo/SchoolJsonLd";
 import { pageMetadata, SITE_NAME } from "@/lib/seo";
-import { UnifrakturCook } from "next/font/google";
+import { Ponomar, UnifrakturCook } from "next/font/google";
 
-// The English drop cap's face (see .drop-cap in globals.css). Only on the
-// home page, so other pages don't load it.
+// The drop caps' faces (see .drop-cap in globals.css), each set on its own
+// locale's welcome section. Only on the home page, so other pages don't load
+// them.
 const cook = UnifrakturCook({
   weight: "700",
   subsets: ["latin"],
   variable: "--font-cook",
 });
+const ponomar = Ponomar({
+  weight: "400",
+  subsets: ["cyrillic"],
+  variable: "--font-ponomar",
+});
+const dropCapFace: Partial<Record<Locale, string>> = {
+  en: cook.variable,
+  ru: ponomar.variable,
+};
 
 export async function generateMetadata({
   params,
@@ -84,7 +94,7 @@ async function WelcomeSection({ locale }: { locale: Locale }) {
   return (
     <section
       id="welcome"
-      className={`max-w-column order-3 mx-auto mt-6 w-full sm:mt-8 lg:order-0 lg:mt-0 ${locale === "en" ? cook.variable : ""}`}
+      className={`max-w-column order-3 mx-auto mt-6 w-full sm:mt-8 lg:order-0 lg:mt-0 ${dropCapFace[locale] ?? ""}`}
     >
       <RichText data={welcome.description} className="rich-text drop-cap" />
     </section>
