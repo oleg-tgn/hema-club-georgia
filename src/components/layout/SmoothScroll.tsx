@@ -3,29 +3,30 @@
 import { useEffect } from "react";
 
 // Turns on smooth scrolling for in-page anchors (menu sections, post
-// contents) only once the page has loaded. With `scroll-behavior: smooth`
-// set from the start, the browser's own scroll restore on reload runs
-// smoothly too: the page visibly glides to where it was, or jerks down and
-// back. The attribute also tells Next.js to switch smoothness off while it
-// moves to the top of a newly opened page (globals.css).
+// contents) at the visitor's first press of a mouse, finger or key. With
+// `scroll-behavior: smooth` set from the start, the browser's own scroll
+// restore on reload runs smoothly too: the page visibly glides to where it
+// was, or jerks down and back. That restore can go on while late fonts and
+// pictures load, so no moment after load is safe; but it never needs a
+// press, and following a link always starts with one. The attribute also
+// tells Next.js to switch smoothness off while it moves to the top of a
+// newly opened page (globals.css).
+const EVENTS = ["pointerdown", "keydown"] as const;
+
 export default function SmoothScroll() {
   useEffect(() => {
-    const html = document.documentElement;
-    let frame = 0;
     const enable = () => {
-      // One frame after load, past the browser's last restore step.
-      frame = requestAnimationFrame(() => {
-        html.dataset.scrollBehavior = "smooth";
-      });
+      document.documentElement.dataset.scrollBehavior = "smooth";
+      stop();
+    };
+    const stop = () => {
+      for (const type of EVENTS)
+        window.removeEventListener(type, enable, { capture: true });
     };
 
-    if (document.readyState === "complete") enable();
-    else window.addEventListener("load", enable, { once: true });
-
-    return () => {
-      window.removeEventListener("load", enable);
-      cancelAnimationFrame(frame);
-    };
+    for (const type of EVENTS)
+      window.addEventListener(type, enable, { capture: true });
+    return stop;
   }, []);
 
   return null;
