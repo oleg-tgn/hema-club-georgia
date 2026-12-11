@@ -14,6 +14,18 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import "./PlaceMap.css";
 // Built into /_next/static under a hashed name, so cached for good.
 import pinSvg from "./pin.svg";
+// The map as drawn, shown until the live one is: screenshots of this map in
+// its largest box, 576 × 384, at double density. Taken again by hand after
+// the map's look or the club's place changes.
+import snapshotEn from "./snapshots/en.webp";
+import snapshotKa from "./snapshots/ka.webp";
+import snapshotRu from "./snapshots/ru.webp";
+
+const snapshots: Record<string, { src: string }> = {
+  en: snapshotEn,
+  ka: snapshotKa,
+  ru: snapshotRu,
+};
 
 // Made once per visit and kept here when the home page unmounts, so coming
 // back puts the same map back without loading or drawing it again.
@@ -169,10 +181,27 @@ function OsmMap({
       <div
         ref={ref}
         aria-label={title}
-        // Until the map is drawn, its box shows the map's own ground
-        // (map-style.json's background), so it doesn't flash in.
-        className={`place-map h-full w-full bg-[#e9e3d4] ${ready ? "" : "[&>*]:invisible"}`}
+        // Until the map is drawn, it is hidden (see PlaceMap.css) and its
+        // box shows the map's own ground (map-style.json's background) under
+        // the picture below, so it doesn't flash in.
+        data-loading={ready ? undefined : ""}
+        className="place-map h-full w-full bg-[#e9e3d4]"
       />
+      {!ready && snapshots[locale] && (
+        // A picture of the map, taken in its largest box (576 × 384) at
+        // double density and kept to that size: a smaller box shows it cut
+        // down around the centre, as the live map would be, so the swap
+        // doesn't show. Placed without a transform, so the browser puts it
+        // on whole pixels as it does the map.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={snapshots[locale].src}
+          alt=""
+          width={576}
+          height={384}
+          className="pointer-events-none absolute top-[calc(50%-192px)] left-[calc(50%-288px)] h-96 w-144 max-w-none"
+        />
+      )}
       {slots && (
         <>
           {createPortal(
