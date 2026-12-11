@@ -1,7 +1,13 @@
 "use client";
 
 import { InfoIcon, MinusIcon, PlusIcon } from "@phosphor-icons/react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { createPortal, preconnect } from "react-dom";
 import type {
   ExpressionSpecification,
@@ -103,6 +109,7 @@ function OsmMap({
   onFail: () => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const pinRef = useRef<HTMLImageElement>(null);
   const t = useTranslations("Map");
   const [ready, setReady] = useState(false);
   // MapLibre's zoom buttons and data credit's button, to put the site's
@@ -113,6 +120,27 @@ function OsmMap({
     info: Element;
   } | null>(null);
   const { lat, lng } = position;
+
+  // The pin over the picture stands where MapLibre will put the marker:
+  // the map's centre, half its whole-pixel size (clientWidth, clientHeight),
+  // unrounded, as the marker has subpixelPositioning. The server's HTML
+  // centres it in CSS, the same on wide screens, where the box is 576 × 384;
+  // on phones the box's height is fractional, and this puts it right before
+  // the page is first drawn.
+  useLayoutEffect(() => {
+    const pin = pinRef.current;
+    const box = ref.current;
+    if (!pin || !box) return;
+    const x = box.clientWidth / 2;
+    const y = box.clientHeight / 2;
+    // As .maplibregl-marker and the marker's own style, so the browser
+    // draws the two alike.
+    pin.style.left = "0";
+    pin.style.top = "0";
+    pin.style.translate = "none";
+    pin.style.willChange = "transform";
+    pin.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px)`;
+  }, []);
 
   useEffect(() => {
     const container = ref.current;
@@ -188,19 +216,35 @@ function OsmMap({
         className="place-map h-full w-full bg-[#e9e3d4]"
       />
       {!ready && snapshots[locale] && (
-        // A picture of the map, taken in its largest box (576 × 384) at
-        // double density and kept to that size: a smaller box shows it cut
-        // down around the centre, as the live map would be, so the swap
-        // doesn't show. Placed without a transform, so the browser puts it
-        // on whole pixels as it does the map.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={snapshots[locale].src}
-          alt=""
-          width={576}
-          height={384}
-          className="pointer-events-none absolute top-[calc(50%-192px)] left-[calc(50%-288px)] h-96 w-144 max-w-none"
-        />
+        <>
+          {/* A picture of the map, without the pin, taken in its largest
+              box (576 × 384) at double density and kept to that size: a
+              smaller box shows it cut down around the centre, as the live
+              map would be, so the swap doesn't show. Placed without a
+              transform, so the browser puts it on whole pixels as it does
+              the map. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={snapshots[locale].src}
+            alt=""
+            width={576}
+            height={384}
+            className="pointer-events-none absolute top-[calc(50%-192px)] left-[calc(50%-288px)] h-96 w-144 max-w-none"
+          />
+          {/* The pin itself, drawn by the browser at the screen's density
+              as the live marker is: in the picture, scaled, its fine mesh
+              shimmered on screens at 125% or 150%. Placed as MapLibre
+              places the marker (see useLayoutEffect above). */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            ref={pinRef}
+            src={pinSvg.src}
+            alt=""
+            width={pinSvg.width}
+            height={pinSvg.height}
+            className="pointer-events-none absolute top-1/2 left-1/2 max-w-none -translate-1/2"
+          />
+        </>
       )}
       {slots && (
         <>
@@ -338,7 +382,13 @@ function create(
     pin.alt = "";
     pin.draggable = false;
     pin.title = title;
-    const marker = new maplibregl.Marker({ element: pin, anchor: "center" })
+    // Never rounded, so it stands exactly where the pin shown over the
+    // picture did (MapLibre rounds only after some moves).
+    const marker = new maplibregl.Marker({
+      element: pin,
+      anchor: "center",
+      subpixelPositioning: true,
+    })
       .setLngLat([point.lng, point.lat])
       .addTo(map);
     if (placeHref) {

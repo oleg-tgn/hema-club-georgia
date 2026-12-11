@@ -3,8 +3,9 @@
     The club's mark on the map: a fencing mask over two crossed swords, the
     swords of the tailpiece that closes the site's texts (Tailpiece.tsx). Its
     centre stands on the place. The swords are gold-200, as the tailpiece on
-    paper, edged in paper to stand clear of the streets; the mask is paper
-    with dark brown lines (night mixed with the swords' gold).
+    paper, edged in paper to stand clear of the streets; the mask is a warm
+    cream, a touch warmer than the paper so it reads as light padding behind
+    the mesh, with dark brown lines (night mixed with the swords' gold).
   -->
   <defs>
     <g id="sword">
@@ -22,7 +23,7 @@
   </g>
   <!-- the mask, a little smaller than the swords' crossing so they show -->
   <g transform="translate(16 16.5) scale(0.9) translate(-16 -16.5)">
-    <g fill="#efebe2" stroke="#5a4520" stroke-width="1.1" stroke-linejoin="round">
+    <g fill="#f9eedc" stroke="#5a4520" stroke-width="1.1" stroke-linejoin="round">
       <path d="M11.2 19.5 Q16 25.1 20.8 19.5 L19.9 22.7 Q16 26.1 12.1 22.7Z"/>
       <use href="#face"/>
     </g>
