@@ -283,6 +283,16 @@ nav a[data-section="join"] > span {
   font-weight: 350;
   line-height: 3.3rem;
 }
+/*
+ * Georgian has no capitals, and its letters come from Noto Serif Georgian,
+ * whose metrics sink the letter half a line. Smaller and lifted, it fills the
+ * same box as the Latin and Cyrillic capitals; the bottom margin keeps the
+ * float as tall as theirs (3.6rem), so the same lines wrap.
+ */
+:lang(ka) .drop-cap > p:first-child::first-letter {
+  margin: -0.5rem 0.5rem 0.8rem 0;
+  font-size: 3.72rem;
+}
 
 /*
  * Running text from rich text fields (home sections, FAQ answers,
