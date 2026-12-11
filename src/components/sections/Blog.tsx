@@ -36,7 +36,7 @@ function PostEntry({
         href={href}
         tabIndex={-1}
         aria-hidden
-        className="text-gold-200 hover:text-gold-100 -mt-1 flex items-center gap-1 self-start text-base font-medium transition-colors"
+        className="text-gold-200 hover-underline -mt-1 flex items-center gap-1 self-start text-base font-medium"
       >
         {readMore}
         <ArrowRightIcon

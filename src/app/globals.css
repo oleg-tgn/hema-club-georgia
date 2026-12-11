@@ -295,15 +295,19 @@ nav a[data-section="join"] > span {
   }
 }
 
-/* Underlined on hover and focus: a cue beyond color. */
-.rich-text a {
-  color: var(--color-gold-200);
+/* Text links: underlined on hover and focus, a cue beyond color. */
+@utility hover-underline {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
+  &:hover,
+  &:focus-visible {
+    text-decoration-line: underline;
+  }
 }
-.rich-text a:hover,
-.rich-text a:focus-visible {
-  text-decoration-line: underline;
+
+.rich-text a {
+  color: var(--color-gold-200);
+  @apply hover-underline;
 }
 
 /* A pseudo-element: <dl> allows only <dt>/<dd> groups. A border, not a 1px
