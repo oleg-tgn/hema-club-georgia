@@ -280,6 +280,24 @@ function create(
     map.touchZoomRotate.disableRotation();
     map.keyboard.disableRotation();
 
+    // A set density stays as it was when the map was made, so it is set
+    // again when the screen's changes: on browser zoom, or when the window
+    // moves to a sharper screen.
+    let density: MediaQueryList | undefined;
+    const followDensity = () => {
+      map.setPixelRatio(Math.max(devicePixelRatio, 2));
+      watchDensity();
+    };
+    const watchDensity = () => {
+      density?.removeEventListener("change", followDensity);
+      density = matchMedia(`(resolution: ${devicePixelRatio}dppx)`);
+      density.addEventListener("change", followDensity);
+    };
+    watchDensity();
+    map.once("remove", () =>
+      density?.removeEventListener("change", followDensity),
+    );
+
     // MapLibre keeps Ctrl + drag for rotating and won't pan with Ctrl held,
     // so with rotation off that drag did nothing. Google Maps pans: hand
     // MapLibre the same press without Ctrl (it checks keys only on press).
