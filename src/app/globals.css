@@ -48,6 +48,10 @@ html {
   /* gap below the header, for page tops and anchor targets */
   --page-gap: 1rem;
   scroll-padding-top: calc(var(--header-height) + var(--page-gap));
+}
+/* Set after load (SmoothScroll.tsx), so the browser's scroll restore on
+   reload isn't animated. */
+html[data-scroll-behavior="smooth"] {
   scroll-behavior: smooth;
 }
 @media (min-width: 40rem) {
