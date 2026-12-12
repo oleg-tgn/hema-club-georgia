@@ -42,7 +42,7 @@ function TournamentLinks({ tournament }: { tournament: Tournament }) {
           href={link.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-night hover:text-gold-200 flex items-center gap-2 py-1 transition-colors"
+          className="standalone-link flex items-center gap-2 py-1"
         >
           {link.label}
           <ExternalIcon className="h-4 w-4" />

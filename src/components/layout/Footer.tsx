@@ -131,7 +131,7 @@ export default async function Footer() {
                 <a
                   href={`mailto:${AUTHOR_EMAIL}`}
                   title={AUTHOR_EMAIL}
-                  className={linkClass}
+                  className="hover-underline hover:text-night focus-visible:text-night"
                 >
                   {chunks}
                 </a>

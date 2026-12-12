@@ -1,8 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import {
-  RichText,
-  type JSXConvertersFunction,
-} from "@payloadcms/richtext-lexical/react";
+import { type JSXConvertersFunction } from "@payloadcms/richtext-lexical/react";
 import { Link } from "@/i18n/navigation";
 import { outlineOf } from "@/lib/posts";
 import type { Post as PostDoc } from "@/payload-types";
@@ -11,6 +8,7 @@ import PostContents, { sectionTimeline } from "../ui/PostContents";
 import PostDateline from "../ui/PostDateline";
 import PostContentsMenu from "../ui/PostContentsMenu";
 import PostImage from "../ui/PostImage";
+import TypesetRichText from "../ui/TypesetRichText";
 import Tailpiece from "../ui/Tailpiece";
 
 type Content = PostDoc["content"];
@@ -85,7 +83,7 @@ export default async function Post({ post }: { post: PostDoc }) {
           >
             {heading}
             {opening.root.children.length > 0 && (
-              <RichText
+              <TypesetRichText
                 data={opening}
                 converters={converters}
                 className="rich-text post-body"
@@ -99,7 +97,7 @@ export default async function Post({ post }: { post: PostDoc }) {
                 className="post-part"
                 style={{ viewTimelineName: sectionTimeline(i + 1) }}
               >
-                <RichText
+                <TypesetRichText
                   data={part}
                   converters={converters}
                   disableContainer
@@ -111,7 +109,7 @@ export default async function Post({ post }: { post: PostDoc }) {
       ) : (
         <>
           {heading}
-          <RichText
+          <TypesetRichText
             data={post.content}
             converters={converters}
             className="rich-text post-body"
@@ -121,7 +119,7 @@ export default async function Post({ post }: { post: PostDoc }) {
       <Tailpiece />
       <Link
         href="/blog"
-        className="text-night hover:text-gold-200 self-center text-sm font-medium transition-colors"
+        className="standalone-link self-center text-sm font-medium"
       >
         {t("allPosts")}
       </Link>

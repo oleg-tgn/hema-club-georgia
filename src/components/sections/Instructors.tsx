@@ -6,7 +6,7 @@ import { getPayload } from "payload";
 import Image from "next/image";
 import Heading from "../ui/Heading";
 import ExternalIcon from "../icons/externalIcon";
-import { RichText } from "@payloadcms/richtext-lexical/react";
+import TypesetRichText from "../ui/TypesetRichText";
 
 function ProfileLink({ href, children }: { href: string; children: string }) {
   return (
@@ -14,7 +14,7 @@ function ProfileLink({ href, children }: { href: string; children: string }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="text-night hover:text-gold-200 flex items-center gap-2 transition-colors"
+      className="standalone-link flex items-center gap-2"
     >
       {children}
       <ExternalIcon className="h-4 w-4" />
@@ -86,7 +86,7 @@ export default async function Instructors() {
                 )}
 
                 {instructor.description && (
-                  <RichText
+                  <TypesetRichText
                     data={instructor.description}
                     className="rich-text mt-3"
                   />
