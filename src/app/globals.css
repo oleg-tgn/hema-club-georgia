@@ -243,43 +243,33 @@ nav a[data-section="join"] > span {
  */
 .drop-cap > p:first-child::first-letter {
   float: left;
-  margin: 0.3rem 0.5rem 0 0;
   color: var(--color-gold-200);
-  font-size: 4.1rem;
-  font-weight: 350;
-  line-height: 3.3rem;
 }
 /* No capitals in Georgian: top at the ascender line. The font sinks a large
    letter, hence the negative margin; the bottom one keeps three lines wrapped. */
 :lang(ka) .drop-cap > p:first-child::first-letter {
-  float: left;
   margin: -0.8rem 0.32rem 0.6rem 0;
   font-size: 5.1rem;
   font-weight: 600;
   line-height: 3.8rem;
-  initial-letter: normal;
 }
 
 /* Church Slavonic face, after old Russian printed books. */
 :lang(ru) .drop-cap > p:first-child::first-letter {
-  float: left;
   margin: 0.75rem 0.4rem 0 0;
   font-family: var(--font-ponomar), var(--font-serif);
   font-size: 5.1rem;
   font-weight: 400;
   line-height: 4rem;
-  initial-letter: normal;
 }
 
 /* Fraktur, as in German fencing books; the H's tail is kept within the lines. */
 :lang(en) .drop-cap > p:first-child::first-letter {
-  float: left;
   margin: 0.58rem 0.51rem 0 0;
   font-family: var(--font-cook), var(--font-serif);
   font-size: 4.2rem;
   font-weight: 700;
   line-height: 3.2rem;
-  initial-letter: normal;
 }
 
 /* Running text from rich text fields. A component, so utilities override it. */
