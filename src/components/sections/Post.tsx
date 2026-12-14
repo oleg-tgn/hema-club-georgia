@@ -145,7 +145,7 @@ export default async function Post({ post }: { post: PostDoc }) {
       <PostContents
         items={contents}
         label={t("contents")}
-        className="sticky top-[calc(var(--header-height)+0.75rem)] hidden max-h-[calc(100vh-var(--header-height)-1.5rem)] max-w-64 self-start overflow-y-auto lg:col-start-1 lg:row-start-1 lg:block"
+        className="sticky top-[calc(var(--header-height)+0.75rem)] hidden max-h-[calc(100vh-var(--header-height)-1.5rem)] max-w-64 scrollbar-thin self-start overflow-y-auto lg:col-start-1 lg:row-start-1 lg:block"
       />
       {article}
       <PostContentsMenu items={contents} label={t("contents")} />
