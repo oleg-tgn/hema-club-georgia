@@ -42,6 +42,13 @@ html {
   /* gap below the header, for page tops and anchor targets */
   --page-gap: 1rem;
   scroll-padding-top: calc(var(--header-height) + var(--page-gap));
+  /* Scrollbars in the site's colours: grey thumb (night 40%, between the
+     rules and the text) on a paper track. The colour is inherited by every
+     scroll box; the width is not, see scrollbar-thin. Overlay scrollbars
+     (macOS, phones) ignore the track. */
+  scrollbar-color: color-mix(in oklab, var(--color-night) 40%, transparent)
+    var(--color-paper-100);
+  scrollbar-width: thin;
 }
 /* Set at the first press (SmoothScroll.tsx), so scroll restore isn't animated. */
 html[data-scroll-behavior="smooth"] {
@@ -524,4 +531,10 @@ nav a[data-section="join"] > span {
   @media (width >= 64rem) {
     font-size: 0.8125rem;
   }
+}
+
+/* Thin scrollbar for inner scroll boxes (contents lists), like the page's:
+   scrollbar-width is not inherited from html. */
+@utility scrollbar-thin {
+  scrollbar-width: thin;
 }
