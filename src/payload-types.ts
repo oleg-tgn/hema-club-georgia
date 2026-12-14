@@ -100,18 +100,14 @@ export interface Config {
   globals: {
     contacts: Contact;
     home: Home;
-    'welcome-section': WelcomeSection;
     'gallery-section': GallerySection;
     'faq-section': FaqSection;
-    join: Join;
   };
   globalsSelect: {
     contacts: ContactsSelect<false> | ContactsSelect<true>;
     home: HomeSelect<false> | HomeSelect<true>;
-    'welcome-section': WelcomeSectionSelect<false> | WelcomeSectionSelect<true>;
     'gallery-section': GallerySectionSelect<false> | GallerySectionSelect<true>;
     'faq-section': FaqSectionSelect<false> | FaqSectionSelect<true>;
-    join: JoinSelect<false> | JoinSelect<true>;
   };
   locale: 'en' | 'ka' | 'ru';
   widgets: {
@@ -761,30 +757,6 @@ export interface Home {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "welcome-section".
- */
-export interface WelcomeSection {
-  id: string;
-  description: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  };
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "gallery-section".
  */
 export interface GallerySection {
@@ -831,38 +803,6 @@ export interface FaqSection {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "join".
- */
-export interface Join {
-  id: string;
-  /**
-   * Section title
-   */
-  title: string;
-  description: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  };
-  /**
-   * Google Maps → Share → Embed a map → Copy HTML, then paste only the src URL from it (https://www.google.com/maps/embed?pb=…), without the <iframe> tag.
-   */
-  googleMapEmbed: string;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "contacts_select".
  */
 export interface ContactsSelect<T extends boolean = true> {
@@ -900,16 +840,6 @@ export interface HomeSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "welcome-section_select".
- */
-export interface WelcomeSectionSelect<T extends boolean = true> {
-  description?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "gallery-section_select".
  */
 export interface GallerySectionSelect<T extends boolean = true> {
@@ -930,18 +860,6 @@ export interface FaqSectionSelect<T extends boolean = true> {
         answer?: T;
         id?: T;
       };
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "join_select".
- */
-export interface JoinSelect<T extends boolean = true> {
-  title?: T;
-  description?: T;
-  googleMapEmbed?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

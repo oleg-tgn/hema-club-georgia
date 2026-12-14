@@ -1,8 +1,7 @@
 import type { GlobalConfig } from "payload";
 
 // The home page: the welcome text under the masthead and the join block with
-// the map. Replaces the Welcome and Join sections, whose data is copied here
-// by src/scripts/copy-home-from-sections.ts.
+// the map.
 export const Home: GlobalConfig = {
   slug: "home",
   label: "Home",
