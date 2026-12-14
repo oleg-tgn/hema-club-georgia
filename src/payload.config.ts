@@ -19,6 +19,7 @@ import { WelcomeSection } from "./globals/WelcomeSection";
 import { FaqSection } from "./globals/FaqSection";
 import { GallerySection } from "./globals/GallerySection";
 import { JoinSection } from "./globals/JoinSection";
+import { Home } from "./globals/Home";
 import { Contacts } from "./globals/Contacts";
 import { seedUsers } from "./seed";
 import { withGlobalRevalidation, withSiteRevalidation } from "./lib/revalidate";
@@ -43,6 +44,7 @@ export default buildConfig({
   ],
   globals: [
     Contacts,
+    Home,
     WelcomeSection,
     GallerySection,
     FaqSection,

@@ -99,6 +99,7 @@ export interface Config {
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'ka' | 'ru') | ('en' | 'ka' | 'ru')[];
   globals: {
     contacts: Contact;
+    home: Home;
     'welcome-section': WelcomeSection;
     'gallery-section': GallerySection;
     'faq-section': FaqSection;
@@ -106,6 +107,7 @@ export interface Config {
   };
   globalsSelect: {
     contacts: ContactsSelect<false> | ContactsSelect<true>;
+    home: HomeSelect<false> | HomeSelect<true>;
     'welcome-section': WelcomeSectionSelect<false> | WelcomeSectionSelect<true>;
     'gallery-section': GallerySectionSelect<false> | GallerySectionSelect<true>;
     'faq-section': FaqSectionSelect<false> | FaqSectionSelect<true>;
@@ -708,6 +710,57 @@ export interface Contact {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home".
+ */
+export interface Home {
+  id: string;
+  welcome: {
+    /**
+     * The text under the school's name. Opens with a drop cap.
+     */
+    description: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
+  };
+  join: {
+    title: string;
+    description: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
+    /**
+     * Google Maps → Share → Embed a map → Copy HTML, then paste only the src URL from it (https://www.google.com/maps/embed?pb=…), without the <iframe> tag.
+     */
+    googleMapEmbed: string;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "welcome-section".
  */
 export interface WelcomeSection {
@@ -820,6 +873,27 @@ export interface ContactsSelect<T extends boolean = true> {
   instagramLabel?: T;
   facebook?: T;
   facebookLabel?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home_select".
+ */
+export interface HomeSelect<T extends boolean = true> {
+  welcome?:
+    | T
+    | {
+        description?: T;
+      };
+  join?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        googleMapEmbed?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
