@@ -2,9 +2,11 @@ import type { GlobalConfig } from "payload";
 
 export const WelcomeSection: GlobalConfig = {
   slug: "welcome-section",
-  label: "Welcome Section",
+  label: "Home: Welcome (old)",
   admin: {
-    group: "Sections",
+    group: "Pages",
+    // Replaced by the Home global; kept until its data is no longer needed.
+    hidden: true,
   },
   access: {
     read: () => true,

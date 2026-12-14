@@ -4,6 +4,7 @@ import TypesetRichText from "@/components/ui/TypesetRichText";
 import { getTranslations } from "next-intl/server";
 import { getPayload } from "payload";
 import type { Locale } from "@/i18n/routing";
+import type { Home } from "@/payload-types";
 import WelcomeVideo from "@/components/sections/WelcomeVideo";
 import Schedule from "@/components/sections/Schedule";
 import PlaceMap from "@/components/map/PlaceMap";
@@ -52,6 +53,11 @@ export async function generateMetadata({
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Home" });
+  const payload = await getPayload({ config });
+  const home = await payload.findGlobal({
+    slug: "home",
+    locale: locale as Locale,
+  });
 
   return (
     <div className="flex flex-col lg:grid lg:grid-cols-[36rem_minmax(0,1fr)] lg:gap-y-10 lg:pb-10 xl:grid-cols-[40rem_minmax(0,1fr)]">
@@ -60,8 +66,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <Masthead />
 
       <div className="contents lg:flex lg:flex-col lg:gap-12 lg:pr-12 xl:pr-16">
-        <WelcomeSection locale={locale as Locale} />
-        <JoinSection locale={locale as Locale} />
+        <WelcomeSection welcome={home.welcome} locale={locale as Locale} />
+        <JoinSection join={home.join} locale={locale as Locale} />
       </div>
 
       <div className="lg:border-night/15 contents lg:flex lg:flex-col lg:gap-12 lg:border-l lg:pl-12 xl:pl-16">
@@ -85,11 +91,14 @@ function Masthead() {
 
 // The welcome text under the masthead. Opens with a drop cap, like the first
 // article on a newspaper's front page.
-async function WelcomeSection({ locale }: { locale: Locale }) {
-  const payload = await getPayload({ config });
-  const welcome = await payload.findGlobal({ slug: "welcome-section", locale });
-
-  if (!welcome.description) return null;
+function WelcomeSection({
+  welcome,
+  locale,
+}: {
+  welcome: Home["welcome"];
+  locale: Locale;
+}) {
+  if (!welcome?.description) return null;
 
   return (
     <section
@@ -105,12 +114,15 @@ async function WelcomeSection({ locale }: { locale: Locale }) {
 }
 
 // Text keeps to the column; the map takes the whole width, like the video.
-async function JoinSection({ locale }: { locale: Locale }) {
+async function JoinSection({
+  join,
+  locale,
+}: {
+  join: Home["join"];
+  locale: Locale;
+}) {
   const payload = await getPayload({ config });
-  const [join, contacts] = await Promise.all([
-    payload.findGlobal({ slug: "join", locale }),
-    payload.findGlobal({ slug: "contacts", locale }),
-  ]);
+  const contacts = await payload.findGlobal({ slug: "contacts", locale });
 
   return (
     <section
