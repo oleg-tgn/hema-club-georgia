@@ -27,7 +27,7 @@
   <!-- the mask, a little smaller than the swords' crossing so they show -->
   <g transform="translate(16 16.5) scale(0.9) translate(-16 -16.5)">
     <g fill="#f9eedc" stroke="#5a4520" stroke-width="1.1" stroke-linejoin="round">
-      <path d="M11.2 19.5 Q16 25.1 20.8 19.5 L19.9 22.7 Q16 26.1 12.1 22.7Z"/>
+      <path d="M12 18 L20 18 Q20.6 23.6 16 24.6 Q11.4 23.6 12 18Z"/>
       <use href="#face"/>
     </g>
     <g clip-path="url(#face-clip)" stroke="#5a4520" stroke-width="0.4">
