@@ -47,8 +47,8 @@
     "metaDescription": "პასუხები ხშირად დასმულ კითხვებზე Saint George's HEMA School-ში ვარჯიშის შესახებ"
   },
   "Instructors": {
-    "title": "ინსტრუქტორები",
-    "metaDescription": "Saint George's HEMA School-ის ინსტრუქტორები თბილისში"
+    "title": "მწვრთნელები",
+    "metaDescription": "Saint George's HEMA School-ის მწვრთნელები თბილისში"
   },
   "Gallery": {
     "title": "გალერეა",
@@ -74,7 +74,7 @@
     "readMore": "სრულად წაკითხვა"
   },
   "Footer": {
-    "credit": "საიტის შემქმნელი — <name>ოლეგ სტელმახი</name>",
+    "credit": "საიტის შემქმნელი - <name>ოლეგ სტელმახი</name>",
     "days": {
       "monday": "ორშ",
       "tuesday": "სამ",
