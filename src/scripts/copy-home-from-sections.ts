@@ -2,9 +2,11 @@
 // The old globals are only read, never changed, so the site that still reads
 // them keeps working.
 //
-//   npx payload run src/scripts/copy-home-from-sections.ts            dry run
-//   npx payload run src/scripts/copy-home-from-sections.ts --write    copy
-//   ... --write --force    copy over a Home that already has content
+//   npx payload run src/scripts/copy-home-from-sections.ts               dry run
+//   npx payload run src/scripts/copy-home-from-sections.ts -- --write    copy
+//   ... -- --write --force    copy over a Home that already has content
+//
+// The flags go after `--`: without it `payload run` drops them.
 //
 // Runs against the database in DATABASE_URI.
 import config from "@payload-config";
