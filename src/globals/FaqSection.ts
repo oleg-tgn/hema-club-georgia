@@ -2,9 +2,9 @@ import type { GlobalConfig } from "payload";
 
 export const FaqSection: GlobalConfig = {
   slug: "faq-section",
-  label: "FAQ Section",
+  label: "FAQ",
   admin: {
-    group: "Sections",
+    group: "Pages",
   },
   access: {
     read: () => true,

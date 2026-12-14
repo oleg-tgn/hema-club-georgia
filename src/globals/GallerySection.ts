@@ -4,9 +4,9 @@ import { isAdminOrModerator } from "@/access/isAdminOrModerator";
 
 export const GallerySection: GlobalConfig = {
   slug: "gallery-section",
-  label: "Gallery Section",
+  label: "Gallery",
   admin: {
-    group: "Sections",
+    group: "Pages",
   },
   access: {
     read: () => true,

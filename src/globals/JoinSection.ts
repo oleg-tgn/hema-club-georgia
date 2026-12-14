@@ -2,9 +2,9 @@ import type { GlobalConfig } from "payload";
 
 export const JoinSection: GlobalConfig = {
   slug: "join",
-  label: "Join Section",
+  label: "Home: Join",
   admin: {
-    group: "Sections",
+    group: "Pages",
   },
   fields: [
     {
