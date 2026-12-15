@@ -60,14 +60,15 @@ function toSlide({ url, width, height, caption }: GalleryImage): SlideImage {
   };
 }
 
-// Container widths, not viewport: roughly sm / lg minus page padding.
-const BREAKPOINTS = [600, 960] as const;
+// Container widths, not viewport: Tailwind's sm and xl minus Container's
+// padding (640 - 2*20, 1280 - 2*40). Four columns only at full width.
+const BREAKPOINTS = [600, 1200] as const;
 
 // Album width per viewport. Keep in sync with Container's max-w/padding.
 const ALBUM_SIZES = {
   size: "calc(100vw - 32px)",
   sizes: [
-    { viewport: "(min-width: 1536px)", size: "1456px" },
+    { viewport: "(min-width: 1280px)", size: "1200px" },
     { viewport: "(min-width: 768px)", size: "calc(100vw - 80px)" },
     { viewport: "(min-width: 640px)", size: "calc(100vw - 40px)" },
   ],
@@ -96,7 +97,9 @@ export default function PhotoGallery({
             alt: photo.caption,
             label: t("openPhoto", { index: i + 1 }),
           }))}
-          columns={(width) => (width < BREAKPOINTS[1] ? 2 : 3)}
+          columns={(width) =>
+            width < BREAKPOINTS[0] ? 2 : width < BREAKPOINTS[1] ? 3 : 4
+          }
           spacing={(width) => (width < BREAKPOINTS[0] ? 8 : 12)}
           sizes={ALBUM_SIZES}
           onClick={({ index }) => setIndex(index)}
@@ -119,7 +122,7 @@ export default function PhotoGallery({
                 width={photo.width}
                 height={photo.height}
                 sizes={sizes}
-                fetchPriority={index < 3 ? "high" : undefined}
+                fetchPriority={index < 4 ? "high" : undefined}
                 className="h-auto w-full transition-transform duration-300 group-hover:scale-[1.03]"
               />
             ),
