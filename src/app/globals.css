@@ -179,15 +179,26 @@ nav a[data-section="join"] > span {
 .post-part {
   view-timeline-inset: calc(var(--header-height) + var(--nav-active-offset)) 0;
 }
-.post-toc a {
+.post-contents a {
   animation-name: nav-link-active;
   animation-timing-function: linear;
   animation-fill-mode: both;
   animation-duration: 1ms;
   animation-range: exit-crossing;
 }
-.post-toc a:hover {
+.post-contents a:hover {
   color: #000 !important;
+}
+
+/* Sticks where it rests: header, its 1px border, main's py-6 (layout.tsx). */
+@utility post-contents-sticky {
+  --contents-top: calc(var(--header-height) + 1px + 1.5rem);
+  position: sticky;
+  top: var(--contents-top);
+  align-self: start;
+  max-height: calc(100vh - var(--contents-top) - 0.75rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 /* Bedia frieze. 87px tall: whole pixels, and its strokes come out 1px. */

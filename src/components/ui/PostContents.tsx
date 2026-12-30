@@ -1,7 +1,7 @@
 import type { OutlineItem } from "@/lib/posts";
 
 // The current section's link is highlighted by a scroll-driven animation
-// (.post-toc in globals.css), no JS.
+// (.post-contents in globals.css), no JS.
 export default function PostContents({
   items,
   label,
@@ -12,7 +12,7 @@ export default function PostContents({
   className?: string;
 }) {
   return (
-    <nav aria-label={label} className={`post-toc font-sans ${className}`}>
+    <nav aria-label={label} className={`post-contents font-sans ${className}`}>
       <p className="text-asphalt mb-3 text-xs font-semibold tracking-widest uppercase">
         {label}
       </p>
